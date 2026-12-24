@@ -1,0 +1,153 @@
+
+[
+  {
+    "id": 101,
+    "category": "Git and Version Control",
+    "topic": "Git Basics",
+    "difficulty": "BEGINNER",
+    "question": "What is Git?",
+    "options": [
+      "A programming language",
+      "A distributed version control system",
+      "A relational database",
+      "A Java framework"
+    ],
+    "correctAnswer": 1,
+    "explanation": "Git is a distributed version control system that tracks changes to files and allows developers to collaborate on projects."
+  },
+  {
+    "id": 102,
+    "category": "Git and Version Control",
+    "topic": "Git Basics",
+    "difficulty": "BEGINNER",
+    "question": "Which command initializes a new Git repository?",
+    "options": [
+      "git start",
+      "git create",
+      "git init",
+      "git new"
+    ],
+    "correctAnswer": 2,
+    "explanation": "git init creates a new Git repository in the current directory."
+  },
+  {
+    "id": 103,
+    "category": "Git and Version Control",
+    "topic": "Staging",
+    "difficulty": "BEGINNER",
+    "question": "What does git add do?",
+    "options": [
+      "Commits changes to the repository",
+      "Stages changes for the next commit",
+      "Pushes changes to GitHub",
+      "Creates a new branch"
+    ],
+    "correctAnswer": 1,
+    "explanation": "git add stages changes in the working directory so they can be included in the next commit."
+  },
+  {
+    "id": 104,
+    "category": "Git and Version Control",
+    "topic": "Commits",
+    "difficulty": "BEGINNER",
+    "question": "Which command records staged changes in the local repository?",
+    "options": [
+      "git push",
+      "git commit",
+      "git save",
+      "git update"
+    ],
+    "correctAnswer": 1,
+    "explanation": "git commit creates a new commit containing the changes currently staged in the index."
+  },
+  {
+    "id": 105,
+    "category": "Git and Version Control",
+    "topic": "Remote Repositories",
+    "difficulty": "BEGINNER",
+    "question": "What does git push do?",
+    "options": [
+      "Downloads a repository",
+      "Deletes local changes",
+      "Sends local commits to a remote repository",
+      "Creates a new local repository"
+    ],
+    "correctAnswer": 2,
+    "explanation": "git push transfers local commits to a remote repository, updating the remote branch when permitted."
+  },
+  {
+    "id": 106,
+    "category": "Git and Version Control",
+    "topic": "Remote Repositories",
+    "difficulty": "BEGINNER",
+    "question": "Which command retrieves changes from a remote repository and integrates them into the current branch?",
+    "options": [
+      "git fetch",
+      "git pull",
+      "git clone",
+      "git status"
+    ],
+    "correctAnswer": 1,
+    "explanation": "git pull fetches changes from a remote repository and integrates them into the current branch, typically using merge or rebase depending on configuration."
+  },
+  {
+    "id": 107,
+    "category": "Git and Version Control",
+    "topic": "Branches",
+    "difficulty": "BEGINNER",
+    "question": "Why do developers create Git branches?",
+    "options": [
+      "To work on changes independently of other branches",
+      "To delete the main branch",
+      "To automatically deploy an application",
+      "To replace the need for commits"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Branches allow developers to work on features, fixes, or experiments independently before integrating their changes."
+  },
+  {
+    "id": 108,
+    "category": "Git and Version Control",
+    "topic": "Branches",
+    "difficulty": "BEGINNER",
+    "question": "Which command switches to an existing Git branch?",
+    "options": [
+      "git branch",
+      "git switch",
+      "git checkout -b",
+      "git merge"
+    ],
+    "correctAnswer": 1,
+    "explanation": "git switch branch-name switches to an existing branch. The git checkout command can also perform this operation."
+  },
+  {
+    "id": 109,
+    "category": "Git and Version Control",
+    "topic": "Repository Status",
+    "difficulty": "BEGINNER",
+    "question": "Which command shows the current state of your working directory and staging area?",
+    "options": [
+      "git log",
+      "git status",
+      "git show",
+      "git diff"
+    ],
+    "correctAnswer": 1,
+    "explanation": "git status shows which files are modified, staged, untracked, or otherwise different from the current commit."
+  },
+  {
+    "id": 110,
+    "category": "Git and Version Control",
+    "topic": "Cloning",
+    "difficulty": "BEGINNER",
+    "question": "Which command creates a local copy of an existing remote repository?",
+    "options": [
+      "git copy",
+      "git download",
+      "git clone",
+      "git fork"
+    ],
+    "correctAnswer": 2,
+    "explanation": "git clone downloads a repository and creates a local working copy, including its Git history."
+  }
+]

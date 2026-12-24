@@ -1,0 +1,1052 @@
+[
+  {
+    "id": 1,
+    "category": "Java Fundamentals",
+    "topic": "Variables",
+    "difficulty": "BEGINNER",
+    "question": "Which keyword is used to declare an integer variable in Java?",
+    "options": [
+      "String",
+      "int",
+      "integer",
+      "number"
+    ],
+    "correctAnswer": 1,
+    "explanation": "The int keyword declares a variable that stores a 32-bit signed integer."
+  },
+  {
+    "id": 2,
+    "category": "Java Fundamentals",
+    "topic": "Data Types",
+    "difficulty": "BEGINNER",
+    "question": "Which Java data type is used to store true or false values?",
+    "options": [
+      "int",
+      "String",
+      "boolean",
+      "char"
+    ],
+    "correctAnswer": 2,
+    "explanation": "The boolean primitive data type stores one of two values: true or false."
+  },
+  {
+    "id": 3,
+    "category": "Java Fundamentals",
+    "topic": "Strings",
+    "difficulty": "BEGINNER",
+    "question": "Which method returns the number of characters in a Java String?",
+    "options": [
+      "size()",
+      "count()",
+      "length()",
+      "getLength()"
+    ],
+    "correctAnswer": 2,
+    "explanation": "The String class provides the length() method to return the number of characters in a string."
+  },
+  {
+    "id": 4,
+    "category": "Java Fundamentals",
+    "topic": "Operators",
+    "difficulty": "BEGINNER",
+    "question": "What is the result of 10 % 3 in Java?",
+    "options": [
+      "3",
+      "1",
+      "0",
+      "3.33"
+    ],
+    "correctAnswer": 1,
+    "explanation": "The modulo operator (%) returns the remainder of division. Ten divided by three leaves a remainder of one."
+  },
+  {
+    "id": 5,
+    "category": "Java Fundamentals",
+    "topic": "Control Flow",
+    "difficulty": "BEGINNER",
+    "question": "Which statement is used to execute different blocks of code based on a variable's value?",
+    "options": [
+      "for",
+      "while",
+      "switch",
+      "continue"
+    ],
+    "correctAnswer": 2,
+    "explanation": "The switch statement selects which block of code to execute based on the value of an expression."
+  },
+  {
+    "id": 6,
+    "category": "Java Fundamentals",
+    "topic": "Loops",
+    "difficulty": "BEGINNER",
+    "question": "Which loop is guaranteed to execute its body at least once?",
+    "options": [
+      "for",
+      "while",
+      "do-while",
+      "enhanced for"
+    ],
+    "correctAnswer": 2,
+    "explanation": "A do-while loop evaluates its condition after executing the loop body, so the body executes at least once."
+  },
+  {
+    "id": 7,
+    "category": "Java Fundamentals",
+    "topic": "Methods",
+    "difficulty": "BEGINNER",
+    "question": "What keyword indicates that a Java method does not return a value?",
+    "options": [
+      "null",
+      "empty",
+      "static",
+      "void"
+    ],
+    "correctAnswer": 3,
+    "explanation": "The void keyword indicates that a method does not return a value to its caller."
+  },
+  {
+    "id": 8,
+    "category": "Java Fundamentals",
+    "topic": "Object-Oriented Programming",
+    "difficulty": "BEGINNER",
+    "question": "What is a constructor primarily used for in Java?",
+    "options": [
+      "To destroy an object",
+      "To initialize a newly created object",
+      "To import another class",
+      "To execute a loop"
+    ],
+    "correctAnswer": 1,
+    "explanation": "A constructor initializes an object when it is created using the new keyword."
+  },
+  {
+    "id": 9,
+    "category": "Java Fundamentals",
+    "topic": "Variables",
+    "difficulty": "BEGINNER",
+    "question": "Which keyword is used to declare a variable whose value cannot be reassigned after initialization?",
+    "options": [
+      "static",
+      "final",
+      "constant",
+      "fixed"
+    ],
+    "correctAnswer": 1,
+    "explanation": "The final keyword prevents a variable from being assigned a new value after it has been initialized."
+  },
+  {
+    "id": 10,
+    "category": "Java Fundamentals",
+    "topic": "Data Types",
+    "difficulty": "BEGINNER",
+    "question": "Which primitive data type is used to store a single character?",
+    "options": [
+      "String",
+      "char",
+      "boolean",
+      "byte[]"
+    ],
+    "correctAnswer": 1,
+    "explanation": "The char primitive type stores a single 16-bit Unicode character. String is a class, not a primitive type."
+  },
+  {
+    "id": 11,
+    "category": "Java Fundamentals",
+    "topic": "Strings",
+    "difficulty": "BEGINNER",
+    "question": "Which method should generally be used to compare the contents of two Java String objects?",
+    "options": [
+      "compare()",
+      "same()",
+      "equals()",
+      "contains()"
+    ],
+    "correctAnswer": 2,
+    "explanation": "The equals() method compares the character contents of two strings. The == operator compares object references."
+  },
+  {
+    "id": 12,
+    "category": "Java Fundamentals",
+    "topic": "Strings",
+    "difficulty": "BEGINNER",
+    "question": "What is printed by this statement? System.out.println(\"Java\" + 25);",
+    "options": [
+      "Java25",
+      "Java 25",
+      "25Java",
+      "A compilation error"
+    ],
+    "correctAnswer": 0,
+    "explanation": "When a String is combined with another value using +, Java converts the other value to a String and concatenates them. No space is added automatically."
+  },
+  {
+    "id": 13,
+    "category": "Java Fundamentals",
+    "topic": "Operators",
+    "difficulty": "BEGINNER",
+    "question": "What is the result of the Java expression 7 / 2 when both values are integers?",
+    "options": [
+      "3.5",
+      "4",
+      "3",
+      "3.0"
+    ],
+    "correctAnswer": 2,
+    "explanation": "Integer division discards the fractional part of the result. Therefore, 7 / 2 evaluates to 3."
+  },
+  {
+    "id": 14,
+    "category": "Java Fundamentals",
+    "topic": "Operators",
+    "difficulty": "BEGINNER",
+    "question": "What does the ++ operator do when used as a standalone statement with an integer variable?",
+    "options": [
+      "Decreases the value by one",
+      "Increases the value by one",
+      "Multiplies the value by two",
+      "Converts the value to a double"
+    ],
+    "correctAnswer": 1,
+    "explanation": "The increment operator (++) increases a numeric variable's value by one."
+  },
+  {
+    "id": 15,
+    "category": "Java Fundamentals",
+    "topic": "Operators",
+    "difficulty": "BEGINNER",
+    "question": "What is the result of the expression true && false?",
+    "options": [
+      "true",
+      "false",
+      "0",
+      "A compilation error"
+    ],
+    "correctAnswer": 1,
+    "explanation": "The && operator represents logical AND. The expression is true only when both operands are true."
+  },
+  {
+    "id": 16,
+    "category": "Java Fundamentals",
+    "topic": "Control Flow",
+    "difficulty": "BEGINNER",
+    "question": "Which keyword introduces an alternative branch when an if condition is false?",
+    "options": [
+      "otherwise",
+      "else",
+      "then",
+      "default"
+    ],
+    "correctAnswer": 1,
+    "explanation": "The else keyword introduces a block that runs when the associated if condition is false."
+  },
+  {
+    "id": 17,
+    "category": "Java Fundamentals",
+    "topic": "Loops",
+    "difficulty": "BEGINNER",
+    "question": "Which statement immediately exits the nearest enclosing loop?",
+    "options": [
+      "continue",
+      "return",
+      "break",
+      "next"
+    ],
+    "correctAnswer": 2,
+    "explanation": "The break statement terminates the nearest enclosing loop or switch statement."
+  },
+  {
+    "id": 18,
+    "category": "Java Fundamentals",
+    "topic": "Loops",
+    "difficulty": "BEGINNER",
+    "question": "What does the continue statement do inside a loop?",
+    "options": [
+      "Ends the entire program",
+      "Skips the rest of the current iteration and proceeds to the next iteration",
+      "Exits the loop immediately",
+      "Restarts the application"
+    ],
+    "correctAnswer": 1,
+    "explanation": "The continue statement skips the remaining statements in the current loop iteration and moves to the next iteration."
+  },
+  {
+    "id": 19,
+    "category": "Java Fundamentals",
+    "topic": "Arrays",
+    "difficulty": "BEGINNER",
+    "question": "What is the index of the first element in a Java array?",
+    "options": [
+      "0",
+      "1",
+      "-1",
+      "It depends on the array size"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Java arrays use zero-based indexing, so the first element is at index 0."
+  },
+  {
+    "id": 20,
+    "category": "Java Fundamentals",
+    "topic": "Arrays",
+    "difficulty": "BEGINNER",
+    "question": "Which expression returns the number of elements in an array named scores?",
+    "options": [
+      "scores.length()",
+      "scores.size()",
+      "scores.length",
+      "scores.count"
+    ],
+    "correctAnswer": 2,
+    "explanation": "Arrays provide a length field, accessed as scores.length. Unlike String, an array does not use a length() method."
+  },
+  {
+    "id": 21,
+    "category": "Java Fundamentals",
+    "topic": "Arrays",
+    "difficulty": "BEGINNER",
+    "question": "What happens if a program tries to access an array element using an index outside the array's valid range?",
+    "options": [
+      "Java returns null",
+      "Java automatically expands the array",
+      "An ArrayIndexOutOfBoundsException is thrown",
+      "The index is changed to the nearest valid index"
+    ],
+    "correctAnswer": 2,
+    "explanation": "Accessing an array with a negative index or an index greater than or equal to its length causes an ArrayIndexOutOfBoundsException at runtime."
+  },
+  {
+    "id": 22,
+    "category": "Java Fundamentals",
+    "topic": "Methods",
+    "difficulty": "BEGINNER",
+    "question": "In a method declaration, what is a parameter?",
+    "options": [
+      "A value returned by the method",
+      "A variable listed in the method declaration that receives an argument",
+      "The name of the class",
+      "A statement that ends the method"
+    ],
+    "correctAnswer": 1,
+    "explanation": "A parameter is a variable declared in a method's parameter list. An argument is the actual value supplied when the method is called."
+  },
+  {
+    "id": 23,
+    "category": "Java Fundamentals",
+    "topic": "Methods",
+    "difficulty": "BEGINNER",
+    "question": "Which keyword sends a value back to the code that called a method?",
+    "options": [
+      "break",
+      "yield",
+      "return",
+      "send"
+    ],
+    "correctAnswer": 2,
+    "explanation": "The return statement ends a method and can provide a value to the caller. A void method can use return without a value."
+  },
+  {
+    "id": 24,
+    "category": "Java Fundamentals",
+    "topic": "Methods",
+    "difficulty": "BEGINNER",
+    "question": "What is method overloading in Java?",
+    "options": [
+      "Defining multiple methods with the same name but different parameter lists",
+      "Defining two methods with identical names and parameter lists in the same class",
+      "Calling a method more than once",
+      "Making a method private"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Method overloading allows methods to share a name when their parameter lists differ. The return type alone is not enough to overload a method."
+  },
+  {
+    "id": 25,
+    "category": "Java Fundamentals",
+    "topic": "Methods",
+    "difficulty": "BEGINNER",
+    "question": "When a primitive variable is passed to a Java method, what does the method receive?",
+    "options": [
+      "A reference to the original variable",
+      "A copy of the variable's value",
+      "The variable's name as text",
+      "A pointer that can change the original variable directly"
+    ],
+    "correctAnswer": 1,
+    "explanation": "Java passes arguments by value. For a primitive argument, the method receives a copy of the primitive value, so reassigning its parameter does not change the caller's variable."
+  },
+  {
+    "id": 26,
+    "category": "Java Fundamentals",
+    "topic": "Type Casting",
+    "difficulty": "BEGINNER",
+    "question": "Which type of conversion happens when an int value is assigned to a double variable without an explicit cast?",
+    "options": [
+      "Narrowing conversion",
+      "Widening conversion",
+      "String conversion",
+      "No conversion is possible"
+    ],
+    "correctAnswer": 1,
+    "explanation": "Converting an int to a double is a widening primitive conversion. Java performs it automatically because double can represent a wider range of numeric values."
+  },
+  {
+    "id": 27,
+    "category": "Java Fundamentals",
+    "topic": "Type Casting",
+    "difficulty": "BEGINNER",
+    "question": "Which statement correctly converts the double value 9.8 to an int using an explicit cast?",
+    "options": [
+      "int value = 9.8;",
+      "int value = (int) 9.8;",
+      "int value = double(9.8);",
+      "int value = cast 9.8;"
+    ],
+    "correctAnswer": 1,
+    "explanation": "An explicit cast, (int), converts the double to an int. The fractional part is discarded, so the resulting value is 9."
+  },
+  {
+    "id": 28,
+    "category": "Java Fundamentals",
+    "topic": "Exceptions",
+    "difficulty": "BEGINNER",
+    "question": "Which pair of keywords is used to handle an exception in Java?",
+    "options": [
+      "if and else",
+      "try and catch",
+      "throw and final",
+      "check and handle"
+    ],
+    "correctAnswer": 1,
+    "explanation": "Code that might throw an exception is placed in a try block. A catch block can handle an exception of a specified type."
+  },
+  {
+    "id": 29,
+    "category": "Java Fundamentals",
+    "topic": "Exceptions",
+    "difficulty": "BEGINNER",
+    "question": "When does a finally block normally execute in a try-catch statement?",
+    "options": [
+      "Only when an exception occurs",
+      "Only when no exception occurs",
+      "Whether or not an exception occurs",
+      "Only when the catch block contains a return statement"
+    ],
+    "correctAnswer": 2,
+    "explanation": "A finally block normally executes after the try and catch processing, whether or not an exception was thrown. There are exceptional situations, such as the JVM terminating, in which it may not run."
+  },
+  {
+    "id": 30,
+    "category": "Java Fundamentals",
+    "topic": "Collections",
+    "difficulty": "BEGINNER",
+    "question": "Which Java collection is commonly used to store an ordered, resizable list of elements?",
+    "options": [
+      "ArrayList",
+      "HashMap",
+      "HashSet",
+      "StringBuilder"
+    ],
+    "correctAnswer": 0,
+    "explanation": "ArrayList implements the List interface and provides a resizable array. It maintains element order and allows indexed access."
+  },
+  {
+    "id": 31,
+    "category": "Java Fundamentals",
+    "topic": "Static Members",
+    "difficulty": "INTERMEDIATE",
+    "question": "What is true about a static variable declared in a Java class?",
+    "options": [
+      "Each object receives its own independent copy",
+      "One class-level variable is shared by instances of the class",
+      "It can only be accessed from a constructor",
+      "It must be assigned a new value every time an object is created"
+    ],
+    "correctAnswer": 1,
+    "explanation": "A static field belongs to the class rather than to an individual object. Instances of the class share that field."
+  },
+  {
+    "id": 32,
+    "category": "Java Fundamentals",
+    "topic": "Static Members",
+    "difficulty": "INTERMEDIATE",
+    "question": "Which statement correctly calls a static method named parse() in a class named NumberHelper?",
+    "options": [
+      "NumberHelper.parse()",
+      "new NumberHelper.parse()",
+      "this.NumberHelper.parse()",
+      "static NumberHelper.parse()"
+    ],
+    "correctAnswer": 0,
+    "explanation": "A static method can be called using the class name followed by the method name, such as NumberHelper.parse(), when its access level permits the call."
+  },
+  {
+    "id": 33,
+    "category": "Java Fundamentals",
+    "topic": "Access Modifiers",
+    "difficulty": "INTERMEDIATE",
+    "question": "Which access modifier allows a member to be accessed only from within the class in which it is declared?",
+    "options": [
+      "public",
+      "protected",
+      "private",
+      "default"
+    ],
+    "correctAnswer": 2,
+    "explanation": "A private member is accessible only within its declaring top-level class, including from its nested classes. Other classes cannot access it directly."
+  },
+  {
+    "id": 34,
+    "category": "Java Fundamentals",
+    "topic": "Access Modifiers",
+    "difficulty": "INTERMEDIATE",
+    "question": "If no access modifier is written for a top-level class member, what access level does it have?",
+    "options": [
+      "public",
+      "private",
+      "protected",
+      "Package-private"
+    ],
+    "correctAnswer": 3,
+    "explanation": "When no access modifier is specified, a class member has package-private access. It can be accessed by other code in the same package, subject to the usual language rules."
+  },
+  {
+    "id": 35,
+    "category": "Java Fundamentals",
+    "topic": "Classes and Objects",
+    "difficulty": "INTERMEDIATE",
+    "question": "What is the relationship between a class and an object in Java?",
+    "options": [
+      "A class is an instance created from an object",
+      "An object is an instance of a class",
+      "A class and an object are always the same thing",
+      "An object is used only to define methods"
+    ],
+    "correctAnswer": 1,
+    "explanation": "A class defines the structure and behavior of objects. An object is a particular instance of that class."
+  },
+  {
+    "id": 36,
+    "category": "Java Fundamentals",
+    "topic": "Classes and Objects",
+    "difficulty": "INTERMEDIATE",
+    "question": "Given a class named Book with a no-argument constructor, what does the statement Book novel = new Book(); do?",
+    "options": [
+      "Declares a class named novel",
+      "Creates a Book object and stores its reference in novel",
+      "Calls a static method named Book",
+      "Copies an existing Book object"
+    ],
+    "correctAnswer": 1,
+    "explanation": "The new operator creates an object by invoking a constructor. The variable novel holds a reference to the newly created Book object."
+  },
+  {
+    "id": 37,
+    "category": "Java Fundamentals",
+    "topic": "Classes and Objects",
+    "difficulty": "INTERMEDIATE",
+    "question": "Why are fields often declared private and accessed through public methods?",
+    "options": [
+      "To prevent the class from being instantiated",
+      "To support encapsulation and control how data is accessed or changed",
+      "To make every field static",
+      "To allow fields to be accessed from any package"
+    ],
+    "correctAnswer": 1,
+    "explanation": "Encapsulation hides an object's internal state and exposes controlled operations. Methods can validate or constrain changes to private fields."
+  },
+  {
+    "id": 38,
+    "category": "Java Fundamentals",
+    "topic": "Inheritance",
+    "difficulty": "INTERMEDIATE",
+    "question": "Which keyword is used when one Java class inherits from another class?",
+    "options": [
+      "implements",
+      "inherits",
+      "extends",
+      "super"
+    ],
+    "correctAnswer": 2,
+    "explanation": "A class uses extends to declare that it directly inherits from another class. The implements keyword is used for interfaces."
+  },
+  {
+    "id": 39,
+    "category": "Java Fundamentals",
+    "topic": "Inheritance",
+    "difficulty": "INTERMEDIATE",
+    "question": "What does the super keyword commonly allow a subclass constructor to do?",
+    "options": [
+      "Call a constructor in its superclass",
+      "Create a new superclass automatically",
+      "Prevent the superclass from being instantiated",
+      "Override every method in the superclass"
+    ],
+    "correctAnswer": 0,
+    "explanation": "A subclass constructor can use super(...) to invoke a superclass constructor. When used, that constructor invocation must be the first statement in the constructor."
+  },
+  {
+    "id": 40,
+    "category": "Java Fundamentals",
+    "topic": "Polymorphism",
+    "difficulty": "INTERMEDIATE",
+    "question": "What is runtime polymorphism commonly demonstrated by in Java?",
+    "options": [
+      "A subclass overriding an instance method that is invoked through a superclass reference",
+      "Two local variables having the same name in one scope",
+      "A method having several parameters",
+      "A class declaring multiple constructors"
+    ],
+    "correctAnswer": 0,
+    "explanation": "With method overriding, the implementation that runs is selected according to the actual object's class at runtime, even when the reference type is a superclass."
+  },
+  {
+    "id": 41,
+    "category": "Java Fundamentals",
+    "topic": "Polymorphism",
+    "difficulty": "INTERMEDIATE",
+    "question": "Consider: Animal animal = new Dog(); animal.makeSound(); If Dog overrides makeSound(), which implementation runs?",
+    "options": [
+      "Animal's implementation always runs because the reference type is Animal",
+      "Dog's implementation runs because the actual object is a Dog",
+      "Both implementations always run",
+      "The code does not compile because the reference and object types differ"
+    ],
+    "correctAnswer": 1,
+    "explanation": "Overridden instance methods use dynamic dispatch. The implementation belonging to the actual object type, Dog, runs."
+  },
+  {
+    "id": 42,
+    "category": "Java Fundamentals",
+    "topic": "Interfaces and Abstract Classes",
+    "difficulty": "INTERMEDIATE",
+    "question": "Which statement about a Java interface is correct?",
+    "options": [
+      "A class can implement multiple interfaces",
+      "A class can implement only one interface",
+      "An interface can be instantiated directly with new",
+      "An interface cannot declare methods"
+    ],
+    "correctAnswer": 0,
+    "explanation": "A Java class can implement multiple interfaces, allowing it to provide implementations for multiple sets of behaviors."
+  },
+  {
+    "id": 43,
+    "category": "Java Fundamentals",
+    "topic": "Interfaces and Abstract Classes",
+    "difficulty": "INTERMEDIATE",
+    "question": "Which statement about an abstract class is correct?",
+    "options": [
+      "It can be instantiated directly",
+      "It cannot have constructors",
+      "It can contain both abstract and concrete methods",
+      "It cannot have instance fields"
+    ],
+    "correctAnswer": 2,
+    "explanation": "An abstract class cannot be instantiated directly, but it can have constructors, fields, concrete methods, and abstract methods."
+  },
+  {
+    "id": 44,
+    "category": "Java Fundamentals",
+    "topic": "Collections",
+    "difficulty": "INTERMEDIATE",
+    "question": "Which collection type is designed to store key-value pairs, with unique keys?",
+    "options": [
+      "ArrayList",
+      "HashMap",
+      "HashSet",
+      "LinkedList"
+    ],
+    "correctAnswer": 1,
+    "explanation": "HashMap stores mappings from keys to values. Keys are unique; adding a mapping for an existing key replaces its previous value."
+  },
+  {
+    "id": 45,
+    "category": "Java Fundamentals",
+    "topic": "Collections",
+    "difficulty": "INTERMEDIATE",
+    "question": "What happens when you add a duplicate value to a HashSet?",
+    "options": [
+      "The duplicate is stored at the end",
+      "The existing value is replaced with a new object",
+      "The set does not add a second copy of the element",
+      "A compilation error occurs"
+    ],
+    "correctAnswer": 2,
+    "explanation": "A Set does not contain duplicate elements. Adding an element that is already present does not add another copy."
+  },
+  {
+    "id": 46,
+    "category": "Java Fundamentals",
+    "topic": "Collections",
+    "difficulty": "INTERMEDIATE",
+    "question": "What does the following code print? List<String> names = new ArrayList<>(); names.add(\"Ava\"); names.add(\"Noah\"); names.set(0, \"Mia\"); System.out.println(names.get(0));",
+    "options": [
+      "Ava",
+      "Noah",
+      "Mia",
+      "null"
+    ],
+    "correctAnswer": 2,
+    "explanation": "The set(0, \"Mia\") call replaces the element at index 0. The subsequent get(0) call therefore returns Mia."
+  },
+  {
+    "id": 47,
+    "category": "Java Fundamentals",
+    "topic": "String Comparison",
+    "difficulty": "INTERMEDIATE",
+    "question": "What is the main difference between == and equals() when comparing two String objects?",
+    "options": [
+      "Both always compare the character contents",
+      "== compares references, while equals() compares string contents",
+      "== compares string contents, while equals() compares references",
+      "equals() can only compare strings with different lengths"
+    ],
+    "correctAnswer": 1,
+    "explanation": "For objects, == checks whether two references refer to the same object. String.equals() checks whether the strings contain the same sequence of characters."
+  },
+  {
+    "id": 48,
+    "category": "Java Fundamentals",
+    "topic": "String Comparison",
+    "difficulty": "INTERMEDIATE",
+    "question": "What is printed by this code? String first = new String(\"Java\"); String second = new String(\"Java\"); System.out.println(first == second);",
+    "options": [
+      "true",
+      "false",
+      "Java",
+      "A compilation error"
+    ],
+    "correctAnswer": 1,
+    "explanation": "Each new String expression creates a distinct String object. The == operator compares references, so the result is false even though the contents are equal."
+  },
+  {
+    "id": 49,
+    "category": "Java Fundamentals",
+    "topic": "Code Reading",
+    "difficulty": "INTERMEDIATE",
+    "question": "What is printed by this code? int total = 0; for (int i = 1; i <= 3; i++) { total += i; } System.out.println(total);",
+    "options": [
+      "3",
+      "5",
+      "6",
+      "7"
+    ],
+    "correctAnswer": 2,
+    "explanation": "The loop adds 1, then 2, then 3 to total. The final value is 1 + 2 + 3 = 6."
+  },
+  {
+    "id": 50,
+    "category": "Java Fundamentals",
+    "topic": "Code Reading",
+    "difficulty": "INTERMEDIATE",
+    "question": "What is printed by this code? int value = 5; changeValue(value); System.out.println(value); where changeValue is defined as: static void changeValue(int number) { number = 10; }",
+    "options": [
+      "5",
+      "10",
+      "0",
+      "A compilation error"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Java passes primitive arguments by value. The method changes its local copy named number, not the caller's variable value, so 5 is printed."
+  },
+  {
+    "id": 51,
+    "category": "Java Fundamentals",
+    "topic": "Generics",
+    "difficulty": "ADVANCED",
+    "question": "What is the primary benefit of using generics in Java collections?",
+    "options": [
+      "They make every collection automatically thread-safe",
+      "They provide compile-time type checking and reduce the need for explicit casts",
+      "They allow a collection to store primitive values directly",
+      "They guarantee that collection operations are always faster"
+    ],
+    "correctAnswer": 1,
+    "explanation": "Generics let you specify the type of elements a collection is intended to hold. The compiler can catch many type mismatches and callers generally do not need to cast retrieved values."
+  },
+  {
+    "id": 52,
+    "category": "Java Fundamentals",
+    "topic": "Generics",
+    "difficulty": "ADVANCED",
+    "question": "Given the declaration List<? extends Number> values, which statement is generally safe?",
+    "options": [
+      "values.add(10);",
+      "values.add(3.14);",
+      "Number value = values.get(0);",
+      "values.add(new Object());"
+    ],
+    "correctAnswer": 2,
+    "explanation": "An extends wildcard means the list contains some specific type that is Number or a subtype of Number. You can safely read an element as Number, but you generally cannot add a Number value because the exact element subtype is unknown. Null is the exception."
+  },
+  {
+    "id": 53,
+    "category": "Java Fundamentals",
+    "topic": "Generics",
+    "difficulty": "ADVANCED",
+    "question": "What does Java type erasure mean for generic types?",
+    "options": [
+      "Generic type information is generally removed from the compiled representation, with compiler-generated casts and checks where needed",
+      "Generic collections delete their elements after each method call",
+      "A generic class can only be used once",
+      "All generic types become String at runtime"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Java implements generics primarily through type erasure. The compiler uses generic type information for checking and then translates much of it into bytecode that uses erased types, inserting casts and other checks as needed."
+  },
+  {
+    "id": 54,
+    "category": "Java Fundamentals",
+    "topic": "Collections",
+    "difficulty": "ADVANCED",
+    "question": "What is an important requirement for objects used as keys in a HashMap?",
+    "options": [
+      "Their hashCode() must return a different value from every other object",
+      "Their equals() and hashCode() implementations must be consistent",
+      "They must implement the List interface",
+      "They must be immutable in every possible case"
+    ],
+    "correctAnswer": 1,
+    "explanation": "If two objects are equal according to equals(), they must return the same hash code. A key's equality and hash-code behavior should also remain stable while it is stored in the map."
+  },
+  {
+    "id": 55,
+    "category": "Java Fundamentals",
+    "topic": "Collections",
+    "difficulty": "ADVANCED",
+    "question": "What is the main difference between HashMap and TreeMap?",
+    "options": [
+      "HashMap allows null values, while TreeMap never does",
+      "TreeMap maintains its entries in sorted key order, while HashMap does not guarantee iteration order",
+      "HashMap stores only integer keys, while TreeMap stores only String keys",
+      "TreeMap is always faster than HashMap"
+    ],
+    "correctAnswer": 1,
+    "explanation": "TreeMap orders entries by their keys, using natural ordering or a supplied Comparator. HashMap does not guarantee a particular iteration order."
+  },
+  {
+    "id": 56,
+    "category": "Java Fundamentals",
+    "topic": "Collections",
+    "difficulty": "ADVANCED",
+    "question": "What is the purpose of the Iterator remove() method?",
+    "options": [
+      "To remove the current element safely during iteration when supported",
+      "To remove every element from the collection",
+      "To move the iterator to the previous element",
+      "To sort the collection"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Iterator.remove() removes the last element returned by that iterator, when the operation is supported. It is the iterator's supported way to remove an element during iteration."
+  },
+  {
+    "id": 57,
+    "category": "Java Fundamentals",
+    "topic": "Lambda Expressions",
+    "difficulty": "ADVANCED",
+    "question": "What does the following lambda expression represent? (String name) -> name.length()",
+    "options": [
+      "A class declaration",
+      "A function that accepts a String and returns its length",
+      "A loop over every character in a String",
+      "A constructor reference"
+    ],
+    "correctAnswer": 1,
+    "explanation": "The lambda takes a String parameter named name and evaluates name.length(). Its target functional interface determines the required parameter and return types."
+  },
+  {
+    "id": 58,
+    "category": "Java Fundamentals",
+    "topic": "Lambda Expressions",
+    "difficulty": "ADVANCED",
+    "question": "A local variable used inside a lambda expression must be what?",
+    "options": [
+      "Declared static",
+      "Declared public",
+      "Final or effectively final",
+      "An instance of a collection"
+    ],
+    "correctAnswer": 2,
+    "explanation": "A lambda can capture a local variable only if it is final or effectively final, meaning it is not reassigned after initialization."
+  },
+  {
+    "id": 59,
+    "category": "Java Fundamentals",
+    "topic": "Stream API",
+    "difficulty": "ADVANCED",
+    "question": "Which statement about Java Stream operations is correct?",
+    "options": [
+      "Intermediate operations such as filter() are generally lazy",
+      "Every intermediate operation immediately processes the entire stream",
+      "A stream can always be reused after a terminal operation",
+      "A stream can only process arrays"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Intermediate stream operations are lazy. Processing normally begins when a terminal operation is invoked, and a stream should not be reused after a terminal operation."
+  },
+  {
+    "id": 60,
+    "category": "Java Fundamentals",
+    "topic": "Stream API",
+    "difficulty": "ADVANCED",
+    "question": "What does this stream pipeline produce? List<Integer> result = numbers.stream().filter(n -> n > 5).toList();",
+    "options": [
+      "A list containing values greater than 5",
+      "A list containing values less than or equal to 5",
+      "The number of values greater than 5",
+      "A sorted version of the original list"
+    ],
+    "correctAnswer": 0,
+    "explanation": "filter() keeps elements that satisfy the predicate n > 5. toList() collects the resulting stream elements into an unmodifiable list."
+  },
+  {
+    "id": 61,
+    "category": "Java Fundamentals",
+    "topic": "Stream API",
+    "difficulty": "ADVANCED",
+    "question": "Which Stream terminal operation is commonly used to combine elements into a single result, such as a sum?",
+    "options": [
+      "filter()",
+      "map()",
+      "reduce()",
+      "peek()"
+    ],
+    "correctAnswer": 2,
+    "explanation": "reduce() combines stream elements into a single result using an accumulation operation. Numeric streams also provide convenient operations such as sum()."
+  },
+  {
+    "id": 62,
+    "category": "Java Fundamentals",
+    "topic": "Functional Interfaces",
+    "difficulty": "ADVANCED",
+    "question": "What defines a functional interface in Java?",
+    "options": [
+      "It has exactly one abstract method",
+      "It cannot contain default methods",
+      "It must be named Function",
+      "It can only be implemented by a lambda expression"
+    ],
+    "correctAnswer": 0,
+    "explanation": "A functional interface has exactly one abstract method, making it suitable as a lambda expression target. It may still contain default and static methods."
+  },
+  {
+    "id": 63,
+    "category": "Java Fundamentals",
+    "topic": "Functional Interfaces",
+    "difficulty": "ADVANCED",
+    "question": "Which standard functional interface accepts a value and produces a result?",
+    "options": [
+      "Consumer<T>",
+      "Supplier<T>",
+      "Function<T, R>",
+      "Runnable"
+    ],
+    "correctAnswer": 2,
+    "explanation": "Function<T, R> represents an operation that accepts an argument of type T and returns a result of type R. Consumer accepts a value without returning a result, while Supplier provides a result without accepting an argument."
+  },
+  {
+    "id": 64,
+    "category": "Java Fundamentals",
+    "topic": "Exception Handling",
+    "difficulty": "ADVANCED",
+    "question": "Which statement best describes the difference between checked and unchecked exceptions?",
+    "options": [
+      "Checked exceptions must be caught or declared; unchecked exceptions are not subject to that compile-time requirement",
+      "Unchecked exceptions can only occur during compilation",
+      "Checked exceptions are always caused by syntax errors",
+      "There is no difference in how the compiler treats them"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Checked exceptions are exceptions other than RuntimeException and its subclasses and Error and its subclasses; the compiler requires them to be caught or declared. Runtime exceptions are unchecked."
+  },
+  {
+    "id": 65,
+    "category": "Java Fundamentals",
+    "topic": "Exception Handling",
+    "difficulty": "ADVANCED",
+    "question": "What is try-with-resources designed to do?",
+    "options": [
+      "Retry a failed operation automatically",
+      "Close declared resources automatically when the try statement finishes",
+      "Convert every checked exception into a runtime exception",
+      "Prevent exceptions from being thrown"
+    ],
+    "correctAnswer": 1,
+    "explanation": "Try-with-resources automatically closes resources that implement AutoCloseable when the statement completes, including when an exception occurs."
+  },
+  {
+    "id": 66,
+    "category": "Java Fundamentals",
+    "topic": "Optional",
+    "difficulty": "ADVANCED",
+    "question": "What is the primary purpose of java.util.Optional?",
+    "options": [
+      "To represent a value that may or may not be present",
+      "To make every object immutable",
+      "To replace all Java exceptions",
+      "To store multiple values in sorted order"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Optional is a container that may hold a non-null value or be empty. It can make the possibility of an absent result explicit in an API."
+  },
+  {
+    "id": 67,
+    "category": "Java Fundamentals",
+    "topic": "Optional",
+    "difficulty": "ADVANCED",
+    "question": "What is the difference between Optional.orElse() and Optional.orElseGet()?",
+    "options": [
+      "orElse() accepts a fallback value, while orElseGet() accepts a Supplier for a fallback value",
+      "orElse() throws an exception, while orElseGet() never does",
+      "orElseGet() can only be used with String values",
+      "They are identical in every respect"
+    ],
+    "correctAnswer": 0,
+    "explanation": "orElse() receives a fallback value that is evaluated before the method call. orElseGet() receives a Supplier that is invoked only when the Optional is empty."
+  },
+  {
+    "id": 68,
+    "category": "Java Fundamentals",
+    "topic": "Records and Modern Java",
+    "difficulty": "ADVANCED",
+    "question": "What is a Java record primarily intended to represent?",
+    "options": [
+      "A concise class for carrying a fixed set of data components",
+      "A class that must contain only static methods",
+      "A replacement for every interface",
+      "A database connection"
+    ],
+    "correctAnswer": 0,
+    "explanation": "A record provides a compact way to declare a data-oriented class. The compiler generates component fields, accessors, a canonical constructor, equals(), hashCode(), and toString()."
+  },
+  {
+    "id": 69,
+    "category": "Java Fundamentals",
+    "topic": "Records and Modern Java",
+    "difficulty": "ADVANCED",
+    "question": "Which statement about a Java record is correct?",
+    "options": [
+      "A record can extend any class",
+      "A record is implicitly final and cannot extend another class",
+      "A record cannot implement an interface",
+      "A record's component fields are public and directly writable"
+    ],
+    "correctAnswer": 1,
+    "explanation": "A record is implicitly final and extends java.lang.Record, so it cannot extend another class. It can implement interfaces, and its component fields are private and final."
+  },
+  {
+    "id": 70,
+    "category": "Java Fundamentals",
+    "topic": "Immutability",
+    "difficulty": "ADVANCED",
+    "question": "Which design choice best helps make a class immutable?",
+    "options": [
+      "Expose all fields as public and allow them to be reassigned",
+      "Provide setters for every field",
+      "Make the class final, keep fields private and final, and avoid exposing mutable internal state",
+      "Declare every field static"
+    ],
+    "correctAnswer": 2,
+    "explanation": "An immutable class prevents its observable state from changing after construction. Common techniques include private final fields, no setters, defensive copies of mutable inputs and outputs, and preventing subclasses from changing behavior."
+  }
+]

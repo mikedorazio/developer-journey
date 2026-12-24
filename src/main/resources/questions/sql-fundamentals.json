@@ -1,0 +1,183 @@
+
+[
+  {
+    "id": 201,
+    "category": "SQL and Databases",
+    "topic": "Database Basics",
+    "difficulty": "BEGINNER",
+    "question": "What does SQL stand for?",
+    "options": [
+      "Simple Query Language",
+      "Structured Query Language",
+      "Standard Question Language",
+      "Sequential Query Logic"
+    ],
+    "correctAnswer": 1,
+    "explanation": "SQL stands for Structured Query Language. It is used to define, retrieve, manipulate, and manage data in relational databases."
+  },
+  {
+    "id": 202,
+    "category": "SQL and Databases",
+    "topic": "Database Basics",
+    "difficulty": "BEGINNER",
+    "question": "What is a relational database?",
+    "options": [
+      "A database that stores only text",
+      "A database that organizes data into related tables",
+      "A database that cannot use SQL",
+      "A database that stores data only in files"
+    ],
+    "correctAnswer": 1,
+    "explanation": "A relational database organizes data into tables consisting of rows and columns. Relationships can be established between tables using keys."
+  },
+  {
+    "id": 203,
+    "category": "SQL and Databases",
+    "topic": "SELECT",
+    "difficulty": "BEGINNER",
+    "question": "Which SQL statement retrieves data from a table?",
+    "options": [
+      "GET",
+      "READ",
+      "SELECT",
+      "FETCH"
+    ],
+    "correctAnswer": 2,
+    "explanation": "SELECT retrieves data from one or more database tables."
+  },
+  {
+    "id": 204,
+    "category": "SQL and Databases",
+    "topic": "SELECT",
+    "difficulty": "BEGINNER",
+    "question": "What does SELECT * FROM employees return?",
+    "options": [
+      "Only the first employee",
+      "All columns and rows from the employees table",
+      "Only employee names",
+      "The structure of the employees table"
+    ],
+    "correctAnswer": 1,
+    "explanation": "The asterisk (*) selects all columns. Without a WHERE clause, all rows are returned."
+  },
+  {
+    "id": 205,
+    "category": "SQL and Databases",
+    "topic": "WHERE",
+    "difficulty": "BEGINNER",
+    "question": "Which SQL clause filters rows based on a condition?",
+    "options": [
+      "ORDER BY",
+      "GROUP BY",
+      "WHERE",
+      "SELECT"
+    ],
+    "correctAnswer": 2,
+    "explanation": "The WHERE clause filters rows according to a specified condition."
+  },
+  {
+    "id": 206,
+    "category": "SQL and Databases",
+    "topic": "ORDER BY",
+    "difficulty": "BEGINNER",
+    "question": "What is the default sort direction of ORDER BY?",
+    "options": [
+      "Descending",
+      "Ascending",
+      "Random",
+      "Alphabetical only"
+    ],
+    "correctAnswer": 1,
+    "explanation": "ORDER BY sorts results in ascending order by default. ASC can be specified explicitly, while DESC requests descending order."
+  },
+  {
+    "id": 207,
+    "category": "SQL and Databases",
+    "topic": "INSERT",
+    "difficulty": "BEGINNER",
+    "question": "Which SQL statement adds a new row to a table?",
+    "options": [
+      "UPDATE",
+      "ALTER",
+      "INSERT",
+      "CREATE"
+    ],
+    "correctAnswer": 2,
+    "explanation": "INSERT INTO adds new rows to an existing database table."
+  },
+  {
+    "id": 208,
+    "category": "SQL and Databases",
+    "topic": "UPDATE",
+    "difficulty": "BEGINNER",
+    "question": "What happens if you execute an UPDATE statement without a WHERE clause?",
+    "options": [
+      "The database rejects the statement",
+      "Only the first row is updated",
+      "Every row in the table is updated",
+      "A new table is created"
+    ],
+    "correctAnswer": 2,
+    "explanation": "Without a WHERE clause, UPDATE affects every row in the table. Always verify the intended rows before executing an UPDATE statement."
+  },
+  {
+    "id": 209,
+    "category": "SQL and Databases",
+    "topic": "DELETE",
+    "difficulty": "BEGINNER",
+    "question": "Which SQL statement removes rows from a table?",
+    "options": [
+      "REMOVE",
+      "DROP",
+      "DELETE",
+      "ERASE"
+    ],
+    "correctAnswer": 2,
+    "explanation": "DELETE removes rows from a table. A WHERE clause can restrict which rows are deleted."
+  },
+  {
+    "id": 210,
+    "category": "SQL and Databases",
+    "topic": "Primary Keys",
+    "difficulty": "BEGINNER",
+    "question": "What is the purpose of a primary key?",
+    "options": [
+      "To sort records alphabetically",
+      "To uniquely identify each row in a table",
+      "To encrypt database records",
+      "To automatically create relationships between all tables"
+    ],
+    "correctAnswer": 1,
+    "explanation": "A primary key uniquely identifies each row in a table. Primary key values must be unique and cannot be NULL."
+  },
+  {
+    "id": 211,
+    "category": "SQL and Databases",
+    "topic": "Foreign Keys",
+    "difficulty": "BEGINNER",
+    "question": "What is a foreign key used for?",
+    "options": [
+      "To encrypt a column",
+      "To uniquely identify every database",
+      "To establish a relationship between tables",
+      "To sort query results"
+    ],
+    "correctAnswer": 2,
+    "explanation": "A foreign key references a primary key or another eligible unique key in another table, helping enforce referential integrity."
+  },
+  {
+    "id": 212,
+    "category": "SQL and Databases",
+    "topic": "JOIN",
+    "difficulty": "BEGINNER",
+    "question": "What does an INNER JOIN return?",
+    "options": [
+      "Every row from the left table",
+      "Only rows with matching values in both tables",
+      "Every row from both tables regardless of matches",
+      "Only rows without matching values"
+    ],
+    "correctAnswer": 1,
+    "explanation": "An INNER JOIN returns rows where the join condition matches records from both tables."
+  }
+]
