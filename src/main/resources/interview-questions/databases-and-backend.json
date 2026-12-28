@@ -118,5 +118,190 @@
       "What is a deadlock, and how might an application respond to one?"
     ],
     "estimatedMinutes": 25
-  }
+  },
+
+{
+  "id": "INT-049",
+  "category": "Databases and Backend Engineering",
+  "topic": "SQL NULL Handling",
+  "difficulty": "BEGINNER",
+  "questionType": "CODING_CHALLENGE",
+  "title": "Find the SQL NULL Comparison Bug",
+  "question": "A developer writes a query to find employees who have not been assigned a department. The query returns no rows, even though several employees have a NULL department_id. Identify the problem and correct the query.",
+  "context": "Problematic SQL:\n\nSELECT employee_id, employee_name\nFROM Employee\nWHERE department_id = NULL;",
+  "hints": [
+    "NULL represents an unknown or missing value.",
+    "Comparing NULL using the equals operator does not behave like comparing ordinary values.",
+    "SQL provides a specific operator for testing whether a value is NULL."
+  ],
+  "expectedApproach": "SQL uses three-valued logic: TRUE, FALSE, and UNKNOWN. An equality comparison with NULL evaluates to UNKNOWN rather than TRUE, so the WHERE clause does not select those rows. Use IS NULL to find missing values and IS NOT NULL to find populated values.",
+  "sampleSolution": "SELECT employee_id, employee_name\nFROM Employee\nWHERE department_id IS NULL;",
+  "evaluationCriteria": [
+    "Identifies the incorrect use of = NULL.",
+    "Explains why NULL comparisons produce UNKNOWN.",
+    "Uses IS NULL to locate missing values.",
+    "Understands the difference between IS NULL and IS NOT NULL.",
+    "Recognizes that NULL is not the same as an empty string or zero."
+  ],
+  "followUpQuestions": [
+    "What does SQL's three-valued logic mean?",
+    "What is the difference between COUNT(*) and COUNT(column_name) when NULL values exist?",
+    "How does COALESCE help when working with NULL values?"
+  ],
+  "estimatedMinutes": 12
+},
+{
+  "id": "INT-050",
+  "category": "Databases and Backend Engineering",
+  "topic": "SQL Aggregation",
+  "difficulty": "BEGINNER",
+  "questionType": "CODING_CHALLENGE",
+  "title": "Correct a GROUP BY and HAVING Query",
+  "question": "A developer needs a report showing departments with more than five employees. Their query attempts to filter the employee count using WHERE and fails. Explain the problem and write a corrected query.",
+  "context": "Problematic SQL:\n\nSELECT department_id, COUNT(*) AS employee_count\nFROM Employee\nWHERE COUNT(*) > 5\nGROUP BY department_id;",
+  "hints": [
+    "WHERE filters individual rows before grouping.",
+    "COUNT(*) is an aggregate calculated for a group.",
+    "SQL provides a separate clause for filtering grouped results."
+  ],
+  "expectedApproach": "WHERE filters rows before GROUP BY performs aggregation. Aggregate expressions such as COUNT(*) cannot normally be used in the WHERE clause at that stage. HAVING filters groups after aggregation. Group by department_id and use HAVING COUNT(*) > 5.",
+  "sampleSolution": "SELECT\n    department_id,\n    COUNT(*) AS employee_count\nFROM Employee\nGROUP BY department_id\nHAVING COUNT(*) > 5\nORDER BY employee_count DESC;",
+  "evaluationCriteria": [
+    "Identifies why COUNT(*) cannot be used in this WHERE clause.",
+    "Uses GROUP BY to aggregate employees by department.",
+    "Uses HAVING to filter the aggregated groups.",
+    "Explains the difference between WHERE and HAVING.",
+    "Recognizes that COUNT(*) counts rows, including rows containing NULL values in individual columns."
+  ],
+  "followUpQuestions": [
+    "What is the difference between COUNT(*) and COUNT(department_id)?",
+    "Can a query contain both WHERE and HAVING?",
+    "What happens if department_id is NULL?"
+  ],
+  "estimatedMinutes": 15
+},
+{
+  "id": "INT-051",
+  "category": "Databases and Backend Engineering",
+  "topic": "Database Constraints",
+  "difficulty": "INTERMEDIATE",
+  "questionType": "CODING_CHALLENGE",
+  "title": "Prevent Invalid Database Records",
+  "question": "An employee application must prevent duplicate email addresses and ensure that every employee has a name and email address. Currently, these rules are enforced only in the application code. Explain why that may be insufficient and propose database-level constraints.",
+  "context": "Current table:\n\nCREATE TABLE Employee (\n    employee_id INT PRIMARY KEY,\n    employee_name VARCHAR(100),\n    email VARCHAR(255)\n);\n\nAssume employee_name and email are required, and email must be unique.",
+  "hints": [
+    "Application validation and database validation serve different purposes.",
+    "Two requests can attempt to insert the same email at nearly the same time.",
+    "Consider NOT NULL and UNIQUE constraints."
+  ],
+  "expectedApproach": "Application-level validation improves user feedback but cannot reliably enforce uniqueness under concurrent requests. Two requests could both check that an email is available before either inserts it. A database UNIQUE constraint provides authoritative enforcement. NOT NULL constraints ensure required columns contain values. The application should handle constraint violations and return an appropriate response, such as a conflict response for a duplicate email.",
+  "sampleSolution": "CREATE TABLE Employee (\n    employee_id INT PRIMARY KEY,\n    employee_name VARCHAR(100) NOT NULL,\n    email VARCHAR(255) NOT NULL,\n    CONSTRAINT uq_employee_email UNIQUE (email)\n);",
+  "evaluationCriteria": [
+    "Identifies the need for database-level integrity enforcement.",
+    "Uses NOT NULL for required fields.",
+    "Uses UNIQUE to prevent duplicate email addresses.",
+    "Explains the race condition possible with application-only validation.",
+    "Recognizes that application code should handle database constraint violations gracefully."
+  ],
+  "followUpQuestions": [
+    "What is the difference between a primary key and a unique constraint?",
+    "Can a unique column contain NULL values?",
+    "Why should an application validate data even when database constraints exist?"
+  ],
+  "estimatedMinutes": 20
+},
+{
+  "id": "INT-052",
+  "category": "Databases and Backend Engineering",
+  "topic": "Transaction Management",
+  "difficulty": "INTERMEDIATE",
+  "questionType": "CODING_CHALLENGE",
+  "title": "Diagnose an Incomplete Database Rollback",
+  "question": "An application updates an order and then attempts to insert an audit record. If the audit insert fails, the order update remains committed. Explain why this may happen and how to ensure both operations succeed or fail together.",
+  "context": "Conceptual application workflow:\n\n1. Update an order's status.\n2. Insert an audit record describing the change.\n3. If the audit insert fails, the application reports an error.\n\nThe business requirement is that an order status change must never be saved without its corresponding audit record.",
+  "hints": [
+    "Both operations represent one logical business operation.",
+    "Consider whether each database operation is running in its own transaction.",
+    "Think about transaction boundaries and rollback behavior."
+  ],
+  "expectedApproach": "The order update and audit insert must participate in the same database transaction. If they execute in separate transactions, the order update may commit before the audit insert fails. Place both operations within one transaction boundary and allow a failure to trigger rollback. In a Spring application, this is commonly implemented using a service method annotated with @Transactional, subject to the transaction manager and rollback rules. Be aware that catching an exception and returning normally may prevent the transaction from rolling back unless rollback is explicitly marked.",
+  "sampleSolution": "import org.springframework.stereotype.Service;\nimport org.springframework.transaction.annotation.Transactional;\n\n@Service\npublic class OrderService {\n\n    private final OrderRepository orderRepository;\n    private final AuditRepository auditRepository;\n\n    public OrderService(\n            OrderRepository orderRepository,\n            AuditRepository auditRepository) {\n        this.orderRepository = orderRepository;\n        this.auditRepository = auditRepository;\n    }\n\n    @Transactional\n    public void updateOrderStatus(Long orderId, String status) {\n        Order order = orderRepository.findById(orderId)\n                .orElseThrow(() -> new IllegalArgumentException(\n                        \"Order not found\"));\n\n        order.setStatus(status);\n        orderRepository.save(order);\n\n        auditRepository.save(new AuditRecord(\n                orderId, \"Status changed to \" + status));\n    }\n}",
+  "evaluationCriteria": [
+    "Identifies that the operations must share a transaction.",
+    "Explains why separate transactions can leave partially completed business operations.",
+    "Understands the purpose of rollback.",
+    "Recognizes that Spring @Transactional can establish a service-level transaction boundary.",
+    "Understands that exception handling and transaction rollback rules must be considered."
+  ],
+  "followUpQuestions": [
+    "What is the difference between a checked and unchecked exception in Spring's default rollback behavior?",
+    "What happens if an exception is caught and not rethrown inside a transactional method?",
+    "Why is a service method often a good place to define a transaction boundary?"
+  ],
+  "estimatedMinutes": 22
+},
+{
+  "id": "INT-053",
+  "category": "Databases and Backend Engineering",
+  "topic": "Transaction Isolation",
+  "difficulty": "ADVANCED",
+  "questionType": "CODING_CHALLENGE",
+  "title": "Diagnose a Lost Database Update",
+  "question": "Two users attempt to purchase the last available item at nearly the same time. Both requests read the inventory quantity as one and both proceed with the purchase. Explain how this can happen and propose a database-level solution.",
+  "context": "Current application logic:\n\n1. Read inventory quantity.\n2. If quantity is greater than zero, continue.\n3. Subtract one from the quantity.\n4. Save the updated quantity.\n\nTwo transactions can execute these steps concurrently.",
+  "hints": [
+    "Both transactions may read the same original inventory value.",
+    "Consider what happens when both transactions calculate their updates independently.",
+    "Think about conditional UPDATE statements, row locks, and transaction isolation."
+  ],
+  "expectedApproach": "Both transactions can read the same inventory quantity before either update is committed. Each then attempts to update the value based on stale data, potentially allowing both purchases or causing a lost update. A safer approach is to perform an atomic conditional update such as UPDATE Inventory SET quantity = quantity - 1 WHERE item_id = ? AND quantity > 0. Check the affected row count: one row means inventory was reserved, while zero means no inventory was available. Execute the operation transactionally. Pessimistic locking or optimistic locking with a version column are other possible approaches. The exact behavior depends on the database and isolation level.",
+  "sampleSolution": "BEGIN;\n\nUPDATE Inventory\nSET quantity = quantity - 1\nWHERE item_id = 100\n  AND quantity > 0;\n\n-- Application checks the affected row count.\n-- One updated row: reservation succeeded.\n-- Zero updated rows: no inventory was available.\n\nCOMMIT;",
+  "evaluationCriteria": [
+    "Explains how concurrent reads can observe the same inventory quantity.",
+    "Identifies the possibility of a lost update or overselling.",
+    "Provides a conditional atomic update or another valid concurrency-control strategy.",
+    "Explains why checking the affected row count is important.",
+    "Understands that transaction isolation and database-specific behavior affect concurrency."
+  ],
+  "followUpQuestions": [
+    "What is optimistic locking and how does a version column help?",
+    "What is pessimistic locking?",
+    "How can a database transaction still encounter a deadlock?",
+    "Why might increasing the isolation level affect application throughput?"
+  ],
+  "estimatedMinutes": 25
+},
+{
+  "id": "INT-054",
+  "category": "Databases and Backend Engineering",
+  "topic": "REST API Design and Idempotency",
+  "difficulty": "ADVANCED",
+  "questionType": "CODING_CHALLENGE",
+  "title": "Design an Idempotent API Operation",
+  "question": "A client sends a request to create a payment. The server processes the payment successfully, but the response is lost because of a network timeout. The client retries the request and the customer is charged twice. Explain the problem and propose an API design that prevents duplicate processing.",
+  "context": "The client sends:\n\nPOST /api/payments\n\n{\n  \"accountId\": 100,\n  \"amount\": 75.00\n}\n\nThe first request succeeds, but the client never receives the response. It sends the same request again.",
+  "hints": [
+    "A network timeout does not necessarily mean the server failed to process the request.",
+    "The server needs a way to recognize that a retry represents the same logical operation.",
+    "Consider a unique request identifier and database-enforced uniqueness."
+  ],
+  "expectedApproach": "The client cannot determine whether a timed-out request was processed successfully. The API can support an idempotency key supplied by the client. The server stores the key with the operation result and enforces uniqueness so concurrent retries cannot create duplicate payments. When the same key is received again, the server returns the previously recorded result instead of processing another payment. The implementation must handle concurrent requests and define how keys are scoped, retained, and associated with request payloads. POST is not inherently idempotent, but an API can implement idempotent behavior for a particular operation.",
+  "sampleSolution": "POST /api/payments\nIdempotency-Key: payment-request-8f42a1\nContent-Type: application/json\n\n{\n  \"accountId\": 100,\n  \"amount\": 75.00\n}\n\nServer-side conceptual workflow:\n\n1. Receive the idempotency key.\n2. Check whether the key already has a recorded result.\n3. If it does, return the existing result.\n4. Otherwise, process the payment and persist the key and result atomically.\n5. Return the payment response.\n\nA database uniqueness constraint on the idempotency key prevents\nconcurrent requests from creating duplicate operations.",
+  "evaluationCriteria": [
+    "Explains why a timeout does not prove that the server failed.",
+    "Identifies duplicate processing as the underlying problem.",
+    "Describes how an idempotency key identifies a logical request.",
+    "Recognizes the need for database-backed uniqueness and concurrency handling.",
+    "Explains why the operation result should be stored and returned on retries.",
+    "Understands that idempotency behavior must be deliberately implemented for the API operation."
+  ],
+  "followUpQuestions": [
+    "Which HTTP methods are defined as idempotent by HTTP semantics?",
+    "Why is POST not inherently idempotent?",
+    "What could happen if two requests with the same idempotency key arrive simultaneously?",
+    "How would you handle the same idempotency key being reused with a different request body?"
+  ],
+  "estimatedMinutes": 30
+}
+
 ]
