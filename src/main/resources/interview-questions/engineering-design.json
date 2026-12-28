@@ -118,5 +118,195 @@
       "What risks would you consider before adding caching to this endpoint?"
     ],
     "estimatedMinutes": 30
-  }
+  },
+{
+  "id": "INT-055",
+  "category": "Engineering Judgment and Design",
+  "topic": "Separation of Responsibilities",
+  "difficulty": "BEGINNER",
+  "questionType": "MOCK_INTERVIEW",
+  "title": "Improve a Class That Has Too Many Responsibilities",
+  "question": "You are reviewing a Java class that validates user input, saves information to a database, sends email notifications, and formats data for an API response. Explain what concerns you about this design and how you would improve it.",
+  "context": "The class works today, but changes to email formatting have caused unrelated database tests to fail. The application is expected to grow as more features are added.",
+  "hints": [
+    "Think about how many different reasons this class has to change.",
+    "Consider which responsibilities belong in separate components.",
+    "Think about how smaller components could be tested independently."
+  ],
+  "expectedApproach": "Identify that the class has several unrelated responsibilities, making it difficult to maintain and test. Separate validation, persistence, notification, and response formatting into appropriately focused components. A service can coordinate the workflow while delegating each responsibility. Use constructor injection to supply dependencies. Avoid splitting every method into its own class; the goal is cohesive components with clear responsibilities.",
+  "sampleSolution": "A possible structure:\n\nUserController\n    -> UserService\n        -> UserValidator\n        -> UserRepository\n        -> EmailNotificationService\n        -> UserResponseMapper\n\nExample coordination:\n\npublic class UserService {\n\n    private final UserValidator validator;\n    private final UserRepository repository;\n    private final EmailNotificationService emailService;\n\n    public UserService(\n            UserValidator validator,\n            UserRepository repository,\n            EmailNotificationService emailService) {\n        this.validator = validator;\n        this.repository = repository;\n        this.emailService = emailService;\n    }\n\n    public void register(User user) {\n        validator.validate(user);\n        repository.save(user);\n        emailService.sendWelcomeEmail(user);\n    }\n}",
+  "evaluationCriteria": [
+    "Recognizes that the original class has multiple unrelated responsibilities.",
+    "Explains why multiple reasons to change make a class harder to maintain.",
+    "Proposes a reasonable separation of responsibilities.",
+    "Understands that a coordinating service can delegate work to focused components.",
+    "Recognizes the benefits of independent testing."
+  ],
+  "followUpQuestions": [
+    "How would you decide whether a responsibility deserves its own class?",
+    "What is the Single Responsibility Principle?",
+    "How could you test UserService without sending a real email?"
+  ],
+  "estimatedMinutes": 20
+},
+{
+  "id": "INT-056",
+  "category": "Engineering Judgment and Design",
+  "topic": "Code Reuse and DRY",
+  "difficulty": "BEGINNER",
+  "questionType": "MOCK_INTERVIEW",
+  "title": "Identify and Reduce Duplicated Code",
+  "question": "You discover that three service classes contain nearly identical code for validating customer addresses. Each implementation has started to evolve differently. How would you approach this situation?",
+  "context": "The validation rules are intended to be consistent across the application. A change to one implementation has already caused different behavior between two features.",
+  "hints": [
+    "First determine whether the duplicated code really represents the same business rule.",
+    "Consider where shared behavior should live.",
+    "Think about how to avoid creating an overly generic utility class."
+  ],
+  "expectedApproach": "Compare the implementations and confirm that they represent the same validation rules. If they do, move the common behavior into a cohesive shared component, such as an AddressValidator, and have the services depend on it. Add tests for the shared rules and update the services to use the same implementation. Explain that DRY is about avoiding duplicated knowledge, not eliminating every similar-looking line of code. Keep genuinely different business rules separate.",
+  "sampleSolution": "public class AddressValidator {\n\n    public void validate(Address address) {\n        if (address == null) {\n            throw new IllegalArgumentException(\n                    \"Address is required\");\n        }\n\n        if (address.getStreet() == null\n                || address.getStreet().isBlank()) {\n            throw new IllegalArgumentException(\n                    \"Street is required\");\n        }\n\n        if (address.getPostalCode() == null\n                || address.getPostalCode().isBlank()) {\n            throw new IllegalArgumentException(\n                    \"Postal code is required\");\n        }\n    }\n}\n\n// Each service uses the shared validator.\naddressValidator.validate(customer.getAddress());",
+  "evaluationCriteria": [
+    "Recognizes the risk of duplicated business rules evolving inconsistently.",
+    "Determines whether the duplicated logic genuinely represents the same requirement.",
+    "Proposes a cohesive shared component.",
+    "Understands that not all similar-looking code should automatically be combined.",
+    "Includes testing as part of the refactoring approach."
+  ],
+  "followUpQuestions": [
+    "What problems can excessive code duplication create?",
+    "Can applying DRY too aggressively make an application harder to maintain?",
+    "How would you safely refactor the three services without changing their behavior?"
+  ],
+  "estimatedMinutes": 20
+},
+{
+  "id": "INT-057",
+  "category": "Engineering Judgment and Design",
+  "topic": "Dependency Injection",
+  "difficulty": "INTERMEDIATE",
+  "questionType": "KNOWLEDGE_CHECK",
+  "title": "Explain Dependency Injection and Its Benefits",
+  "question": "A Java service creates its own repository using the new keyword inside its constructor. Another developer suggests using dependency injection instead. Explain what dependency injection means and why it might improve the design.",
+  "context": "The service currently depends directly on a concrete repository implementation. Developers have difficulty testing the service without connecting to the actual database.",
+  "hints": [
+    "Think about who should create and provide an object's dependencies.",
+    "Consider how interfaces can reduce coupling.",
+    "Think about how a test could provide a substitute implementation."
+  ],
+  "expectedApproach": "Dependency injection means an object receives the dependencies it needs from an external source rather than constructing them itself. Constructor injection makes required dependencies explicit and supports immutable fields. Depending on an interface rather than a concrete implementation reduces coupling. Tests can provide a mock or fake repository without requiring a database. In a Spring application, the container can create and inject the required beans.",
+  "sampleSolution": "public interface UserRepository {\n    Optional<User> findById(Long id);\n}\n\npublic class UserService {\n\n    private final UserRepository repository;\n\n    public UserService(UserRepository repository) {\n        this.repository = repository;\n    }\n\n    public Optional<User> findUser(Long id) {\n        return repository.findById(id);\n    }\n}\n\n// Production code supplies a database-backed repository.\n// A unit test can supply a fake or mocked repository.",
+  "evaluationCriteria": [
+    "Correctly explains dependency injection.",
+    "Distinguishes receiving a dependency from constructing it internally.",
+    "Explains how constructor injection makes dependencies explicit.",
+    "Recognizes the value of interfaces and reduced coupling.",
+    "Explains how dependency injection supports isolated testing."
+  ],
+  "followUpQuestions": [
+    "What are the advantages of constructor injection over field injection?",
+    "What is the difference between dependency injection and dependency inversion?",
+    "How does the Spring container manage injected dependencies?"
+  ],
+  "estimatedMinutes": 20
+},
+{
+  "id": "INT-058",
+  "category": "Engineering Judgment and Design",
+  "topic": "API Design",
+  "difficulty": "INTERMEDIATE",
+  "questionType": "MOCK_INTERVIEW",
+  "title": "Design a Consistent REST API",
+  "question": "You are asked to design REST endpoints for managing customer records. The API must allow clients to create a customer, retrieve a customer, update a customer, and delete a customer. Describe the endpoints and HTTP methods you would choose.",
+  "context": "Other developers will consume this API. They want predictable resource naming, appropriate status codes, and consistent behavior when a customer does not exist.",
+  "hints": [
+    "Think of customers as resources identified by unique IDs.",
+    "Consider the intended meaning of POST, GET, PUT, PATCH, and DELETE.",
+    "Think about successful operations and invalid or missing resources."
+  ],
+  "expectedApproach": "Use a consistent resource-oriented URL such as /api/customers. POST /api/customers creates a customer and typically returns 201 Created with the created resource or its location. GET /api/customers/{id} retrieves a customer and returns 200 OK or 404 Not Found. PUT /api/customers/{id} replaces the resource, while PATCH applies a partial update. DELETE /api/customers/{id} deletes the resource and commonly returns 204 No Content. Validate incoming data and return appropriate client-error responses. Explain that PUT is generally idempotent, while POST is not inherently idempotent.",
+  "sampleSolution": "POST   /api/customers\n       Create a customer. Return 201 Created.\n\nGET    /api/customers/42\n       Retrieve customer 42. Return 200 OK or 404.\n\nPUT    /api/customers/42\n       Replace customer 42. Return an appropriate success response.\n\nPATCH  /api/customers/42\n       Partially update customer 42.\n\nDELETE /api/customers/42\n       Delete customer 42. Return 204 No Content.\n\nExample response:\n\nHTTP/1.1 201 Created\nLocation: /api/customers/42\nContent-Type: application/json\n\n{\n  \"id\": 42,\n  \"name\": \"Alex Smith\",\n  \"email\": \"alex@example.com\"\n}",
+  "evaluationCriteria": [
+    "Uses consistent resource-oriented endpoint names.",
+    "Selects appropriate HTTP methods for each operation.",
+    "Distinguishes PUT from PATCH.",
+    "Identifies reasonable HTTP status codes.",
+    "Considers validation and missing-resource behavior.",
+    "Understands the concept of idempotency."
+  ],
+  "followUpQuestions": [
+    "What is the difference between PUT and PATCH?",
+    "What does it mean for an HTTP operation to be idempotent?",
+    "How would you handle a request containing invalid customer data?",
+    "How might you support pagination when retrieving many customers?"
+  ],
+  "estimatedMinutes": 25
+},
+{
+  "id": "INT-059",
+  "category": "Engineering Judgment and Design",
+  "topic": "Scalability and Caching",
+  "difficulty": "ADVANCED",
+  "questionType": "MOCK_INTERVIEW",
+  "title": "Improve Performance with Caching",
+  "question": "An application endpoint repeatedly retrieves the same product information from a relational database. As the number of users grows, database load increases and response times become slower. Explain whether caching might help and how you would design it.",
+  "context": "Product information is read frequently but changes occasionally. Users should not continue seeing outdated prices or product availability for an unreasonable amount of time.",
+  "hints": [
+    "Identify which data is frequently read and how often it changes.",
+    "Consider where a cache could be placed in the application.",
+    "Think about expiration, invalidation, and stale data.",
+    "Consider what happens when the cache is unavailable."
+  ],
+  "expectedApproach": "Measure the endpoint and confirm that repeated database reads are a significant contributor to latency or load. Consider a cache-aside approach: check the cache first, retrieve from the database on a miss, and then populate the cache. Choose an appropriate expiration policy based on how frequently the data changes and how stale it can safely become. Invalidate or update affected cache entries when product information changes. Consider cache size, concurrent access, failures, and the possibility of a cache stampede. Explain that caching introduces consistency and operational tradeoffs and should be validated through measurement.",
+  "sampleSolution": "Example cache-aside flow:\n\n1. Receive a request for product 42.\n2. Look for product:42 in the cache.\n3. If found, return the cached product.\n4. If not found, query the database.\n5. Store the result in the cache with an appropriate TTL.\n6. Return the product.\n\nExample Java-style pseudocode:\n\npublic Product getProduct(Long id) {\n    String key = \"product:\" + id;\n\n    Product cached = cache.get(key);\n    if (cached != null) {\n        return cached;\n    }\n\n    Product product = repository.findById(id)\n            .orElseThrow();\n\n    cache.put(key, product, Duration.ofMinutes(5));\n    return product;\n}",
+  "evaluationCriteria": [
+    "Determines whether caching addresses a measured bottleneck.",
+    "Explains a reasonable caching strategy such as cache-aside.",
+    "Considers expiration and invalidation.",
+    "Recognizes the risk of stale product information.",
+    "Considers cache capacity, concurrency, and failure scenarios.",
+    "Explains the tradeoff between performance and consistency."
+  ],
+  "followUpQuestions": [
+    "What is the difference between cache-aside and write-through caching?",
+    "How would you prevent users from seeing an outdated product price?",
+    "What is a cache stampede, and how could you reduce its impact?",
+    "When might caching make an application more complicated without providing much benefit?"
+  ],
+  "estimatedMinutes": 30
+},
+{
+  "id": "INT-060",
+  "category": "Engineering Judgment and Design",
+  "topic": "Reliability and Failure Handling",
+  "difficulty": "ADVANCED",
+  "questionType": "MOCK_INTERVIEW",
+  "title": "Design an Application That Handles Dependency Failures",
+  "question": "Your REST application depends on an external payment service. Occasionally, that service becomes slow or temporarily unavailable. Describe how you would design your application to handle these failures without unnecessarily affecting other users or overwhelming the external service.",
+  "context": "The application must remain responsive. A payment must not be charged twice because of an automatic retry, and users should receive a clear response when a payment cannot be completed.",
+  "hints": [
+    "Consider how long your application should wait for an external service.",
+    "Think carefully about which operations are safe to retry.",
+    "Consider how repeated failures should affect subsequent requests.",
+    "Think about how the application communicates a temporary failure."
+  ],
+  "expectedApproach": "Set connection and request timeouts so application threads are not blocked indefinitely. Retry only appropriate transient failures, using bounded attempts and exponential backoff with jitter. For payment operations, use an idempotency key or another provider-supported mechanism to prevent duplicate charges when requests are retried. Consider a circuit breaker that temporarily stops calls when failures exceed a threshold, allowing the dependency to recover. Return a clear response or pending status when payment completion cannot be confirmed. Log failures and monitor latency, error rates, and retry activity. Do not assume that a timeout means the payment was not processed.",
+  "sampleSolution": "Example request flow:\n\n1. Receive a payment request with an idempotency key.\n2. Call the payment provider with a configured timeout.\n3. If the provider reports a transient failure, retry within a bounded policy.\n4. Use exponential backoff and jitter between attempts.\n5. If repeated failures occur, let the circuit breaker open and reject or defer further calls.\n6. If payment status is uncertain, check the provider using the same idempotency key before attempting another charge.\n7. Return a clear result to the client and record the outcome for monitoring.\n\nIllustrative retry delays:\n\nAttempt 1: immediate\nAttempt 2: approximately 1 second\nAttempt 3: approximately 2 seconds\nAttempt 4: approximately 4 seconds\n\nActual limits should be chosen according to the provider's behavior and the application's latency requirements.",
+  "evaluationCriteria": [
+    "Recognizes that external dependencies can be slow or unavailable.",
+    "Explains the purpose of connection and request timeouts.",
+    "Describes bounded retries with backoff for transient failures.",
+    "Recognizes the danger of retrying payment operations without idempotency protection.",
+    "Explains the purpose of a circuit breaker.",
+    "Considers clear client responses, monitoring, and uncertain payment outcomes."
+  ],
+  "followUpQuestions": [
+    "Why can retrying a payment request create a duplicate charge?",
+    "What is the difference between a timeout and a confirmed failure?",
+    "How does a circuit breaker differ from a retry mechanism?",
+    "When would you return HTTP 202 Accepted instead of a failure response?",
+    "How would you test the application when the payment provider is unavailable?"
+  ],
+  "estimatedMinutes": 30
+}
+
 ]

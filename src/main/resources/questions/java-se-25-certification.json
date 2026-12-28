@@ -419,6 +419,307 @@
     ],
     "correctAnswer": 1,
     "explanation": "Resources declared in a try-with-resources statement are closed in the reverse order of their initialization. SecondResource is closed first, followed by FirstResource."
-  }
+  },
+{
+  "id": 431,
+  "category": "Java SE 25 Certification Practice",
+  "topic": "Packaging and Deployment",
+  "difficulty": "BEGINNER",
+  "question": "What is the primary purpose of a `module-info.java` file in a named Java module?",
+  "options": [
+    "It declares the module name and its dependencies and exposed packages",
+    "It defines the application's main method",
+    "It lists every Java class that must be compiled",
+    "It configures the JVM garbage collector"
+  ],
+  "correctAnswer": 0,
+  "explanation": "A module declaration in module-info.java names the module and can declare dependencies with requires, exported packages with exports, and other module relationships. It defines the module's boundaries and dependencies."
+},
+{
+  "id": 432,
+  "category": "Java SE 25 Certification Practice",
+  "topic": "Packaging and Deployment",
+  "difficulty": "BEGINNER",
+  "question": "What does the `exports` directive do in a Java module declaration?",
+  "options": [
+    "It makes every package in the module available to every other module",
+    "It makes a specified package accessible to modules that read the exporting module",
+    "It grants access to private fields of every class in the package",
+    "It declares a dependency on another module"
+  ],
+  "correctAnswer": 1,
+  "explanation": "The exports directive makes a package's public and protected types accessible to other modules that read the exporting module, subject to normal Java access rules. It does not export every package automatically."
+},
+{
+  "id": 433,
+  "category": "Java SE 25 Certification Practice",
+  "topic": "Packaging and Deployment",
+  "difficulty": "INTERMEDIATE",
+  "question": "A module declaration contains `requires transitive com.example.api;`. What does the transitive modifier mean?",
+  "options": [
+    "The required module is loaded only when a method is called",
+    "Modules that read this module also read com.example.api",
+    "The required module is automatically exported to every module",
+    "The required module cannot depend on other modules"
+  ],
+  "correctAnswer": 1,
+  "explanation": "A requires transitive dependency is readable by modules that read the module declaring that dependency. It allows a module to expose API types from another module without forcing its consumers to declare the same dependency explicitly."
+},
+{
+  "id": 434,
+  "category": "Java SE 25 Certification Practice",
+  "topic": "Packaging and Deployment",
+  "difficulty": "INTERMEDIATE",
+  "question": "What is the purpose of the `opens` directive in a Java module declaration?",
+  "options": [
+    "It makes a package accessible for deep reflection at runtime",
+    "It exports all public methods as web services",
+    "It allows another module to modify the module declaration",
+    "It makes a package available at compile time without exporting it"
+  ],
+  "correctAnswer": 0,
+  "explanation": "The opens directive permits deep reflective access to types and members in a package at runtime. This is useful for frameworks that use reflection. Unlike exports, opens is primarily about runtime reflection rather than ordinary compile-time access."
+},
+{
+  "id": 435,
+  "category": "Java SE 25 Certification Practice",
+  "topic": "Packaging and Deployment",
+  "difficulty": "ADVANCED",
+  "question": "Which statement about compact source files and instance main methods in Java 25 is correct?",
+  "options": [
+    "Every Java source file must declare a public class containing public static void main(String[] args)",
+    "A compact source file can omit an explicit class declaration and use an eligible main method",
+    "Compact source files cannot contain method declarations",
+    "Instance main methods are supported only in interfaces"
+  ],
+  "correctAnswer": 1,
+  "explanation": "Java 25 supports compact source files, which allow a simple program to omit an explicit class declaration. An eligible main method can be an instance method, and the launcher creates an instance when needed. This feature reduces ceremony for small programs and learning examples."
+},
+{
+  "id": 436,
+  "category": "Java SE 25 Certification Practice",
+  "topic": "Arrays and Collections",
+  "difficulty": "BEGINNER",
+  "question": "What is printed by this code?\n\nList<String> names = new ArrayList<>();\nnames.add(\"Ava\");\nnames.add(\"Noah\");\nnames.add(\"Mia\");\nSystem.out.println(names.get(1));",
+  "options": [
+    "Ava",
+    "Noah",
+    "Mia",
+    "An IndexOutOfBoundsException"
+  ],
+  "correctAnswer": 1,
+  "explanation": "List indexes are zero-based. Index 0 contains Ava, index 1 contains Noah, and index 2 contains Mia."
+},
+{
+  "id": 437,
+  "category": "Java SE 25 Certification Practice",
+  "topic": "Arrays and Collections",
+  "difficulty": "INTERMEDIATE",
+  "question": "Which statement about the wildcard `? extends Number` is correct?",
+  "options": [
+    "It accepts only Number objects and no subclasses",
+    "It accepts a type that is Number or a subtype of Number",
+    "It allows any object to be added to the collection",
+    "It means the collection must be an ArrayList"
+  ],
+  "correctAnswer": 1,
+  "explanation": "The upper-bounded wildcard ? extends Number represents an unknown type that is Number or a subtype of Number. It is useful when reading numeric values from a collection, but adding arbitrary Number instances is not type-safe."
+},
+{
+  "id": 438,
+  "category": "Java SE 25 Certification Practice",
+  "topic": "Arrays and Collections",
+  "difficulty": "ADVANCED",
+  "question": "Which statement about the SequencedCollection interface introduced in Java 21 is correct?",
+  "options": [
+    "It represents collections that have a defined encounter order and provides operations such as getFirst() and getLast()",
+    "It replaces all existing List and Set implementations",
+    "It guarantees that every collection permits duplicate elements",
+    "It is available only for arrays"
+  ],
+  "correctAnswer": 0,
+  "explanation": "SequencedCollection represents collections with a defined encounter order and provides uniform operations such as getFirst(), getLast(), addFirst(), addLast(), and reversed(). It is implemented by suitable existing collection types, including List and LinkedHashSet."
+},
+{
+  "id": 439,
+  "category": "Java SE 25 Certification Practice",
+  "topic": "Streams and Lambda Expressions",
+  "difficulty": "BEGINNER",
+  "question": "What is printed by this code?\n\nList<Integer> values = List.of(1, 2, 3, 4);\nlong count = values.stream()\n        .filter(value -> value % 2 == 0)\n        .count();\nSystem.out.println(count);",
+  "options": [
+    "1",
+    "2",
+    "3",
+    "4"
+  ],
+  "correctAnswer": 1,
+  "explanation": "The filter operation retains values divisible by two: 2 and 4. The count terminal operation returns 2."
+},
+{
+  "id": 440,
+  "category": "Java SE 25 Certification Practice",
+  "topic": "Streams and Lambda Expressions",
+  "difficulty": "INTERMEDIATE",
+  "question": "Which statement about `IntStream` is correct?",
+  "options": [
+    "It is a stream specifically designed to process primitive int values without boxing each value into Integer",
+    "It can contain only positive integers",
+    "It is a subclass of ArrayList<Integer>",
+    "It automatically sorts values before processing them"
+  ],
+  "correctAnswer": 0,
+  "explanation": "IntStream is a specialized stream for primitive int values. It provides operations such as sum(), average(), and range(), avoiding the need to represent every value as an Integer object."
+},
+{
+  "id": 441,
+  "category": "Java SE 25 Certification Practice",
+  "topic": "Streams and Lambda Expressions",
+  "difficulty": "ADVANCED",
+  "question": "What is printed by this code?\n\nint result = Stream.of(1, 2, 3, 4)\n        .reduce(0, Integer::sum);\nSystem.out.println(result);",
+  "options": [
+    "0",
+    "4",
+    "10",
+    "A compilation error"
+  ],
+  "correctAnswer": 2,
+  "explanation": "The reduce operation combines the stream elements using Integer.sum, starting with the identity value 0. The result is 1 + 2 + 3 + 4 = 10."
+},
+{
+  "id": 442,
+  "category": "Java SE 25 Certification Practice",
+  "topic": "Multithreading",
+  "difficulty": "BEGINNER",
+  "question": "What is the primary difference between Runnable and Callable?",
+  "options": [
+    "Runnable returns a value, while Callable cannot return a value",
+    "Callable can return a result and declare checked exceptions, while Runnable cannot declare checked exceptions from run()",
+    "Runnable can be executed only by the main thread",
+    "Callable is used only for virtual threads"
+  ],
+  "correctAnswer": 1,
+  "explanation": "Runnable's run() method returns void and cannot declare checked exceptions. Callable's call() method returns a value and may throw checked exceptions. Callable is commonly submitted to an ExecutorService when a result is needed."
+},
+{
+  "id": 443,
+  "category": "Java SE 25 Certification Practice",
+  "topic": "Multithreading",
+  "difficulty": "INTERMEDIATE",
+  "question": "What does `Future.get()` do when called on a Future representing a task that has not yet completed?",
+  "options": [
+    "Immediately cancels the task",
+    "Waits for the task to complete and then returns its result, or reports an exception",
+    "Starts a second copy of the task",
+    "Returns null until the task finishes"
+  ],
+  "correctAnswer": 1,
+  "explanation": "Future.get() waits if necessary for the computation to complete. It returns the result or throws an exception such as ExecutionException if the computation failed. It can also throw InterruptedException if the waiting thread is interrupted."
+},
+{
+  "id": 444,
+  "category": "Java SE 25 Certification Practice",
+  "topic": "Multithreading",
+  "difficulty": "INTERMEDIATE",
+  "question": "What is the effect of declaring a Java instance method as `synchronized`?",
+  "options": [
+    "Only one thread at a time can execute that method on the same object monitor",
+    "Only one thread in the entire JVM can execute any synchronized method",
+    "The method is automatically executed on a virtual thread",
+    "The method cannot call other methods"
+  ],
+  "correctAnswer": 0,
+  "explanation": "A synchronized instance method acquires the monitor associated with the current object. Other threads attempting to enter synchronized code guarded by that same monitor must wait until it is released. Different instances have different monitors."
+},
+{
+  "id": 445,
+  "category": "Java SE 25 Certification Practice",
+  "topic": "Multithreading",
+  "difficulty": "ADVANCED",
+  "question": "Which statement best describes Scoped Values in Java?",
+  "options": [
+    "They provide a way to share immutable data with callees within a bounded dynamic scope",
+    "They are mutable global variables shared by every application thread",
+    "They replace all fields in Java objects",
+    "They are used only to store database connections permanently"
+  ],
+  "correctAnswer": 0,
+  "explanation": "Scoped Values provide a structured way to share immutable data with methods invoked within a bounded dynamic scope. They are useful for context propagation and can work well with structured concurrency. They are not general-purpose mutable global variables."
+},
+{
+  "id": 446,
+  "category": "Java SE 25 Certification Practice",
+  "topic": "Object-Oriented Principles",
+  "difficulty": "BEGINNER",
+  "question": "What is printed by this code?\n\nenum Status { NEW, ACTIVE, CLOSED }\n\nStatus current = Status.ACTIVE;\nSystem.out.println(current.name());",
+  "options": [
+    "1",
+    "ACTIVE",
+    "Status.ACTIVE",
+    "A compilation error"
+  ],
+  "correctAnswer": 1,
+  "explanation": "The name() method inherited by enum constants returns the exact declared identifier of the constant. For Status.ACTIVE, the result is the String ACTIVE."
+},
+{
+  "id": 447,
+  "category": "Java SE 25 Certification Practice",
+  "topic": "Object-Oriented Principles",
+  "difficulty": "INTERMEDIATE",
+  "question": "Which statement about a static nested class is correct?",
+  "options": [
+    "It requires an instance of the enclosing class before it can be instantiated",
+    "It can be instantiated without creating an instance of the enclosing class",
+    "It automatically inherits all instance fields of the enclosing class",
+    "It cannot declare constructors"
+  ],
+  "correctAnswer": 1,
+  "explanation": "A static nested class is associated with its enclosing class rather than an enclosing object instance. It can be instantiated using the enclosing class name without first creating an instance of the enclosing class."
+},
+{
+  "id": 448,
+  "category": "Java SE 25 Certification Practice",
+  "topic": "Object-Oriented Principles",
+  "difficulty": "ADVANCED",
+  "question": "What is the purpose of pattern matching for switch in Java?",
+  "options": [
+    "It allows switch constructs to test the type and pattern of an object and bind matching values",
+    "It allows switch statements to compare only primitive integers",
+    "It automatically converts every object into a String",
+    "It replaces inheritance with method overloading"
+  ],
+  "correctAnswer": 0,
+  "explanation": "Pattern matching for switch allows cases to match types and patterns, optionally binding variables for use in the case body. It supports more expressive type-based branching and can work with sealed hierarchies."
+},
+{
+  "id": 449,
+  "category": "Java SE 25 Certification Practice",
+  "topic": "Input and Output",
+  "difficulty": "INTERMEDIATE",
+  "question": "Which statement about Java object serialization is correct?",
+  "options": [
+    "A class must implement Serializable to support standard Java object serialization",
+    "Every Java class is automatically serializable",
+    "Serialization always stores an object as JSON",
+    "The transient modifier makes a field mandatory during serialization"
+  ],
+  "correctAnswer": 0,
+  "explanation": "Standard Java object serialization requires the class to implement Serializable. Fields marked transient are normally excluded from the default serialized form. Serialization is a Java-specific object representation and is not the same as JSON."
+},
+{
+  "id": 450,
+  "category": "Java SE 25 Certification Practice",
+  "topic": "Localization",
+  "difficulty": "ADVANCED",
+  "question": "What is the purpose of a ResourceBundle in Java?",
+  "options": [
+    "It provides locale-specific resources such as translated messages",
+    "It automatically converts every number into a currency value",
+    "It stores database connection pools",
+    "It replaces the Java module system"
+  ],
+  "correctAnswer": 0,
+  "explanation": "ResourceBundle supports localization by providing resources such as messages and labels for different locales. Java can select an appropriate bundle based on the requested locale and available fallback bundles."
+}
+
 
 ]
