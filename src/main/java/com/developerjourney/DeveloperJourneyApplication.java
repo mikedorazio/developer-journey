@@ -646,13 +646,12 @@ public class DeveloperJourneyApplication {
     }
 
     /**
-     * Loads the interview question banks and runs the interview preparation
-     * navigation and practice experience.
+     * Runs the interview question practice workflow.
      *
      * @param repository repository used to load interview questions
-     * @param service    service used to organize and filter questions
-     * @param menu       menu used to navigate interview categories and topics
-     * @param runner     component used to present interview questions
+     * @param service    service used to filter and organize questions
+     * @param menu       menu used to collect user selections
+     * @param runner     runner used to present interview questions
      */
     private static void runInterviewQuestions(
             InterviewQuestionRepository repository,
@@ -660,99 +659,77 @@ public class DeveloperJourneyApplication {
             InterviewMenu menu,
             InterviewRunner runner) {
 
-        List<String> resourcePaths = List.of(
-                "/interview-questions/coding-and-problem-solving.json",
-                "/interview-questions/databases-and-backend.json",
-                "/interview-questions/debugging-and-code-analysis.json",
-                "/interview-questions/engineering-design.json",
-                "/interview-questions/java-and-oop.json",
-                "/interview-questions/behavioral-and-situational.json");
-
-        List<InterviewQuestion> questions = new ArrayList<>();
-
         try {
+            List<InterviewQuestion> questions = new ArrayList<>();
+
+            String[] resourcePaths = {
+                    "/interview-questions/coding-and-problem-solving.json",
+                    "/interview-questions/databases-and-backend.json",
+                    "/interview-questions/debugging-and-code-analysis.json",
+                    "/interview-questions/engineering-design.json",
+                    "/interview-questions/java-and-oop.json",
+                    "/interview-questions/behavioral-and-situational.json"
+            };
 
             for (String resourcePath : resourcePaths) {
                 questions.addAll(repository.loadQuestions(resourcePath));
             }
 
-        } catch (IOException exception) {
+            List<String> categories = service.getCategories(questions);
 
-            System.out.println(
-                    "Error loading interview questions: "
-                            + exception.getMessage());
-            return;
-        }
+            boolean returnToMainMenu = false;
 
-        if (questions.isEmpty()) {
-            System.out.println("No interview questions are available.");
-            return;
-        }
+            while (!returnToMainMenu) {
 
-        List<String> categories = service.getCategories(questions);
+                int categorySelection = menu.displayCategories(categories);
 
-        while (true) {
+                if (categorySelection == 0) {
+                    returnToMainMenu = true;
+                    continue;
+                }
 
-            int categorySelection = menu.displayCategories(categories);
+                String selectedCategory = categories.get(categorySelection - 1);
 
-            if (categorySelection == 0) {
-                return;
-            }
+                List<String> difficulties = service.getDifficulties(questions, selectedCategory);
 
-            String selectedCategory = categories.get(categorySelection - 1);
+                int difficultySelection = menu.displayCategoryDifficulties(selectedCategory, difficulties);
 
-            List<String> topics = service.getTopics(questions, selectedCategory);
+                if (difficultySelection == 0) {
+                    continue;
+                }
 
-            int topicSelection = menu.displayTopics(selectedCategory, topics);
+                String selectedDifficulty = difficultySelection == 1
+                        ? null
+                        : difficulties.get(difficultySelection - 2);
 
-            if (topicSelection == 0) {
-                continue;
-            }
+                List<String> topics = service.getTopics(questions, selectedCategory);
 
-            // The user selected all topics in this category.
-            if (topicSelection == 1) {
+                int topicSelection = menu.displayTopics(selectedCategory, topics);
+
+                if (topicSelection == 0) {
+                    continue;
+                }
+
+                String selectedTopic = topicSelection == 1
+                        ? null
+                        : topics.get(topicSelection - 2);
 
                 List<InterviewQuestion> selectedQuestions = service.filterQuestions(
                         questions,
                         selectedCategory,
-                        null,
-                        null,
+                        selectedTopic,
+                        selectedDifficulty,
                         null);
 
-                runner.run(selectedQuestions);
-
-                continue;
+                if (!selectedQuestions.isEmpty()) {
+                    runner.run(selectedQuestions);
+                } else {
+                    System.out.println("No interview questions found for your selections.");
+                }
             }
 
-            String selectedTopic = topics.get(topicSelection - 2);
-
-            List<String> difficulties = service.getDifficulties(
-                    questions,
-                    selectedCategory,
-                    selectedTopic);
-
-            int difficultySelection = menu.displayDifficulties(
-                    selectedTopic,
-                    difficulties);
-
-            if (difficultySelection == 0) {
-                continue;
-            }
-
-            String selectedDifficulty = null;
-
-            if (difficultySelection > 1) {
-                selectedDifficulty = difficulties.get(difficultySelection - 2);
-            }
-
-            List<InterviewQuestion> selectedQuestions = service.filterQuestions(
-                    questions,
-                    selectedCategory,
-                    selectedTopic,
-                    selectedDifficulty,
-                    null);
-
-            runner.run(selectedQuestions);
+        } catch (IOException e) {
+            System.out.println("Unable to load interview questions: " + e.getMessage());
         }
     }
 

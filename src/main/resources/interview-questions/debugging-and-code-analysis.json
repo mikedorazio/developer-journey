@@ -148,5 +148,186 @@
       "What happens if both the try block and close() throw exceptions?"
     ],
     "estimatedMinutes": 20
+  },
+  {
+    "id": "INT-037",
+    "category": "Debugging and Code Analysis",
+    "topic": "String Comparison",
+    "difficulty": "BEGINNER",
+    "questionType": "CODING_CHALLENGE",
+    "title": "Find the String Comparison Bug",
+    "question": "This method is intended to grant access when the supplied role is ADMIN. It works in some tests but fails when the role string is created dynamically. Identify the bug and correct the comparison.",
+    "context": "Broken code:\n\npublic boolean canManageUsers(String role) {\n    return role == \"ADMIN\";\n}\n\nAssume role may be null.",
+    "hints": [
+      "The == operator compares references when used with objects.",
+      "String provides a method for comparing character content.",
+      "Consider how to handle a null role without throwing an exception."
+    ],
+    "expectedApproach": "The == operator checks whether the two references point to the same object, not whether their String contents are equal. Use equals() to compare content. To handle a potentially null role safely, put the known non-null literal first: \"ADMIN\".equals(role). This returns false when role is null.",
+    "sampleSolution": "public boolean canManageUsers(String role) {\n    return \"ADMIN\".equals(role);\n}",
+    "evaluationCriteria": [
+      "Explains the difference between reference equality and String content equality.",
+      "Replaces == with equals() for content comparison.",
+      "Handles a null role safely.",
+      "Recognizes that string interning can make an incorrect == comparison appear to work in some cases.",
+      "Provides a concise corrected implementation."
+    ],
+    "followUpQuestions": [
+      "What is the difference between == and equals() for objects?",
+      "Why might comparing two string literals with == appear to work?",
+      "What happens if you call role.equals(\"ADMIN\") when role is null?"
+    ],
+    "estimatedMinutes": 12
+  },
+  {
+    "id": "INT-038",
+    "category": "Debugging and Code Analysis",
+    "topic": "Exception Diagnosis",
+    "difficulty": "BEGINNER",
+    "questionType": "KNOWLEDGE_CHECK",
+    "title": "Read and Interpret a Java Stack Trace",
+    "question": "An application prints a Java stack trace after a request fails. Explain how you would use the stack trace to locate the likely source of the problem and distinguish the exception message, stack frames, and cause.",
+    "context": "Example:\n\nException in thread \"main\" java.lang.NumberFormatException: For input string: \"abc\"\n    at java.base/java.lang.Integer.parseInt(Integer.java:...)\n    at com.example.OrderService.parseQuantity(OrderService.java:42)\n    at com.example.OrderController.createOrder(OrderController.java:18)",
+    "hints": [
+      "Start with the exception type and message.",
+      "Read the stack frames to see the call path.",
+      "Find the first frame that belongs to your application rather than the Java library."
+    ],
+    "expectedApproach": "The exception type identifies the kind of failure, and the message provides details about the invalid input. Stack frames show the call path at the time of failure. In this example, Integer.parseInt failed while parsing \"abc\"; the first application frame points to OrderService.java line 42, which is a strong starting point for investigation. Continue upward through the calling frames to understand how the input reached that method. If the trace includes a Caused by section, inspect the underlying cause as well. A stack trace is evidence for investigation, not proof that the first application frame contains the entire root cause.",
+    "sampleSolution": "A practical investigation sequence:\n\n1. Identify NumberFormatException and inspect its message.\n2. Locate the first application-owned stack frame: OrderService.java:42.\n3. Inspect the code at that line and determine where the string \"abc\" came from.\n4. Trace the calling path to understand the input source.\n5. Check any Caused by section for an underlying exception.",
+    "evaluationCriteria": [
+      "Identifies the exception type and message.",
+      "Explains that stack frames represent the call path.",
+      "Finds the first relevant application-owned frame.",
+      "Understands that a Caused by section may reveal an underlying failure.",
+      "Describes tracing the bad input rather than blindly changing the line that threw."
+    ],
+    "followUpQuestions": [
+      "What does a Caused by section represent?",
+      "Why might the first line of a stack trace not identify the original source of bad data?",
+      "What information would you want in an application log around a failed request?"
+    ],
+    "estimatedMinutes": 15
+  },
+  {
+    "id": "INT-039",
+    "category": "Debugging and Code Analysis",
+    "topic": "Exception Handling and Logging",
+    "difficulty": "INTERMEDIATE",
+    "questionType": "CODING_CHALLENGE",
+    "title": "Fix a Swallowed Exception",
+    "question": "A service catches an exception while loading customer data but then returns an empty list. Callers believe the customer has no records, even when the database query actually failed. Explain the problem and revise the method so the failure is not silently misrepresented.",
+    "context": "Problematic code:\n\npublic List<Customer> loadCustomers() {\n    try {\n        return customerRepository.findAll();\n    } catch (RuntimeException ex) {\n        return List.of();\n    }\n}\n\nAssume the service contract should communicate an operational failure to its caller.",
+    "hints": [
+      "An empty result and a failed query are two different outcomes.",
+      "Catching an exception without recording or propagating it can hide important information.",
+      "Consider whether the service should let the exception propagate or wrap it in a meaningful application exception."
+    ],
+    "expectedApproach": "The catch block converts an operational failure into a valid-looking empty result, hiding the distinction between no customers and an unsuccessful query. If the service contract allows the repository exception to propagate, remove the catch block. If the service needs to add context, catch an appropriately specific exception and throw a meaningful application exception while preserving the original cause. Logging may be appropriate at a boundary where the failure is handled, but avoid logging and rethrowing at every layer because that can create duplicate log entries.",
+    "sampleSolution": "public List<Customer> loadCustomers() {\n    try {\n        return customerRepository.findAll();\n    } catch (DataAccessException ex) {\n        throw new CustomerServiceException(\n                \"Unable to load customers\", ex);\n    }\n}\n\npublic class CustomerServiceException extends RuntimeException {\n    public CustomerServiceException(String message, Throwable cause) {\n        super(message, cause);\n    }\n}",
+    "evaluationCriteria": [
+      "Recognizes that an empty list incorrectly hides a failed operation.",
+      "Distinguishes an expected empty result from an operational failure.",
+      "Uses propagation or a meaningful wrapper exception.",
+      "Preserves the original exception as the cause when wrapping it.",
+      "Can explain where logging should occur to avoid duplicate log entries."
+    ],
+    "followUpQuestions": [
+      "What is the difference between logging an exception and throwing it?",
+      "Why is preserving the cause important when wrapping an exception?",
+      "When might returning an empty collection be the correct behavior?"
+    ],
+    "estimatedMinutes": 20
+  },
+  {
+    "id": "INT-040",
+    "category": "Debugging and Code Analysis",
+    "topic": "Streams and Lazy Evaluation",
+    "difficulty": "INTERMEDIATE",
+    "questionType": "CODING_CHALLENGE",
+    "title": "Explain Why a Stream Pipeline Does Not Run",
+    "question": "The following code is expected to print each active user's name, but it prints nothing. Identify why the code does not execute the stream operations and correct it.",
+    "context": "Problematic code:\n\nusers.stream()\n        .filter(User::isActive)\n        .map(User::getName);\n\nThe goal is to print the names of active users.",
+    "hints": [
+      "Stream intermediate operations describe a pipeline.",
+      "Intermediate operations are generally lazy.",
+      "Look for the operation that causes the pipeline to be evaluated and produces an observable result."
+    ],
+    "expectedApproach": "filter and map are intermediate operations. They are lazy and do not process elements until a terminal operation is invoked. Add a terminal operation such as forEach to print each resulting name, or collect to store the results. The pipeline should use forEach(System.out::println) after map when printing is the stated goal.",
+    "sampleSolution": "users.stream()\n        .filter(User::isActive)\n        .map(User::getName)\n        .forEach(System.out::println);",
+    "evaluationCriteria": [
+      "Identifies filter and map as intermediate operations.",
+      "Explains that intermediate stream operations are lazy.",
+      "Adds an appropriate terminal operation.",
+      "Preserves the intended filtering and mapping behavior.",
+      "Can distinguish a terminal operation such as forEach or collect from intermediate operations."
+    ],
+    "followUpQuestions": [
+      "Name three other terminal stream operations.",
+      "What is the difference between map() and filter()?",
+      "Why should side effects inside intermediate stream operations generally be avoided?"
+    ],
+    "estimatedMinutes": 18
+  },
+  {
+    "id": "INT-041",
+    "category": "Debugging and Code Analysis",
+    "topic": "Numeric Types and Overflow",
+    "difficulty": "INTERMEDIATE",
+    "questionType": "CODING_CHALLENGE",
+    "title": "Diagnose an Integer Overflow",
+    "question": "A method calculates the total price of a large order using int values. For sufficiently large quantities, the returned total becomes negative. Explain the likely cause and revise the calculation to avoid the overflow.",
+    "context": "Problematic code:\n\npublic int calculateTotal(int quantity, int priceInCents) {\n    return quantity * priceInCents;\n}\n\nAssume the inputs can be individually valid but their product may exceed the int range.",
+    "hints": [
+      "An int has a finite range.",
+      "Integer arithmetic can overflow without automatically throwing an exception.",
+      "Widen the arithmetic before multiplication, not only after the multiplication has already happened."
+    ],
+    "expectedApproach": "The product of two int values is calculated using int arithmetic and can overflow before it is returned. Assigning that already-overflowed result to a long would not repair it. Convert at least one operand to long before multiplication so the operation is performed using long arithmetic. If the business domain can exceed the long range, use an appropriate alternative such as BigInteger. For money, integer cents or BigDecimal are generally preferable to binary floating-point values.",
+    "sampleSolution": "public long calculateTotal(int quantity, int priceInCents) {\n    return (long) quantity * priceInCents;\n}",
+    "evaluationCriteria": [
+      "Identifies integer overflow as the cause of the negative result.",
+      "Knows that int multiplication is performed before assignment to a wider variable.",
+      "Widens an operand before multiplication.",
+      "Explains when long may still be insufficient.",
+      "Recognizes that monetary calculations require deliberate numeric-type choices."
+    ],
+    "followUpQuestions": [
+      "What is the difference between int and long ranges?",
+      "Why does assigning an int multiplication result to long not prevent overflow?",
+      "When would BigInteger or BigDecimal be appropriate?"
+    ],
+    "estimatedMinutes": 20
+  },
+  {
+    "id": "INT-042",
+    "category": "Debugging and Code Analysis",
+    "topic": "Algorithm Analysis and Performance",
+    "difficulty": "ADVANCED",
+    "questionType": "CODING_CHALLENGE",
+    "title": "Find the Performance Bottleneck",
+    "question": "A method checks whether an integer array contains any duplicate values. It works correctly for small arrays but becomes very slow as the input grows. Analyze the implementation, explain its time complexity, and propose a more efficient solution.",
+    "context": "Current implementation:\n\npublic boolean containsDuplicate(int[] values) {\n    for (int i = 0; i < values.length; i++) {\n        for (int j = i + 1; j < values.length; j++) {\n            if (values[i] == values[j]) {\n                return true;\n            }\n        }\n    }\n    return false;\n}",
+    "hints": [
+      "Count how many comparisons the nested loops can perform as the array grows.",
+      "Consider a collection that can quickly test whether a value has already been seen.",
+      "Discuss the trade-off between execution time and additional memory."
+    ],
+    "expectedApproach": "The nested loops perform up to n(n - 1) / 2 comparisons, giving O(n squared) time complexity in the worst case and O(1) auxiliary space. A HashSet can track values already encountered. For each value, attempt to add it to the set; if add returns false, the value was already present and a duplicate exists. This solution has expected O(n) time and O(n) additional space, assuming typical HashSet behavior.",
+    "sampleSolution": "import java.util.HashSet;\nimport java.util.Set;\n\npublic boolean containsDuplicate(int[] values) {\n    Set<Integer> seen = new HashSet<>();\n\n    for (int value : values) {\n        if (!seen.add(value)) {\n            return true;\n        }\n    }\n\n    return false;\n}",
+    "evaluationCriteria": [
+      "Correctly identifies the nested-loop worst-case time complexity as O(n squared).",
+      "Explains why the number of comparisons grows rapidly with input size.",
+      "Uses a HashSet or another suitable data structure to reduce expected lookup time.",
+      "States the expected O(n) time and O(n) auxiliary-space trade-off.",
+      "Avoids presenting HashSet operations as guaranteed O(1) in every circumstance."
+    ],
+    "followUpQuestions": [
+      "How would sorting the array change the time and space complexity?",
+      "What are the advantages and disadvantages of the HashSet approach?",
+      "How would you test this method with empty arrays, one element, and duplicate values at different positions?"
+    ],
+    "estimatedMinutes": 25
   }
+
 ]

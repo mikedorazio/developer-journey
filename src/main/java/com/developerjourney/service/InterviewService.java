@@ -38,7 +38,7 @@ public class InterviewService {
      * Returns the distinct topics available within a category.
      *
      * @param questions the available interview questions
-     * @param category the category to search
+     * @param category  the category to search
      * @return the distinct topics in their original order
      */
     public List<String> getTopics(
@@ -61,8 +61,8 @@ public class InterviewService {
      * Returns the distinct difficulty levels available for a category and topic.
      *
      * @param questions the available interview questions
-     * @param category the category to search
-     * @param topic the topic to search
+     * @param category  the category to search
+     * @param topic     the topic to search
      * @return the distinct difficulty levels in their original order
      */
     public List<String> getDifficulties(
@@ -86,12 +86,14 @@ public class InterviewService {
     /**
      * Filters interview questions using the supplied criteria.
      *
-     * <p>Any filter that is null or blank is ignored.</p>
+     * <p>
+     * Any filter that is null or blank is ignored.
+     * </p>
      *
-     * @param questions the available interview questions
-     * @param category the optional category filter
-     * @param topic the optional topic filter
-     * @param difficulty the optional difficulty filter
+     * @param questions    the available interview questions
+     * @param category     the optional category filter
+     * @param topic        the optional topic filter
+     * @param difficulty   the optional difficulty filter
      * @param questionType the optional question type filter
      * @return the questions matching all supplied filters
      */
@@ -119,9 +121,27 @@ public class InterviewService {
     }
 
     /**
+     * Returns the distinct difficulty levels available for a category.
+     *
+     * @param questions the complete collection of interview questions
+     * @param category  the selected question category
+     * @return distinct difficulty levels in their original encounter order
+     */
+    public List<String> getDifficulties(
+            List<InterviewQuestion> questions,
+            String category) {
+
+        return questions.stream()
+                .filter(question -> question.getCategory().equalsIgnoreCase(category))
+                .map(InterviewQuestion::getDifficulty)
+                .distinct()
+                .toList();
+    }
+
+    /**
      * Determines whether a value matches an optional filter.
      *
-     * @param value the value being evaluated
+     * @param value  the value being evaluated
      * @param filter the optional filter
      * @return true if the filter is blank or matches the value
      */

@@ -49,7 +49,7 @@ public class InterviewMenu {
      * Displays the available topics within a category.
      *
      * @param category the selected category
-     * @param topics the available topics
+     * @param topics   the available topics
      * @return the user's selection
      */
     public int displayTopics(String category, List<String> topics) {
@@ -74,7 +74,7 @@ public class InterviewMenu {
     /**
      * Displays the available difficulty levels for a selected topic.
      *
-     * @param topic the selected topic
+     * @param topic        the selected topic
      * @param difficulties the available difficulty levels
      * @return the user's selection
      */
@@ -128,6 +128,35 @@ public class InterviewMenu {
                 System.out.println("Invalid selection. Please enter a number.");
             }
         }
+    }
+
+    /**
+     * Displays the available difficulty levels for an interview category.
+     *
+     * @param category     the selected interview category
+     * @param difficulties the available difficulty levels
+     * @return the user's menu selection
+     */
+    public int displayCategoryDifficulties(
+            String category,
+            List<String> difficulties) {
+
+        System.out.println();
+        System.out.println("========================================");
+        System.out.println("  INTERVIEW QUESTIONS - DIFFICULTY");
+        System.out.println("========================================");
+        System.out.println("CATEGORY: " + category);
+        System.out.println();
+        System.out.println("1. All Difficulty Levels");
+
+        for (int i = 0; i < difficulties.size(); i++) {
+            System.out.printf("%d. %s%n", i + 2, capitalize(difficulties.get(i)));
+        }
+
+        System.out.println("0. Return to Categories");
+        System.out.println();
+
+        return readSelection(difficulties.size() + 1);
     }
 
     /**
