@@ -328,6 +328,189 @@
       "How would you test this method with empty arrays, one element, and duplicate values at different positions?"
     ],
     "estimatedMinutes": 25
-  }
+  },
+
+{
+  "id": "INT-043",
+  "category": "Debugging and Code Analysis",
+  "topic": "Loops and Control Flow",
+  "difficulty": "BEGINNER",
+  "questionType": "CODING_CHALLENGE",
+  "title": "Diagnose an Infinite Loop",
+  "question": "The following method is intended to count down from the supplied number to zero. When called with a positive number, it never finishes. Identify the problem and correct the loop.",
+  "context": "Problematic code:\n\npublic void countDown(int number) {\n    while (number > 0) {\n        System.out.println(number);\n    }\n    System.out.println(\"Done\");\n}\n\nThe method should print each positive number once, followed by Done.",
+  "hints": [
+    "Look carefully at what changes inside the while loop.",
+    "The loop condition is evaluated before every iteration.",
+    "What must eventually happen for number > 0 to become false?"
+  ],
+  "expectedApproach": "The value of number never changes inside the loop. If the initial value is positive, the condition remains true forever. Decrement number during each iteration so the loop eventually terminates. Also consider the behavior when the initial number is zero or negative.",
+  "sampleSolution": "public void countDown(int number) {\n    while (number > 0) {\n        System.out.println(number);\n        number--;\n    }\n    System.out.println(\"Done\");\n}",
+  "evaluationCriteria": [
+    "Identifies that number is never modified.",
+    "Explains why the loop condition remains true.",
+    "Adds a decrement or another valid termination mechanism.",
+    "Explains why the corrected loop terminates.",
+    "Recognizes that zero and negative starting values skip the loop."
+  ],
+  "followUpQuestions": [
+    "What is the difference between while and do-while loops?",
+    "What would happen if number were decremented before it was printed?",
+    "How could you protect a loop from integer underflow in an unusual boundary case?"
+  ],
+  "estimatedMinutes": 12
+},
+{
+  "id": "INT-044",
+  "category": "Debugging and Code Analysis",
+  "topic": "Collections and Iteration",
+  "difficulty": "BEGINNER",
+  "questionType": "CODING_CHALLENGE",
+  "title": "Fix a ConcurrentModificationException",
+  "question": "The following code attempts to remove inactive users from a list. It sometimes throws a ConcurrentModificationException. Explain why and provide a corrected implementation.",
+  "context": "Problematic code:\n\nList<User> users = getUsers();\n\nfor (User user : users) {\n    if (!user.isActive()) {\n        users.remove(user);\n    }\n}\n\nThe goal is to remove every inactive user from the list.",
+  "hints": [
+    "Consider what the enhanced for loop uses internally to traverse a collection.",
+    "The list is being structurally modified while it is being traversed.",
+    "Consider removeIf or an explicit Iterator."
+  ],
+  "expectedApproach": "The enhanced for loop uses an iterator to traverse the list. Directly removing an element from the list while that traversal is in progress can invalidate the iterator and cause ConcurrentModificationException. A straightforward solution is List.removeIf with a predicate. Alternatively, use an Iterator and call its remove method. The exception name does not necessarily mean multiple threads are involved.",
+  "sampleSolution": "List<User> users = getUsers();\nusers.removeIf(user -> !user.isActive());",
+  "evaluationCriteria": [
+    "Identifies structural modification during iteration as the problem.",
+    "Explains the role of the iterator used by the enhanced for loop.",
+    "Provides a valid solution using removeIf or Iterator.remove.",
+    "Understands that ConcurrentModificationException can occur in a single-threaded program.",
+    "Does not suggest that replacing the list with a thread-safe collection automatically fixes every iteration problem."
+  ],
+  "followUpQuestions": [
+    "What is the difference between Iterator.remove and List.remove?",
+    "How does removeIf work?",
+    "Why might modifying a collection from multiple threads require additional synchronization?"
+  ],
+  "estimatedMinutes": 15
+},
+{
+  "id": "INT-045",
+  "category": "Debugging and Code Analysis",
+  "topic": "Object References and Mutability",
+  "difficulty": "INTERMEDIATE",
+  "questionType": "CODING_CHALLENGE",
+  "title": "Diagnose an Unexpected Object Mutation",
+  "question": "A developer creates a backup of a customer address before updating it. However, changing the address also changes the supposed backup. Explain why this happens and provide a solution.",
+  "context": "Problematic code:\n\nAddress original = new Address(\"100 Main Street\");\nAddress backup = original;\n\noriginal.setStreet(\"200 Oak Avenue\");\n\nSystem.out.println(backup.getStreet());\n\nAssume Address is a mutable class with a street field and appropriate getter and setter.",
+  "hints": [
+    "Think about what is stored in original and backup.",
+    "Assigning an object variable does not automatically create another object.",
+    "Consider creating a separate Address instance."
+  ],
+  "expectedApproach": "Both variables refer to the same Address object. Assigning original to backup copies the object reference, not the object itself. Therefore, changing the object through original is visible through backup. Create a separate Address instance containing the original street value to preserve an independent backup. For objects with multiple mutable fields or nested objects, a proper copy strategy may need to be deeper than copying the top-level object.",
+  "sampleSolution": "Address original = new Address(\"100 Main Street\");\nAddress backup = new Address(original.getStreet());\n\noriginal.setStreet(\"200 Oak Avenue\");\n\nSystem.out.println(backup.getStreet()); // 100 Main Street",
+  "evaluationCriteria": [
+    "Recognizes that both variables reference the same object.",
+    "Distinguishes copying a reference from copying an object.",
+    "Provides an independent copy of the original address.",
+    "Explains why modifying the original affects the backup in the broken implementation.",
+    "Understands that more complex objects may require a deeper copy."
+  ],
+  "followUpQuestions": [
+    "What is the difference between primitive variables and object references?",
+    "What is a shallow copy?",
+    "When would an immutable object be a better design choice?"
+  ],
+  "estimatedMinutes": 18
+},
+{
+  "id": "INT-046",
+  "category": "Debugging and Code Analysis",
+  "topic": "HashMap and Equality",
+  "difficulty": "INTERMEDIATE",
+  "questionType": "CODING_CHALLENGE",
+  "title": "Find the Mutable HashMap Key Bug",
+  "question": "A developer stores a customer in a HashMap using the customer's ID as part of a custom key object. After changing the key's ID, the map can no longer find the entry, even when the same key object is used. Explain the problem and recommend a correction.",
+  "context": "Problematic code:\n\nMap<CustomerKey, String> customers = new HashMap<>();\n\nCustomerKey key = new CustomerKey(100);\ncustomers.put(key, \"Alice\");\n\nkey.setId(200);\n\nSystem.out.println(customers.get(key));\n\nAssume CustomerKey implements equals() and hashCode() using its id field.",
+  "hints": [
+    "HashMap uses hashCode to determine where an entry belongs.",
+    "The key's hashCode changes after it has been inserted.",
+    "Consider the consequences of modifying fields used by equals and hashCode."
+  ],
+  "expectedApproach": "HashMap determines the bucket for a key using its hashCode when the entry is inserted. Changing the ID changes the key's hashCode, but the entry remains stored in the bucket selected using the original hash. A subsequent lookup uses the new hash and may search a different bucket. Keys used in hash-based collections should be immutable with respect to fields used by equals and hashCode. A correction is to make the key immutable or remove the entry before changing the key and then reinsert it.",
+  "sampleSolution": "public final class CustomerKey {\n    private final int id;\n\n    public CustomerKey(int id) {\n        this.id = id;\n    }\n\n    public int getId() {\n        return id;\n    }\n\n    @Override\n    public boolean equals(Object obj) {\n        if (this == obj) {\n            return true;\n        }\n        if (!(obj instanceof CustomerKey other)) {\n            return false;\n        }\n        return id == other.id;\n    }\n\n    @Override\n    public int hashCode() {\n        return Integer.hashCode(id);\n    }\n}",
+  "evaluationCriteria": [
+    "Explains how HashMap uses hashCode and equals.",
+    "Identifies that changing the ID changes the key's hashCode.",
+    "Explains why the existing entry is not automatically relocated.",
+    "Recommends immutable keys or removing and reinserting an entry after a key change.",
+    "Recognizes that fields used in equals and hashCode should remain stable while an object is a map key."
+  ],
+  "followUpQuestions": [
+    "What happens when two different keys have the same hashCode?",
+    "Why should equals and hashCode follow a consistent contract?",
+    "Would using a record make a suitable immutable CustomerKey? What should you consider about its components?"
+  ],
+  "estimatedMinutes": 22
+},
+{
+  "id": "INT-047",
+  "category": "Debugging and Code Analysis",
+  "topic": "Concurrency and Deadlocks",
+  "difficulty": "ADVANCED",
+  "questionType": "CODING_CHALLENGE",
+  "title": "Identify and Resolve a Deadlock",
+  "question": "Two threads execute the following methods concurrently. Occasionally, the application stops making progress because neither thread can continue. Explain the likely cause and propose a safer locking strategy.",
+  "context": "Problematic code:\n\nprivate final Object lockA = new Object();\nprivate final Object lockB = new Object();\n\npublic void processA() {\n    synchronized (lockA) {\n        synchronized (lockB) {\n            System.out.println(\"Processing A\");\n        }\n    }\n}\n\npublic void processB() {\n    synchronized (lockB) {\n        synchronized (lockA) {\n            System.out.println(\"Processing B\");\n        }\n    }\n}\n\nAssume one thread executes processA while another executes processB.",
+  "hints": [
+    "Look at the order in which each method acquires its locks.",
+    "A thread may hold one lock while waiting for another.",
+    "Consider enforcing the same lock acquisition order in every code path."
+  ],
+  "expectedApproach": "A deadlock can occur when one thread holds lockA and waits for lockB while another holds lockB and waits for lockA. Neither can proceed to release the lock it already holds. This is a circular wait. A straightforward correction is to acquire the locks in the same global order in every method. Another design improvement may be to reduce the number of locks or use higher-level concurrency utilities where appropriate.",
+  "sampleSolution": "public void processA() {\n    synchronized (lockA) {\n        synchronized (lockB) {\n            System.out.println(\"Processing A\");\n        }\n    }\n}\n\npublic void processB() {\n    synchronized (lockA) {\n        synchronized (lockB) {\n            System.out.println(\"Processing B\");\n        }\n    }\n}",
+  "evaluationCriteria": [
+    "Identifies the possibility of deadlock.",
+    "Explains how inconsistent lock ordering creates circular wait.",
+    "Describes why neither thread can proceed.",
+    "Provides a consistent lock acquisition order as a valid correction.",
+    "Recognizes that reducing lock scope and using concurrency utilities can also reduce deadlock risk."
+  ],
+  "followUpQuestions": [
+    "What are the four Coffman conditions associated with deadlock?",
+    "How is deadlock different from starvation?",
+    "How could ReentrantLock and tryLock help in some designs?"
+  ],
+  "estimatedMinutes": 25
+},
+{
+  "id": "INT-048",
+  "category": "Debugging and Code Analysis",
+  "topic": "Memory Management",
+  "difficulty": "ADVANCED",
+  "questionType": "CODING_CHALLENGE",
+  "title": "Diagnose Unintended Object Retention",
+  "question": "A long-running application stores temporary request data in a static collection. The application uses more memory over time, even though individual requests have completed. Explain why the garbage collector may not reclaim the objects and propose a correction.",
+  "context": "Problematic code:\n\npublic class RequestTracker {\n    private static final List<RequestData> requests = new ArrayList<>();\n\n    public static void record(RequestData request) {\n        requests.add(request);\n    }\n}\n\nEvery completed request is added to this collection, but entries are never removed.",
+  "hints": [
+    "Objects can only be garbage-collected when they are no longer reachable.",
+    "A static collection remains reachable for the lifetime of its class loader.",
+    "Consider whether completed request data still needs to be retained."
+  ],
+  "expectedApproach": "The static collection remains reachable while its class is loaded, and it holds references to every RequestData object added to it. Consequently, the garbage collector cannot reclaim those objects even after the requests have completed. This is unintended object retention and can cause a memory leak. Remove entries when they are no longer needed, or use a bounded data structure if the collection is intended to retain only a limited history. A heap dump and memory analysis tools can help confirm the source of retained objects.",
+  "sampleSolution": "public class RequestTracker {\n    private static final List<RequestData> requests = new ArrayList<>();\n\n    public static void record(RequestData request) {\n        requests.add(request);\n    }\n\n    public static void removeCompleted(RequestData request) {\n        requests.remove(request);\n    }\n}",
+  "evaluationCriteria": [
+    "Understands that garbage collection depends on object reachability.",
+    "Identifies the static collection as a long-lived reference.",
+    "Explains why completed request objects remain reachable.",
+    "Proposes removing references or bounding the collection.",
+    "Can describe how a heap dump or memory profiler could help investigate retained objects."
+  ],
+  "followUpQuestions": [
+    "What makes an object eligible for garbage collection?",
+    "What is the difference between an object being eligible for garbage collection and being immediately collected?",
+    "How would you use a heap dump to investigate increasing memory usage?",
+    "Can an application experience a memory leak in a garbage-collected language?"
+  ],
+  "estimatedMinutes": 25
+}
+
 
 ]
