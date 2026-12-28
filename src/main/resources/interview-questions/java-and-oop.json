@@ -1,0 +1,369 @@
+[
+  {
+    "id": "INT-009",
+    "category": "Java and Object-Oriented Programming",
+    "topic": "Interfaces and Abstract Classes",
+    "difficulty": "BEGINNER",
+    "questionType": "KNOWLEDGE_CHECK",
+    "title": "Interface vs. Abstract Class",
+    "question": "Explain the differences between a Java interface and an abstract class. When would you choose one over the other?",
+    "context": "Assume you are designing a small application with several types of payment methods. Some behaviors are shared, while all payment methods must support a common operation.",
+    "hints": [
+      "Consider whether a type can inherit from more than one interface or class.",
+      "Think about constructors, instance state, and implemented methods.",
+      "Ask whether you are defining a capability or sharing a common base implementation."
+    ],
+    "expectedApproach": "An interface primarily defines a contract or capability that unrelated classes can implement. A class can implement multiple interfaces. Interfaces can declare abstract methods, default methods, static methods, and constants; modern Java also supports private helper methods. An abstract class is a base class that cannot be instantiated and can hold instance state, constructors, and both abstract and concrete methods. A class can extend only one class. Choose an interface when defining a capability that multiple types may implement; choose an abstract class when closely related classes need shared state or implementation. They can also be used together.",
+    "sampleSolution": "interface PaymentMethod {\n    void pay(int amountInCents);\n}\n\nabstract class BasePaymentMethod {\n    private final String accountId;\n\n    protected BasePaymentMethod(String accountId) {\n        this.accountId = accountId;\n    }\n\n    protected String getAccountId() {\n        return accountId;\n    }\n}\n\nclass CardPayment extends BasePaymentMethod implements PaymentMethod {\n    CardPayment(String accountId) {\n        super(accountId);\n    }\n\n    @Override\n    public void pay(int amountInCents) {\n        System.out.println(\"Charging card for \" + amountInCents);\n    }\n}",
+    "evaluationCriteria": [
+      "Clearly distinguishes a contract/capability from a shared base class.",
+      "Mentions multiple interface implementation and single class inheritance.",
+      "Correctly describes constructors and instance state in abstract classes.",
+      "Provides a reasonable example of when each is appropriate.",
+      "Avoids inaccurate claims that interfaces can contain only abstract methods."
+    ],
+    "followUpQuestions": [
+      "Can an interface have a default method?",
+      "Can an abstract class implement an interface without implementing every method?",
+      "What happens if a class inherits conflicting default methods from two interfaces?"
+    ],
+    "estimatedMinutes": 15
+  },
+  {
+    "id": "INT-010",
+    "category": "Java and Object-Oriented Programming",
+    "topic": "Encapsulation and Immutability",
+    "difficulty": "BEGINNER",
+    "questionType": "CODING_CHALLENGE",
+    "title": "Design an Immutable Java Class",
+    "question": "Design an immutable Java class named EmployeeRecord with an employee ID, name, and list of skills. Explain how you prevent callers from changing its state after construction.",
+    "context": "The list passed to the constructor may be modified by the caller later, and callers who retrieve the skills must not be able to modify the internal list.",
+    "hints": [
+      "Make the class final so it cannot be subclassed to add mutable behavior.",
+      "Make fields private and final, and initialize them in the constructor.",
+      "Consider what happens both when a mutable list enters the object and when the list leaves through a getter."
+    ],
+    "expectedApproach": "Use a final class with private final fields. Initialize all fields through a constructor and provide no setters. Validate required values. Make a defensive copy of the incoming list so later caller changes do not affect the object. Return an unmodifiable view or a defensive copy from the getter so callers cannot mutate the internal state. String is already immutable. List.copyOf is a convenient way to create an unmodifiable copy, and it rejects null elements.",
+    "sampleSolution": "import java.util.List;\nimport java.util.Objects;\n\npublic final class EmployeeRecord {\n    private final int employeeId;\n    private final String name;\n    private final List<String> skills;\n\n    public EmployeeRecord(int employeeId, String name, List<String> skills) {\n        this.employeeId = employeeId;\n        this.name = Objects.requireNonNull(name, \"name\");\n        this.skills = List.copyOf(skills);\n    }\n\n    public int getEmployeeId() {\n        return employeeId;\n    }\n\n    public String getName() {\n        return name;\n    }\n\n    public List<String> getSkills() {\n        return skills;\n    }\n}",
+    "evaluationCriteria": [
+      "Uses private final fields and prevents subclassing or otherwise explains how subclassing is controlled.",
+      "Does not expose setters or mutable internal state.",
+      "Makes a defensive copy of the incoming list.",
+      "Prevents callers from modifying the returned list.",
+      "Explains why final fields alone would not make a class deeply immutable if mutable objects were exposed."
+    ],
+    "followUpQuestions": [
+      "Would this class still be immutable if it stored a Date object?",
+      "What is the difference between an unmodifiable list and an immutable object?",
+      "How do Java records relate to immutable data carriers?"
+    ],
+    "estimatedMinutes": 20
+  },
+  {
+    "id": "INT-011",
+    "category": "Java and Object-Oriented Programming",
+    "topic": "Java Collections",
+    "difficulty": "BEGINNER",
+    "questionType": "KNOWLEDGE_CHECK",
+    "title": "Choose the Right Java Collection",
+    "question": "Explain the differences between ArrayList, HashSet, and HashMap. Give an example of a problem where each would be a good choice.",
+    "context": "You are building a small application that stores a sequence of recent search terms, tracks unique email addresses, and looks up employee names by employee ID.",
+    "hints": [
+      "Which collection stores an ordered sequence and permits duplicates?",
+      "Which collection enforces uniqueness of its elements?",
+      "Which collection associates keys with values?"
+    ],
+    "expectedApproach": "ArrayList is a resizable List that preserves positional order and allows duplicates; indexed access is typically O(1), while searching is O(n). HashSet stores unique elements and generally provides expected O(1) add, remove, and contains operations, without guaranteeing iteration order. HashMap stores key-value mappings with unique keys and generally provides expected O(1) lookup, insertion, and removal. Use ArrayList for recent search terms, HashSet for unique email addresses, and HashMap<Integer, String> for employee ID-to-name lookup. Correct equals and hashCode implementations matter for hash-based collections.",
+    "sampleSolution": "List<String> recentSearches = new ArrayList<>();\nrecentSearches.add(\"Java\");\nrecentSearches.add(\"Java\"); // duplicates are allowed\n\nSet<String> uniqueEmails = new HashSet<>();\nuniqueEmails.add(\"mikey@example.com\");\nuniqueEmails.add(\"mikey@example.com\"); // only one stored element\n\nMap<Integer, String> employeeNames = new HashMap<>();\nemployeeNames.put(1001, \"Alex\");\nString name = employeeNames.get(1001);",
+    "evaluationCriteria": [
+      "Explains the basic purpose and behavior of each collection.",
+      "Understands duplicates, keys, values, and ordering guarantees.",
+      "Provides sensible examples for each collection.",
+      "Describes typical rather than guaranteed constant-time hash operations.",
+      "Mentions equals and hashCode when discussing HashSet or HashMap."
+    ],
+    "followUpQuestions": [
+      "What happens when you put a second value using an existing HashMap key?",
+      "Does HashSet guarantee insertion order? Which collection could preserve it?",
+      "Why should equals and hashCode be consistent for objects used as HashMap keys?"
+    ],
+    "estimatedMinutes": 15
+  },
+  {
+    "id": "INT-012",
+    "category": "Java and Object-Oriented Programming",
+    "topic": "Polymorphism and Method Overriding",
+    "difficulty": "INTERMEDIATE",
+    "questionType": "CODING_CHALLENGE",
+    "title": "Explain Runtime Polymorphism",
+    "question": "Consider a base class named Notification with a send() method, and subclasses EmailNotification and SmsNotification that override send(). What happens when a Notification reference refers to an EmailNotification object and send() is called?",
+    "context": "You should explain which implementation runs and why. Also distinguish an overridden instance method from a static method with the same name in a subclass.",
+    "hints": [
+      "Separate the declared type of a reference from the actual runtime class of the object.",
+      "Overridden instance methods use dynamic method dispatch.",
+      "Static methods are hidden rather than overridden."
+    ],
+    "expectedApproach": "For an overridden instance method, Java selects the implementation based on the actual runtime class of the object. Therefore, a Notification reference that points to an EmailNotification object invokes EmailNotification.send(). This is runtime polymorphism or dynamic dispatch. The reference's declared type determines which members are accessible at compile time, while the runtime object type determines which overridden instance implementation executes. Static methods are resolved using the declared type and are hidden, not dynamically overridden.",
+    "sampleSolution": "class Notification {\n    public void send() {\n        System.out.println(\"Sending notification\");\n    }\n}\n\nclass EmailNotification extends Notification {\n    @Override\n    public void send() {\n        System.out.println(\"Sending email\");\n    }\n}\n\nNotification notification = new EmailNotification();\nnotification.send(); // Sending email",
+    "evaluationCriteria": [
+      "Correctly identifies the runtime class as determining the overridden instance method.",
+      "Distinguishes compile-time reference type from runtime object type.",
+      "Explains dynamic dispatch in clear terms.",
+      "Distinguishes instance method overriding from static method hiding.",
+      "Uses @Override appropriately in the example."
+    ],
+    "followUpQuestions": [
+      "What happens if EmailNotification adds a method that is not declared in Notification?",
+      "Can a private method be overridden?",
+      "How do covariant return types relate to method overriding?"
+    ],
+    "estimatedMinutes": 20
+  },
+  {
+    "id": "INT-013",
+    "category": "Java and Object-Oriented Programming",
+    "topic": "Streams and Functional Programming",
+    "difficulty": "INTERMEDIATE",
+    "questionType": "CODING_CHALLENGE",
+    "title": "Group Employees by Department",
+    "question": "Given a list of Employee objects, use the Java Stream API to group employees by department and produce a Map<String, List<Employee>>.",
+    "context": "Assume Employee has getName() and getDepartment() methods. Explain what groupingBy does and when the stream pipeline executes.",
+    "hints": [
+      "Look at the Collectors utility class.",
+      "groupingBy accepts a classification function that determines the map key.",
+      "A stream pipeline is generally evaluated when a terminal operation is invoked."
+    ],
+    "expectedApproach": "Call employees.stream() and collect the stream with Collectors.groupingBy(Employee::getDepartment). The classifier function supplies the department key, and the downstream default collector gathers matching employees into lists. collect is a terminal operation, so it triggers evaluation of the pipeline. The result is a Map whose keys are department names and whose values are lists of employees in each department.",
+    "sampleSolution": "import java.util.List;\nimport java.util.Map;\nimport java.util.stream.Collectors;\n\nMap<String, List<Employee>> employeesByDepartment = employees.stream()\n        .collect(Collectors.groupingBy(Employee::getDepartment));",
+    "evaluationCriteria": [
+      "Creates a stream from the employee list.",
+      "Uses Collectors.groupingBy with the department classifier.",
+      "Understands the resulting Map<String, List<Employee>> structure.",
+      "Identifies collect as the terminal operation.",
+      "Can explain how to handle null or missing department values if the requirements allow them."
+    ],
+    "followUpQuestions": [
+      "How would you count employees in each department instead of collecting lists?",
+      "How would you create a map of department names to employee names?",
+      "What is the difference between map() and flatMap()?"
+    ],
+    "estimatedMinutes": 20
+  },
+  {
+    "id": "INT-014",
+    "category": "Java and Object-Oriented Programming",
+    "topic": "Generics and Type Safety",
+    "difficulty": "ADVANCED",
+    "questionType": "CODING_CHALLENGE",
+    "title": "Write a Reusable Generic Method",
+    "question": "Write a generic Java method that accepts a list of values and returns the last element. The method should work with lists of different reference types while preserving compile-time type safety. Explain why a generic method is preferable to returning Object.",
+    "context": "For example, a call with List<String> should return a String, and a call with List<Integer> should return an Integer. Decide how your method should behave for an empty list.",
+    "hints": [
+      "Declare a type parameter on the method itself.",
+      "Use the type parameter as both the list element type and the return type.",
+      "Consider Optional<T> if you want to represent the absence of a last element without returning null."
+    ],
+    "expectedApproach": "Declare a method-level type parameter such as <T>. Accept List<T> and return Optional<T> so an empty list can be represented explicitly. Check whether the list is empty, then return Optional.ofNullable for the last element or Optional.empty. The generic type preserves the element type at compile time, avoiding casts at call sites. Retrieving the last element from an ArrayList is O(1); the List interface does not guarantee that all implementations provide constant-time indexed access.",
+    "sampleSolution": "import java.util.List;\nimport java.util.Optional;\n\npublic static <T> Optional<T> lastElement(List<T> values) {\n    if (values.isEmpty()) {\n        return Optional.empty();\n    }\n\n    return Optional.ofNullable(values.get(values.size() - 1));\n}\n\n// Example usage:\nOptional<String> lastName = lastElement(List.of(\"Alex\", \"Mikey\"));\nOptional<Integer> lastNumber = lastElement(List.of(10, 20, 30));",
+    "evaluationCriteria": [
+      "Declares a method-level generic type parameter correctly.",
+      "Preserves the element type in the return value.",
+      "Defines and handles empty-list behavior.",
+      "Explains the type-safety benefit compared with returning Object.",
+      "Does not claim indexed access is O(1) for every possible List implementation."
+    ],
+    "followUpQuestions": [
+      "What does the PECS principle mean for generic method parameters?",
+      "Why can't you write new T() inside a generic method?",
+      "How would you write a method that accepts a list of Number or any subtype of Number?"
+    ],
+    "estimatedMinutes": 25
+  },
+  {
+    "id": "INT-031",
+    "category": "Java and Object-Oriented Programming",
+    "topic": "Constructors and Initialization",
+    "difficulty": "BEGINNER",
+    "questionType": "KNOWLEDGE_CHECK",
+    "title": "Understand Java Constructors and Object Initialization",
+    "question": "Explain what happens when Java creates a new object. Describe the role of constructors, the order in which initialization occurs, and what happens when a class does not declare a constructor.",
+    "context": "Consider a class that extends a superclass and declares instance field initializers. Explain the relationship between superclass initialization and subclass initialization.",
+    "hints": [
+      "A constructor initializes a newly created object; it is not an ordinary method.",
+      "Remember that Java initializes superclass state before subclass initialization completes.",
+      "If no constructor is declared, the compiler may provide a default no-argument constructor, subject to superclass constructor requirements."
+    ],
+    "expectedApproach": "When an object is created, Java allocates memory and gives instance fields their default values. The constructor chain then runs: the superclass constructor is invoked before the subclass constructor body. Instance field initializers and instance initializer blocks run in textual order within each class, after the superclass constructor has completed and before that class's constructor body. A constructor has the same name as its class and no return type. If a class declares no constructor, the compiler supplies a default no-argument constructor that invokes the superclass no-argument constructor. If the superclass has no accessible no-argument constructor, the subclass must explicitly invoke an appropriate superclass constructor.",
+    "sampleSolution": "class Person {\n    private final String name;\n    Person(String name) {\n        this.name = name;\n        System.out.println(\"Person constructor\");\n    }\n}\n\nclass Developer extends Person {\n    private final String language = \"Java\";\n    Developer(String name) {\n        super(name);\n        System.out.println(\"Developer constructor\");\n    }\n}\n\n// Creating new Developer(\"Mikey\") initializes Person first,\n// then Developer's instance fields and constructor body.",
+    "evaluationCriteria": [
+      "Explains that constructors have no return type and use the class name.",
+      "Distinguishes default field values from explicit field initializers.",
+      "Understands that superclass construction occurs before subclass construction.",
+      "Explains when the compiler supplies a default no-argument constructor.",
+      "Recognizes that a superclass without an accessible no-argument constructor requires an explicit super(...) call."
+    ],
+    "followUpQuestions": [
+      "Can a constructor be overloaded?",
+      "What is the difference between this(...) and super(...) in a constructor?",
+      "Can a constructor be inherited or overridden?",
+      "What happens if a constructor throws an exception?"
+    ],
+    "estimatedMinutes": 15
+  },
+  {
+    "id": "INT-032",
+    "category": "Java and Object-Oriented Programming",
+    "topic": "Object Equality and Hashing",
+    "difficulty": "INTERMEDIATE",
+    "questionType": "KNOWLEDGE_CHECK",
+    "title": "Explain equals() and hashCode()",
+    "question": "You create an Employee class and want two Employee objects with the same employee ID to be considered equal. Explain how you should implement equals() and hashCode(), and why both methods matter when objects are stored in a HashSet or used as HashMap keys.",
+    "context": "Assume two different Employee instances have the same employee ID but are separate objects in memory. A HashSet should treat them as the same logical employee.",
+    "hints": [
+      "The default Object.equals() compares object identity unless a class overrides it.",
+      "Hash-based collections use hashCode() to locate a bucket and equals() to distinguish matching keys within a bucket.",
+      "Equal objects must have equal hash codes, but equal hash codes do not necessarily mean objects are equal."
+    ],
+    "expectedApproach": "Override equals(Object) to compare the logical identity of Employee objects, such as employeeId. The implementation should be reflexive, symmetric, transitive, consistent, and return false when compared with null. Override hashCode() using the same fields used by equals(). The contract requires that if a.equals(b) is true, a.hashCode() must equal b.hashCode(). HashSet and HashMap use the hash code to locate a candidate bucket and then use equality to identify a matching element or key. If equals() is overridden without a compatible hashCode(), logically equal objects may be placed in different buckets and a HashSet may contain duplicates or a HashMap lookup may fail.",
+    "sampleSolution": "import java.util.Objects;\n\npublic class Employee {\n    private final int employeeId;\n    private final String name;\n\n    public Employee(int employeeId, String name) {\n        this.employeeId = employeeId;\n        this.name = name;\n    }\n\n    @Override\n    public boolean equals(Object other) {\n        if (this == other) return true;\n        if (!(other instanceof Employee employee)) return false;\n        return employeeId == employee.employeeId;\n    }\n\n    @Override\n    public int hashCode() {\n        return Objects.hash(employeeId);\n    }\n}",
+    "evaluationCriteria": [
+      "Distinguishes object identity from logical equality.",
+      "Overrides equals(Object), rather than creating an unrelated overload.",
+      "Uses the same logical identity fields in equals() and hashCode().",
+      "States the equal-objects/equal-hash-codes contract correctly.",
+      "Explains how HashSet and HashMap use hashing and equality."
+    ],
+    "followUpQuestions": [
+      "Is it valid for two unequal objects to have the same hash code?",
+      "What can go wrong if a field used by hashCode() changes while an object is a HashMap key?",
+      "Why should equals() handle null and objects of another type?",
+      "How do Java records provide equals() and hashCode()?"
+    ],
+    "estimatedMinutes": 20
+  },
+  {
+    "id": "INT-033",
+    "category": "Java and Object-Oriented Programming",
+    "topic": "Access Modifiers and Packages",
+    "difficulty": "BEGINNER",
+    "questionType": "KNOWLEDGE_CHECK",
+    "title": "Choose the Correct Java Access Modifier",
+    "question": "Explain the differences among public, protected, package-private (no modifier), and private in Java. Give an example of when each access level is appropriate.",
+    "context": "Imagine a banking application with an Account class, a supporting validation class in the same package, and a subclass of Account in a different package. Consider which members each class should be able to access.",
+    "hints": [
+      "Access modifiers control where a class member can be used.",
+      "Package-private access is available to classes in the same package.",
+      "Protected access includes same-package access and access through inheritance, with rules for subclasses in other packages."
+    ],
+    "expectedApproach": "public members are accessible wherever their declaring type is accessible. protected members are accessible within the same package and also in subclasses, subject to Java's cross-package protected-access rules. Package-private members, which have no explicit modifier, are accessible only within the same package. private members are accessible only within the declaring top-level class and its permitted nested-class context. Use private by default to encapsulate implementation details, expose a deliberate public API, use package-private for internal collaboration within a package, and use protected when subclasses genuinely need an extension point. A top-level class can be public or package-private, but not private or protected.",
+    "sampleSolution": "package com.example.accounts;\n\npublic class Account {\n    private double balance;\n    String accountType; // package-private\n    protected void applyMonthlyFee() {\n        balance -= 5.00;\n    }\n    public double getBalance() {\n        return balance;\n    }\n}",
+    "evaluationCriteria": [
+      "Correctly describes all four access levels.",
+      "Understands the difference between package-private and protected.",
+      "Explains why private fields support encapsulation.",
+      "Chooses access levels based on deliberate API design rather than making everything public.",
+      "Knows that top-level classes can only be public or package-private."
+    ],
+    "followUpQuestions": [
+      "Can a subclass in another package access a protected member through any arbitrary superclass reference?",
+      "Can a constructor be private, and why might that be useful?",
+      "What is the difference between package-private and protected?",
+      "Does public access mean a member is accessible if its containing class is not accessible?"
+    ],
+    "estimatedMinutes": 15
+  },
+  {
+    "id": "INT-034",
+    "category": "Java and Object-Oriented Programming",
+    "topic": "Composition and Inheritance",
+    "difficulty": "INTERMEDIATE",
+    "questionType": "KNOWLEDGE_CHECK",
+    "title": "Choose Between Composition and Inheritance",
+    "question": "You are designing a reporting application. Several report types need to format data, and some reports also need to send notifications. Explain when you would use inheritance and when you would prefer composition.",
+    "context": "Consider whether a report is truly a specialized kind of another class, or whether it simply uses a formatting or notification capability that could be supplied independently.",
+    "hints": [
+      "Inheritance models an is-a relationship.",
+      "Composition models a has-a or uses-a relationship.",
+      "Consider how easily behavior can be changed, tested, or reused when dependencies are supplied as objects."
+    ],
+    "expectedApproach": "Inheritance allows a subclass to specialize a superclass and reuse or override its behavior. It is appropriate when the subtype genuinely satisfies the superclass contract and can be used wherever the superclass is expected. Composition builds a class from collaborating objects and is often preferable when behavior is a capability that can vary independently. For example, a Report can contain a ReportFormatter and a NotificationSender rather than inherit from a particular formatter or notification implementation. Composition generally reduces tight coupling, supports dependency substitution, and makes unit testing easier. Inheritance is not inherently wrong; the design should reflect the domain and preserve substitutability.",
+    "sampleSolution": "interface ReportFormatter {\n    String format(String data);\n}\n\ninterface NotificationSender {\n    void send(String message);\n}\n\nclass ReportService {\n    private final ReportFormatter formatter;\n    private final NotificationSender notificationSender;\n\n    ReportService(ReportFormatter formatter,\n                  NotificationSender notificationSender) {\n        this.formatter = formatter;\n        this.notificationSender = notificationSender;\n    }\n\n    void publish(String data) {\n        String report = formatter.format(data);\n        notificationSender.send(report);\n    }\n}",
+    "evaluationCriteria": [
+      "Explains the is-a and has-a/uses-a distinctions.",
+      "Recognizes that inheritance should preserve the superclass contract.",
+      "Describes how composition supports interchangeable collaborators.",
+      "Identifies coupling and testability trade-offs.",
+      "Can explain a reasonable situation where inheritance is appropriate."
+    ],
+    "followUpQuestions": [
+      "What does the Liskov Substitution Principle say?",
+      "How can constructor injection support composition?",
+      "Can composition and inheritance be used together?",
+      "What problems can arise from a deep inheritance hierarchy?"
+    ],
+    "estimatedMinutes": 20
+  },
+  {
+    "id": "INT-035",
+    "category": "Java and Object-Oriented Programming",
+    "topic": "Exception Handling",
+    "difficulty": "INTERMEDIATE",
+    "questionType": "CODING_CHALLENGE",
+    "title": "Create and Use a Custom Exception",
+    "question": "Write a method that withdraws money from a bank account. If the requested amount is greater than the available balance, the method should report an insufficient-funds condition using a custom exception. Explain whether your exception should be checked or unchecked.",
+    "context": "Assume the withdrawal amount must be positive. The account balance should not change when the withdrawal cannot be completed.",
+    "hints": [
+      "Create a custom exception class that extends an appropriate exception type.",
+      "Validate the amount before changing the balance.",
+      "Choose checked or unchecked based on whether callers are expected to recover from the condition and the API's design."
+    ],
+    "expectedApproach": "Define an InsufficientFundsException with a useful message. A checked exception can extend Exception and requires callers to catch it or declare it; this can be appropriate when insufficient funds is an expected business condition callers should handle. An unchecked exception can extend RuntimeException and does not impose a catch-or-declare requirement; some APIs choose this for business-rule failures. State the design choice and apply it consistently. Validate that the amount is positive and that the balance is sufficient before subtracting anything, so a failed withdrawal leaves the balance unchanged.",
+    "sampleSolution": "public class InsufficientFundsException extends Exception {\n    public InsufficientFundsException(String message) {\n        super(message);\n    }\n}\n\npublic class BankAccount {\n    private double balance;\n\n    public BankAccount(double openingBalance) {\n        this.balance = openingBalance;\n    }\n\n    public void withdraw(double amount)\n            throws InsufficientFundsException {\n        if (amount <= 0) {\n            throw new IllegalArgumentException(\n                    \"Withdrawal amount must be positive\");\n        }\n        if (amount > balance) {\n            throw new InsufficientFundsException(\n                    \"Insufficient funds for withdrawal\");\n        }\n        balance -= amount;\n    }\n}",
+    "evaluationCriteria": [
+      "Defines a custom exception with a meaningful name and message.",
+      "Correctly distinguishes checked and unchecked exceptions.",
+      "Validates the withdrawal amount.",
+      "Checks the balance before modifying it.",
+      "Uses throws and exception handling correctly for the selected exception type."
+    ],
+    "followUpQuestions": [
+      "What is the difference between throw and throws?",
+      "When should an application use finally or try-with-resources?",
+      "Why should you avoid catching Exception when a more specific exception can be handled?",
+      "Would BigDecimal be more appropriate than double for representing money?"
+    ],
+    "estimatedMinutes": 25
+  },
+  {
+    "id": "INT-036",
+    "category": "Java and Object-Oriented Programming",
+    "topic": "Java Records",
+    "difficulty": "INTERMEDIATE",
+    "questionType": "CODING_CHALLENGE",
+    "title": "Model Data with a Java Record",
+    "question": "Create a Java record named Product that contains a product ID, name, and price. Explain what Java generates for a record and how records differ from ordinary classes.",
+    "context": "Assume the Product type is used to transfer product information between application layers. The product ID and name are required, and the price must not be negative.",
+    "hints": [
+      "A record declaration defines its components in the header.",
+      "Records automatically provide component fields, a canonical constructor, accessors, equals(), hashCode(), and toString().",
+      "Use a compact canonical constructor when you want to validate or normalize component values."
+    ],
+    "expectedApproach": "A record is a concise way to declare a data-oriented class. The compiler provides private final component fields, a canonical constructor, accessor methods named after the components, and implementations of equals(), hashCode(), and toString(). Records are implicitly final and extend java.lang.Record, so they cannot extend another class. They can implement interfaces and declare additional methods, constructors, and static members. A compact canonical constructor can validate component values; assignments to the component fields are performed after the compact constructor body. Records are only shallowly immutable: if a component refers to a mutable object, that object may still be changed unless defensive copying or another protection is used.",
+    "sampleSolution": "import java.util.Objects;\n\npublic record Product(int productId, String name, double price) {\n    public Product {\n        Objects.requireNonNull(name, \"name\");\n        if (price < 0) {\n            throw new IllegalArgumentException(\n                    \"Price cannot be negative\");\n        }\n    }\n}\n\n// Example usage:\nProduct product = new Product(101, \"Keyboard\", 49.99);\nSystem.out.println(product.name());\nSystem.out.println(product);",
+    "evaluationCriteria": [
+      "Declares a record with the requested components.",
+      "Uses record accessors rather than assuming JavaBean getName() methods are generated.",
+      "Explains the generated constructor, accessors, equals(), hashCode(), and toString().",
+      "Validates required data in a compact canonical constructor.",
+      "Understands that record immutability is shallow when components reference mutable objects."
+    ],
+    "followUpQuestions": [
+      "Can a record declare additional instance fields?",
+      "Can a record implement an interface?",
+      "How does a record differ from a class with final fields?",
+      "What defensive measures would be needed if a record component were a mutable List?"
+    ],
+    "estimatedMinutes": 20
+  }
+
+]

@@ -1,0 +1,92 @@
+[
+  {
+    "id": "INT-028",
+    "category": "Behavioral and Situational",
+    "topic": "Problem Solving and Ownership",
+    "difficulty": "BEGINNER",
+    "questionType": "MOCK_INTERVIEW",
+    "title": "Describe a Challenging Technical Problem You Solved",
+    "question": "Tell me about a challenging technical problem you solved. What made it difficult, how did you approach it, and what was the result?",
+    "context": "Use a real example from a class project, personal project, internship, volunteer work, or another experience. You do not need professional experience to answer this question. Be prepared to explain the technical details and your own contribution.",
+    "hints": [
+      "Use the STAR structure: Situation, Task, Action, Result.",
+      "Be specific about what you personally did rather than describing only what the group did.",
+      "Explain how you investigated the problem, considered possible solutions, and checked that your solution worked."
+    ],
+    "expectedApproach": "A strong answer uses a concise STAR structure. Situation: briefly describe the project and the problem. Task: explain your responsibility or goal. Action: describe the steps you personally took, including how you investigated the issue, evaluated options, asked for help if appropriate, and tested the solution. Result: explain the outcome and what you learned. Use a genuine example and be ready for technical follow-up questions. If the result was not perfect, explain what you would do differently.",
+    "sampleSolution": "Illustrative STAR answer — Mikey should replace this with a genuine experience:\n\nSituation: In a class project, our application sometimes lost user input when a page was refreshed.\n\nTask: I was responsible for finding out why the data was not being retained and proposing a fix.\n\nAction: I reproduced the issue, reviewed the browser requests and backend logs, and traced the problem to the point where the application stored the submitted data. I discussed the behavior with my teammate, changed the save operation, and added tests for the refresh scenario and invalid input.\n\nResult: The data was retained as expected, and the additional tests helped us catch a related issue before the project demonstration. I learned to reproduce a problem and gather evidence before changing code.",
+    "evaluationCriteria": [
+      "Uses a clear Situation, Task, Action, and Result structure.",
+      "Chooses a genuine and appropriately scoped example.",
+      "Clearly identifies personal contributions and decisions.",
+      "Explains the investigation and validation rather than only stating the outcome.",
+      "Reflects on learning or what could be improved."
+    ],
+    "followUpQuestions": [
+      "What other approaches did you consider, and why did you choose this one?",
+      "How did you verify that your fix worked?",
+      "If you encountered the same problem today, what would you do differently?"
+    ],
+    "estimatedMinutes": 15
+  },
+  {
+    "id": "INT-029",
+    "category": "Behavioral and Situational",
+    "topic": "Teamwork and Communication",
+    "difficulty": "INTERMEDIATE",
+    "questionType": "MOCK_INTERVIEW",
+    "title": "Describe a Technical Disagreement with a Teammate",
+    "question": "Tell me about a time you disagreed with a teammate about a technical decision. How did you handle the disagreement, and what was the outcome?",
+    "context": "The example could come from a group assignment, coding project, internship, or other collaborative experience. The interviewer is interested in how you communicate and make decisions, not whether you can prove that the other person was wrong.",
+    "hints": [
+      "Choose a real disagreement about an approach, design, tool, implementation, or priority.",
+      "Explain how you listened to the other person's reasoning and shared your own respectfully.",
+      "Focus on evidence, requirements, tradeoffs, and the team's outcome rather than personalities."
+    ],
+    "expectedApproach": "Use STAR. Situation: briefly explain the project and the technical disagreement. Task: describe the shared goal and your responsibility. Action: explain how you listened, clarified the requirements, compared alternatives using evidence or a small experiment, and worked toward a decision. Result: describe the decision and its effect on the project or team. A strong answer demonstrates respect, openness to changing your mind, and commitment to the team's outcome. Avoid blaming the teammate or presenting collaboration as a contest.",
+    "sampleSolution": "Illustrative STAR answer — Mikey should replace this with a genuine experience:\n\nSituation: During a team project, a teammate and I disagreed about whether to put validation in the user interface only or also validate the data on the backend.\n\nTask: We needed to agree on an approach before completing the feature.\n\nAction: I asked my teammate to explain their concern about implementation time. I explained that backend validation would also protect the application when requests came from somewhere other than our UI. We reviewed the requirements and agreed to keep immediate feedback in the UI while adding authoritative validation on the backend.\n\nResult: We delivered the feature with a clearer separation of responsibilities. I learned that understanding the reason behind a different opinion often leads to a better solution.",
+    "evaluationCriteria": [
+      "Uses a genuine example and a clear STAR structure.",
+      "Describes the disagreement neutrally and respectfully.",
+      "Shows listening and an effort to understand the other perspective.",
+      "Uses requirements, evidence, or tradeoffs to reach a decision.",
+      "Emphasizes collaboration and the outcome rather than winning the argument."
+    ],
+    "followUpQuestions": [
+      "What would you have done if the team had chosen the other approach?",
+      "Did the disagreement change your own opinion in any way?",
+      "How would you handle a disagreement if you were the most junior person on the team?"
+    ],
+    "estimatedMinutes": 15
+  },
+  {
+    "id": "INT-030",
+    "category": "Behavioral and Situational",
+    "topic": "Learning and Accountability",
+    "difficulty": "INTERMEDIATE",
+    "questionType": "MOCK_INTERVIEW",
+    "title": "Describe a Mistake and What You Learned",
+    "question": "Tell me about a mistake you made in a project or task. How did you discover it, what did you do to address it, and what did you learn?",
+    "context": "Choose a real example that is appropriate to discuss. It might involve a bug, misunderstanding a requirement, missing a deadline, or making an assumption that turned out to be incorrect. The interviewer is looking for accountability and learning, not perfection.",
+    "hints": [
+      "Choose a real mistake and explain your part honestly.",
+      "Describe how you communicated the issue and helped correct it.",
+      "Explain what you changed afterward to reduce the chance of the same mistake happening again."
+    ],
+    "expectedApproach": "Use STAR while emphasizing accountability and learning. Situation: provide context without making excuses. Task: explain what you were responsible for. Action: acknowledge the mistake, describe how you communicated it, corrected or helped correct it, and checked the result. Result: explain the impact and the lesson. A strong answer shows ownership, sound judgment, and a practical change such as adding a test, clarifying requirements earlier, reviewing work, or improving communication. Avoid choosing an example that suggests serious carelessness without showing meaningful corrective action.",
+    "sampleSolution": "Illustrative STAR answer — Mikey should replace this with a genuine experience:\n\nSituation: In a personal project, I changed a method that processed a list but tested it only with a list containing several items.\n\nTask: I was responsible for making sure the change worked for the expected inputs.\n\nAction: When I later tried an empty list, I found that my code failed because I had assumed the list always contained an element. I corrected the boundary handling, added tests for empty, single-element, and multiple-element lists, and reviewed similar methods for the same assumption.\n\nResult: The method handled the expected cases, and I adopted a habit of checking edge cases instead of testing only the normal scenario. I learned that a successful compile does not mean a change is correct.",
+    "evaluationCriteria": [
+      "Takes responsibility without blaming others or making excuses.",
+      "Explains the mistake clearly and gives enough context.",
+      "Describes timely communication and concrete corrective action.",
+      "Identifies a specific lesson and a practical behavior change.",
+      "Shows perspective without exaggerating the mistake or claiming never to make mistakes."
+    ],
+    "followUpQuestions": [
+      "How did you make sure the mistake was fully corrected?",
+      "What feedback did you receive, and how did you respond?",
+      "Can you give an example of how you applied that lesson in a later project?"
+    ],
+    "estimatedMinutes": 15
+  }
+]

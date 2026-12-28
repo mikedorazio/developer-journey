@@ -1,0 +1,152 @@
+[
+  {
+    "id": "INT-015",
+    "category": "Debugging and Code Analysis",
+    "topic": "Null Handling",
+    "difficulty": "BEGINNER",
+    "questionType": "CODING_CHALLENGE",
+    "title": "Find and Fix a NullPointerException",
+    "question": "The following method is intended to return the number of characters in a customer's name. It sometimes throws a NullPointerException. Identify the problem and revise the method so that a missing name is handled according to a clearly stated rule.",
+    "context": "Broken code:\n\npublic int getNameLength(Customer customer) {\n    return customer.getName().length();\n}\n\nAssume customer may be null and customer.getName() may also return null.",
+    "hints": [
+      "There are two separate references that could be null.",
+      "Decide what the method should return when the customer or name is missing.",
+      "Use an early return or explicit validation rather than blindly dereferencing values."
+    ],
+    "expectedApproach": "The method dereferences customer and then the returned name without checking either for null. A robust implementation should define its contract. For example, it can return zero when either the customer or name is null, or it can reject a null customer with Objects.requireNonNull and handle a missing name separately. Explain the choice rather than silently allowing an exception.",
+    "sampleSolution": "public int getNameLength(Customer customer) {\n    if (customer == null || customer.getName() == null) {\n        return 0;\n    }\n\n    return customer.getName().length();\n}",
+    "evaluationCriteria": [
+      "Identifies both possible null references.",
+      "Explains why dereferencing either null value causes a NullPointerException.",
+      "Defines the expected behavior for missing customer/name data.",
+      "Provides a correct implementation with short-circuit evaluation or explicit validation.",
+      "Mentions that returning zero is a design choice and may not suit every API contract."
+    ],
+    "followUpQuestions": [
+      "When would throwing an exception be better than returning zero?",
+      "How could Optional be used in an API that returns a possibly missing name?",
+      "Why does the || operator safely avoid evaluating the second condition when the first is true?"
+    ],
+    "estimatedMinutes": 15
+  },
+  {
+    "id": "INT-016",
+    "category": "Debugging and Code Analysis",
+    "topic": "Collections and Mutability",
+    "difficulty": "BEGINNER",
+    "questionType": "CODING_CHALLENGE",
+    "title": "Understand an UnsupportedOperationException",
+    "question": "This code creates a list of allowed roles and then tries to add another role. At runtime, it throws an UnsupportedOperationException. Explain why and provide a corrected version that allows modification.",
+    "context": "Broken code:\n\nList<String> roles = List.of(\"USER\", \"ADMIN\");\nroles.add(\"AUDITOR\");\n\nThe application needs a modifiable list after initialization.",
+    "hints": [
+      "Consider the contract of List.of().",
+      "Not every object implementing List supports every optional mutating operation.",
+      "Choose a mutable List implementation and initialize it with the original values."
+    ],
+    "expectedApproach": "List.of creates an unmodifiable list. Calling add on it throws UnsupportedOperationException. If the application needs to modify the collection, create a mutable collection such as an ArrayList initialized from the values. If modification is not needed, retain List.of and avoid mutating it.",
+    "sampleSolution": "import java.util.ArrayList;\nimport java.util.List;\n\nList<String> roles = new ArrayList<>(List.of(\"USER\", \"ADMIN\"));\nroles.add(\"AUDITOR\");\n\nSystem.out.println(roles);",
+    "evaluationCriteria": [
+      "Identifies List.of as producing an unmodifiable list.",
+      "Explains why the exception occurs at runtime.",
+      "Uses a mutable implementation such as ArrayList to fix the issue.",
+      "Distinguishes an unmodifiable list from a mutable list.",
+      "Does not incorrectly claim that all List implementations support add()."
+    ],
+    "followUpQuestions": [
+      "What is the difference between List.of() and Arrays.asList()?",
+      "Can an unmodifiable list contain mutable objects?",
+      "How would you prevent other parts of an application from modifying a list you expose?"
+    ],
+    "estimatedMinutes": 15
+  },
+  {
+    "id": "INT-017",
+    "category": "Debugging and Code Analysis",
+    "topic": "Loops and Array Indexing",
+    "difficulty": "INTERMEDIATE",
+    "questionType": "CODING_CHALLENGE",
+    "title": "Find the Array Index Bug",
+    "question": "The following method is intended to print every element in an array. It throws an ArrayIndexOutOfBoundsException. Identify the error and correct the loop.",
+    "context": "Broken code:\n\npublic void printValues(int[] values) {\n    for (int i = 0; i <= values.length; i++) {\n        System.out.println(values[i]);\n    }\n}",
+    "hints": [
+      "Array indexes start at zero.",
+      "For an array of length n, what is the final valid index?",
+      "Compare the loop's condition with the valid index range."
+    ],
+    "expectedApproach": "For an array of length n, valid indexes range from 0 through n - 1. The condition i <= values.length allows i to become values.length, which is outside the array. Change the condition to i < values.length. An enhanced for loop is another clear option when the index is not needed.",
+    "sampleSolution": "public void printValues(int[] values) {\n    for (int i = 0; i < values.length; i++) {\n        System.out.println(values[i]);\n    }\n}\n\n// Alternative when the index is not needed:\npublic void printValuesEnhanced(int[] values) {\n    for (int value : values) {\n        System.out.println(value);\n    }\n}",
+    "evaluationCriteria": [
+      "Identifies the off-by-one error in the <= condition.",
+      "Explains the valid array index range.",
+      "Corrects the loop boundary.",
+      "Can explain why an empty array results in zero loop iterations with the corrected condition.",
+      "Recognizes the enhanced for loop as an alternative when indexes are unnecessary."
+    ],
+    "followUpQuestions": [
+      "What happens if values itself is null?",
+      "How would you print the elements in reverse order?",
+      "When would you need the traditional indexed for loop instead of an enhanced for loop?"
+    ],
+    "estimatedMinutes": 15
+  },
+  {
+    "id": "INT-018",
+    "category": "Debugging and Code Analysis",
+    "topic": "Concurrency and Thread Safety",
+    "difficulty": "ADVANCED",
+    "questionType": "CODING_CHALLENGE",
+    "title": "Diagnose a Race Condition",
+    "question": "A service uses the following class to count completed tasks. Multiple threads call increment() concurrently. The final count is sometimes lower than the number of completed tasks. Explain why and propose a thread-safe correction.",
+    "context": "Broken code:\n\npublic class TaskCounter {\n    private int count;\n\n    public void increment() {\n        count++;\n    }\n\n    public int getCount() {\n        return count;\n    }\n}",
+    "hints": [
+      "count++ is a read-modify-write operation, not one indivisible action.",
+      "Two threads can read the same old value before either writes the incremented value.",
+      "Consider synchronized or a class from java.util.concurrent.atomic."
+    ],
+    "expectedApproach": "The increment operation is not atomic. Concurrent calls can interleave so that one update overwrites another, producing a lost update. One solution is to synchronize increment and getCount so both updates and reads use the same monitor. Another is AtomicInteger.incrementAndGet(), which provides an atomic increment. Explain that volatile alone would not make count++ atomic.",
+    "sampleSolution": "import java.util.concurrent.atomic.AtomicInteger;\n\npublic class TaskCounter {\n    private final AtomicInteger count = new AtomicInteger();\n\n    public void increment() {\n        count.incrementAndGet();\n    }\n\n    public int getCount() {\n        return count.get();\n    }\n}",
+    "evaluationCriteria": [
+      "Identifies a race condition caused by concurrent read-modify-write operations.",
+      "Explains why count++ is not atomic.",
+      "Provides a valid thread-safe solution such as AtomicInteger or synchronized methods.",
+      "Understands that volatile alone does not make increment atomic.",
+      "Can discuss visibility and atomicity at an appropriate introductory level."
+    ],
+    "followUpQuestions": [
+      "What does volatile guarantee, and what does it not guarantee?",
+      "When might synchronized be preferable to AtomicInteger?",
+      "What is a lost update?"
+    ],
+    "estimatedMinutes": 25
+  },
+  {
+    "id": "INT-019",
+    "category": "Debugging and Code Analysis",
+    "topic": "Exceptions and Resource Management",
+    "difficulty": "INTERMEDIATE",
+    "questionType": "CODING_CHALLENGE",
+    "title": "Fix a Resource Leak",
+    "question": "This method reads text from a file. Identify the resource-management problem and rewrite the method so the file is reliably closed, including when an exception occurs.",
+    "context": "Broken code:\n\npublic String readFirstLine(Path path) throws IOException {\n    BufferedReader reader = Files.newBufferedReader(path);\n    return reader.readLine();\n}\n\nAssume the method should return the first line, or null if the file is empty.",
+    "hints": [
+      "The reader owns an operating-system resource that should be released.",
+      "An exception can occur before the method reaches a manual close call.",
+      "Java has a language construct designed to close AutoCloseable resources automatically."
+    ],
+    "expectedApproach": "The reader is never closed, so the method can leak an operating-system resource. Use try-with-resources, which closes AutoCloseable resources when the block exits normally or exceptionally. BufferedReader implements Closeable, so it can be used in the resource declaration. The readLine method naturally returns null when the file is empty.",
+    "sampleSolution": "import java.io.BufferedReader;\nimport java.io.IOException;\nimport java.nio.file.Files;\nimport java.nio.file.Path;\n\npublic String readFirstLine(Path path) throws IOException {\n    try (BufferedReader reader = Files.newBufferedReader(path)) {\n        return reader.readLine();\n    }\n}",
+    "evaluationCriteria": [
+      "Identifies that the reader is not closed.",
+      "Explains why closing resources is important even when exceptions occur.",
+      "Uses try-with-resources correctly.",
+      "Recognizes that readLine returns null at end-of-file, including an empty file before any line is read.",
+      "Understands that IOException may still propagate to the caller."
+    ],
+    "followUpQuestions": [
+      "What interfaces must a resource implement to be used in try-with-resources?",
+      "If two resources are declared in one try-with-resources statement, in what order are they closed?",
+      "What happens if both the try block and close() throw exceptions?"
+    ],
+    "estimatedMinutes": 20
+  }
+]

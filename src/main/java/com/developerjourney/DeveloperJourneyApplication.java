@@ -17,6 +17,11 @@ import com.developerjourney.service.QuizService;
 import com.developerjourney.ui.CategoryMenu;
 import com.developerjourney.ui.MainMenu;
 import com.developerjourney.ui.QuizRunner;
+import com.developerjourney.model.InterviewQuestion;
+import com.developerjourney.repository.InterviewQuestionRepository;
+import com.developerjourney.service.InterviewService;
+import com.developerjourney.ui.InterviewMenu;
+import com.developerjourney.ui.InterviewRunner;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.util.LinkedHashMap;
 
@@ -58,6 +63,14 @@ public class DeveloperJourneyApplication {
             LearningCenterMenu learningCenterMenu = new LearningCenterMenu(scanner);
 
             LessonSelectionMenu lessonSelectionMenu = new LessonSelectionMenu(scanner);
+
+            InterviewQuestionRepository interviewQuestionRepository = new InterviewQuestionRepository(objectMapper);
+
+            InterviewService interviewService = new InterviewService();
+
+            InterviewMenu interviewMenu = new InterviewMenu(scanner);
+
+            InterviewRunner interviewRunner = new InterviewRunner(scanner);
 
             LessonViewer lessonViewer = new LessonViewer(scanner);
 
@@ -130,6 +143,14 @@ public class DeveloperJourneyApplication {
                                 incorrectQuestions,
                                 "/questions/java-se-25-certification.json",
                                 "Java SE 25 Certification Practice");
+                        break;
+
+                    case 7:
+                        runInterviewQuestions(
+                                interviewQuestionRepository,
+                                interviewService,
+                                interviewMenu,
+                                interviewRunner);
                         break;
 
                     case 0:
@@ -622,6 +643,117 @@ public class DeveloperJourneyApplication {
         }
 
         return filtered;
+    }
+
+    /**
+     * Loads the interview question banks and runs the interview preparation
+     * navigation and practice experience.
+     *
+     * @param repository repository used to load interview questions
+     * @param service    service used to organize and filter questions
+     * @param menu       menu used to navigate interview categories and topics
+     * @param runner     component used to present interview questions
+     */
+    private static void runInterviewQuestions(
+            InterviewQuestionRepository repository,
+            InterviewService service,
+            InterviewMenu menu,
+            InterviewRunner runner) {
+
+        List<String> resourcePaths = List.of(
+                "/interview-questions/coding-and-problem-solving.json",
+                "/interview-questions/databases-and-backend.json",
+                "/interview-questions/debugging-and-code-analysis.json",
+                "/interview-questions/engineering-design.json",
+                "/interview-questions/java-and-oop.json",
+                "/interview-questions/behavioral-and-situational.json");
+
+        List<InterviewQuestion> questions = new ArrayList<>();
+
+        try {
+
+            for (String resourcePath : resourcePaths) {
+                questions.addAll(repository.loadQuestions(resourcePath));
+            }
+
+        } catch (IOException exception) {
+
+            System.out.println(
+                    "Error loading interview questions: "
+                            + exception.getMessage());
+            return;
+        }
+
+        if (questions.isEmpty()) {
+            System.out.println("No interview questions are available.");
+            return;
+        }
+
+        List<String> categories = service.getCategories(questions);
+
+        while (true) {
+
+            int categorySelection = menu.displayCategories(categories);
+
+            if (categorySelection == 0) {
+                return;
+            }
+
+            String selectedCategory = categories.get(categorySelection - 1);
+
+            List<String> topics = service.getTopics(questions, selectedCategory);
+
+            int topicSelection = menu.displayTopics(selectedCategory, topics);
+
+            if (topicSelection == 0) {
+                continue;
+            }
+
+            // The user selected all topics in this category.
+            if (topicSelection == 1) {
+
+                List<InterviewQuestion> selectedQuestions = service.filterQuestions(
+                        questions,
+                        selectedCategory,
+                        null,
+                        null,
+                        null);
+
+                runner.run(selectedQuestions);
+
+                continue;
+            }
+
+            String selectedTopic = topics.get(topicSelection - 2);
+
+            List<String> difficulties = service.getDifficulties(
+                    questions,
+                    selectedCategory,
+                    selectedTopic);
+
+            int difficultySelection = menu.displayDifficulties(
+                    selectedTopic,
+                    difficulties);
+
+            if (difficultySelection == 0) {
+                continue;
+            }
+
+            String selectedDifficulty = null;
+
+            if (difficultySelection > 1) {
+                selectedDifficulty = difficulties.get(difficultySelection - 2);
+            }
+
+            List<InterviewQuestion> selectedQuestions = service.filterQuestions(
+                    questions,
+                    selectedCategory,
+                    selectedTopic,
+                    selectedDifficulty,
+                    null);
+
+            runner.run(selectedQuestions);
+        }
     }
 
 }

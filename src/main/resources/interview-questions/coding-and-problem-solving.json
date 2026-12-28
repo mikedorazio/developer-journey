@@ -1,0 +1,242 @@
+[
+  {
+    "id": "INT-001",
+    "category": "Coding and Problem Solving",
+    "topic": "Arrays and Hash Maps",
+    "difficulty": "BEGINNER",
+    "questionType": "CODING_CHALLENGE",
+    "title": "Find Two Numbers That Add Up to a Target",
+    "question": "Given an array of integers and a target value, return the indexes of the two numbers whose sum equals the target. Assume exactly one valid solution exists, and you may not use the same element twice.",
+    "context": "Example: numbers = [2, 7, 11, 15], target = 9. The expected result is [0, 1]. Return indexes, not the values themselves.",
+    "hints": [
+      "Start by considering every possible pair of indexes. What is the time complexity of that approach?",
+      "For each number, calculate the complementary value needed to reach the target.",
+      "Consider using a HashMap to remember values you have already visited and their indexes."
+    ],
+    "expectedApproach": "A straightforward solution checks every pair using nested loops and takes O(n²) time. A more efficient solution uses a HashMap<Integer, Integer>. Iterate through the array once. For each value, calculate target - value and check whether that complement is already in the map. If it is, return the stored index and the current index. Otherwise, store the current value and index. This approach takes O(n) expected time and O(n) additional space.",
+    "sampleSolution": "import java.util.HashMap;\nimport java.util.Map;\n\npublic int[] twoSum(int[] numbers, int target) {\n    Map<Integer, Integer> indexes = new HashMap<>();\n\n    for (int i = 0; i < numbers.length; i++) {\n        int complement = target - numbers[i];\n\n        if (indexes.containsKey(complement)) {\n            return new int[] { indexes.get(complement), i };\n        }\n\n        indexes.put(numbers[i], i);\n    }\n\n    throw new IllegalArgumentException(\"No valid pair found\");\n}",
+    "evaluationCriteria": [
+      "Correctly identifies two distinct indexes whose values add to the target.",
+      "Explains the nested-loop approach before or alongside the optimized approach.",
+      "Uses a HashMap appropriately to achieve O(n) expected time.",
+      "Explains the time and space complexity.",
+      "Considers cases such as negative numbers, duplicate values, and a target that requires using two equal values at different indexes."
+    ],
+    "followUpQuestions": [
+      "What changes if the input is sorted?",
+      "What if there can be more than one valid pair?",
+      "Why do we check the map before inserting the current value?"
+    ],
+    "estimatedMinutes": 20
+  },
+  {
+    "id": "INT-002",
+    "category": "Coding and Problem Solving",
+    "topic": "Strings",
+    "difficulty": "BEGINNER",
+    "questionType": "CODING_CHALLENGE",
+    "title": "Determine Whether a String Is a Palindrome",
+    "question": "Write a method that determines whether a string is a palindrome. For this exercise, ignore spaces, punctuation, and letter case.",
+    "context": "Examples: \"Race car\" returns true; \"A man, a plan, a canal: Panama!\" returns true; \"developer\" returns false.",
+    "hints": [
+      "Normalize the input by removing characters that should be ignored and converting letters to a consistent case.",
+      "A palindrome reads the same from the beginning and the end.",
+      "You can compare characters using two indexes that move toward the center."
+    ],
+    "expectedApproach": "Use two pointers: one at the beginning and one at the end of the normalized string. While the left pointer is less than the right pointer, compare the characters. If they differ, return false. Otherwise move both pointers inward. If all pairs match, return true. Normalization takes O(n) time and the two-pointer comparison takes O(n) time; the normalized string requires O(n) space.",
+    "sampleSolution": "public boolean isPalindrome(String value) {\n    String normalized = value.replaceAll(\"[^A-Za-z0-9]\", \"\")\n                             .toLowerCase();\n\n    int left = 0;\n    int right = normalized.length() - 1;\n\n    while (left < right) {\n        if (normalized.charAt(left) != normalized.charAt(right)) {\n            return false;\n        }\n        left++;\n        right--;\n    }\n\n    return true;\n}",
+    "evaluationCriteria": [
+      "Clarifies which characters should be ignored.",
+      "Handles uppercase and lowercase consistently.",
+      "Uses a correct comparison strategy and returns the correct result.",
+      "Explains time and space complexity.",
+      "Considers empty strings, strings containing only punctuation, and single-character strings."
+    ],
+    "followUpQuestions": [
+      "How would you implement this without creating a normalized copy of the string?",
+      "Should accented or non-English letters be treated as letters? How would that change your implementation?",
+      "How would you test this method?"
+    ],
+    "estimatedMinutes": 15
+  },
+  {
+    "id": "INT-003",
+    "category": "Coding and Problem Solving",
+    "topic": "Arrays and Loops",
+    "difficulty": "BEGINNER",
+    "questionType": "CODING_CHALLENGE",
+    "title": "Find the Second-Largest Distinct Number",
+    "question": "Write a method that returns the second-largest distinct integer in an array. If the array contains fewer than two distinct values, report that no second-largest value exists.",
+    "context": "Examples: [4, 1, 7, 7, 3] returns 4. [5, 5, 5] has no second-largest distinct value.",
+    "hints": [
+      "The largest value and the second-largest value must be tracked separately.",
+      "Be careful when the largest value appears more than once.",
+      "Think about how to represent the situation where a second distinct value has not yet been found."
+    ],
+    "expectedApproach": "Scan the array once while tracking the largest and second-largest distinct values. When a value is greater than the current largest, move the old largest into second-largest and update largest. Otherwise, if the value is less than largest but greater than the current second-largest, update second-largest. Use nullable Integer variables or another explicit state to represent values that have not yet been found. This takes O(n) time and O(1) extra space.",
+    "sampleSolution": "public int secondLargestDistinct(int[] numbers) {\n    Integer largest = null;\n    Integer secondLargest = null;\n\n    for (int number : numbers) {\n        if (largest == null || number > largest) {\n            secondLargest = largest;\n            largest = number;\n        } else if (number < largest\n                && (secondLargest == null || number > secondLargest)) {\n            secondLargest = number;\n        }\n    }\n\n    if (secondLargest == null) {\n        throw new IllegalArgumentException(\n                \"At least two distinct values are required\");\n    }\n\n    return secondLargest;\n}",
+    "evaluationCriteria": [
+      "Understands that the second-largest value must be distinct.",
+      "Correctly updates both tracked values when a new maximum is found.",
+      "Handles duplicates, negative numbers, and arrays with fewer than two distinct values.",
+      "Achieves O(n) time and O(1) additional space.",
+      "Explains the chosen behavior when no answer exists."
+    ],
+    "followUpQuestions": [
+      "How would the solution change if the interviewer asked for the second-largest value including duplicates?",
+      "Could you solve this by sorting? What would the time complexity be?",
+      "What should the method do when the input array is null?"
+    ],
+    "estimatedMinutes": 15
+  },
+  {
+    "id": "INT-004",
+    "category": "Coding and Problem Solving",
+    "topic": "Hash Maps and Frequency Counting",
+    "difficulty": "INTERMEDIATE",
+    "questionType": "CODING_CHALLENGE",
+    "title": "Find the First Non-Repeating Character",
+    "question": "Given a string, return the first character that appears exactly once. If every character repeats, return an appropriate indication that no such character exists.",
+    "context": "Example: \"swiss\" returns 'w'. Example: \"aabbcc\" has no non-repeating character.",
+    "hints": [
+      "You need to know how many times each character occurs.",
+      "A HashMap<Character, Integer> can store character frequencies.",
+      "Consider whether you need one pass or two passes to preserve the original character order."
+    ],
+    "expectedApproach": "Use a first pass to count each character in a HashMap. Then make a second pass through the original string and return the first character whose count is one. The first pass builds frequencies and the second pass preserves the original order. Expected time complexity is O(n), with O(k) space where k is the number of distinct characters.",
+    "sampleSolution": "import java.util.HashMap;\nimport java.util.Map;\nimport java.util.Optional;\n\npublic Optional<Character> firstNonRepeating(String value) {\n    Map<Character, Integer> frequencies = new HashMap<>();\n\n    for (char character : value.toCharArray()) {\n        frequencies.merge(character, 1, Integer::sum);\n    }\n\n    for (char character : value.toCharArray()) {\n        if (frequencies.get(character) == 1) {\n            return Optional.of(character);\n        }\n    }\n\n    return Optional.empty();\n}",
+    "evaluationCriteria": [
+      "Correctly counts character occurrences.",
+      "Returns the first unique character in the original string order.",
+      "Uses an appropriate data structure.",
+      "Explains why a second pass is useful.",
+      "Discusses behavior for an empty string and a string with no unique character."
+    ],
+    "followUpQuestions": [
+      "How would you solve this if the input contained only lowercase English letters?",
+      "How would you handle Unicode code points rather than Java char values?",
+      "Could a LinkedHashMap help? What tradeoffs would that introduce?"
+    ],
+    "estimatedMinutes": 20
+  },
+  {
+    "id": "INT-005",
+    "category": "Coding and Problem Solving",
+    "topic": "Sorting and Searching",
+    "difficulty": "INTERMEDIATE",
+    "questionType": "CODING_CHALLENGE",
+    "title": "Search for a Value in a Sorted Array",
+    "question": "Given an array of integers sorted in ascending order and a target value, return the index of the target. If the target is not present, return -1. Aim for better than O(n) time.",
+    "context": "Example: numbers = [1, 3, 5, 7, 9, 11], target = 7. Expected result: 3.",
+    "hints": [
+      "Because the array is sorted, you do not need to inspect every element.",
+      "Compare the target with the middle element.",
+      "After each comparison, decide which half of the remaining search range can be discarded."
+    ],
+    "expectedApproach": "Use binary search. Maintain low and high indexes. While low is less than or equal to high, calculate the middle index using low + (high - low) / 2 to avoid potential integer overflow in low + high. If the middle value equals the target, return the middle index. If the target is smaller, move high to middle - 1; otherwise move low to middle + 1. The time complexity is O(log n) and the iterative solution uses O(1) extra space.",
+    "sampleSolution": "public int binarySearch(int[] numbers, int target) {\n    int low = 0;\n    int high = numbers.length - 1;\n\n    while (low <= high) {\n        int middle = low + (high - low) / 2;\n\n        if (numbers[middle] == target) {\n            return middle;\n        }\n\n        if (numbers[middle] < target) {\n            low = middle + 1;\n        } else {\n            high = middle - 1;\n        }\n    }\n\n    return -1;\n}",
+    "evaluationCriteria": [
+      "Recognizes that sorted input enables binary search.",
+      "Updates the search boundaries correctly and avoids an infinite loop.",
+      "Handles empty arrays and targets outside the array range.",
+      "Explains O(log n) time and O(1) extra space.",
+      "Uses a safe middle-index calculation."
+    ],
+    "followUpQuestions": [
+      "How would you find the first occurrence if the target appears multiple times?",
+      "What is the time complexity of searching an unsorted array?",
+      "When might a linear search be preferable to binary search?"
+    ],
+    "estimatedMinutes": 20
+  },
+  {
+    "id": "INT-006",
+    "category": "Coding and Problem Solving",
+    "topic": "Stacks and Data Structures",
+    "difficulty": "INTERMEDIATE",
+    "questionType": "CODING_CHALLENGE",
+    "title": "Validate Matching Parentheses",
+    "question": "Given a string containing only the characters '(', ')', '{', '}', '[' and ']', determine whether the brackets are valid. Every opening bracket must be closed by the same type of bracket, and brackets must close in the correct order.",
+    "context": "Examples: \"([]{})\" returns true; \"([)]\" returns false; \"((\" returns false.",
+    "hints": [
+      "The most recently opened bracket must be the first one closed.",
+      "Think about a data structure with last-in, first-out behavior.",
+      "When you encounter a closing bracket, compare it with the most recent opening bracket."
+    ],
+    "expectedApproach": "Use a Stack or Deque. Push each opening bracket. For each closing bracket, check that the stack is not empty and that its top contains the matching opening bracket. If it does not, return false. At the end, the stack must be empty. This takes O(n) time and O(n) space in the worst case.",
+    "sampleSolution": "import java.util.ArrayDeque;\nimport java.util.Deque;\nimport java.util.Map;\n\npublic boolean hasValidBrackets(String value) {\n    Deque<Character> openings = new ArrayDeque<>();\n    Map<Character, Character> matching = Map.of(\n            ')', '(',\n            '}', '{',\n            ']', '[');\n\n    for (char character : value.toCharArray()) {\n        if (character == '(' || character == '{' || character == '[') {\n            openings.push(character);\n        } else {\n            if (openings.isEmpty()\n                    || openings.pop() != matching.get(character)) {\n                return false;\n            }\n        }\n    }\n\n    return openings.isEmpty();\n}",
+    "evaluationCriteria": [
+      "Identifies the last-in, first-out requirement.",
+      "Uses a stack or deque correctly.",
+      "Detects mismatched types, premature closing brackets, and leftover opening brackets.",
+      "Explains O(n) time and O(n) worst-case space.",
+      "Recognizes that the stated input constraint limits the string to bracket characters."
+    ],
+    "followUpQuestions": [
+      "How would you extend the solution to ignore brackets inside quoted strings?",
+      "What happens if the input contains an unexpected character outside the stated constraints?",
+      "Why would a queue not be the right data structure here?"
+    ],
+    "estimatedMinutes": 20
+  },
+  {
+    "id": "INT-007",
+    "category": "Coding and Problem Solving",
+    "topic": "Recursion",
+    "difficulty": "ADVANCED",
+    "questionType": "CODING_CHALLENGE",
+    "title": "Generate the Fibonacci Sequence Efficiently",
+    "question": "Write a method that returns the nth Fibonacci number, where F(0) = 0 and F(1) = 1. Discuss why a simple recursive implementation becomes inefficient and provide an efficient solution.",
+    "context": "The sequence begins 0, 1, 1, 2, 3, 5, 8, 13, ... For example, n = 6 returns 8. Assume n is non-negative and the result fits in a Java long.",
+    "hints": [
+      "A direct recursive definition calls itself for both n - 1 and n - 2.",
+      "Notice that the same smaller Fibonacci values are calculated repeatedly.",
+      "Can you keep only the previous two values as you move forward?"
+    ],
+    "expectedApproach": "Explain that naive recursion has exponential time complexity because it recalculates the same subproblems many times. An iterative approach maintains the previous two Fibonacci values and computes each next value once. This takes O(n) time and O(1) extra space. A memoized recursive approach is another valid improvement, using O(n) time and O(n) space.",
+    "sampleSolution": "public long fibonacci(int n) {\n    if (n < 0) {\n        throw new IllegalArgumentException(\"n must be non-negative\");\n    }\n\n    if (n < 2) {\n        return n;\n    }\n\n    long previous = 0;\n    long current = 1;\n\n    for (int i = 2; i <= n; i++) {\n        long next = previous + current;\n        previous = current;\n        current = next;\n    }\n\n    return current;\n}",
+    "evaluationCriteria": [
+      "Correctly states the base cases F(0) and F(1).",
+      "Explains why naive recursion repeats work and is exponential.",
+      "Provides a correct iterative or memoized solution.",
+      "Explains time and space complexity.",
+      "Considers invalid negative input and the possibility of numeric overflow for sufficiently large n."
+    ],
+    "followUpQuestions": [
+      "How would you implement the solution using memoization?",
+      "What are the time and space complexities of naive recursion, memoization, and iteration?",
+      "What would you change if n were large enough that the result no longer fit in a long?"
+    ],
+    "estimatedMinutes": 25
+  },
+  {
+    "id": "INT-008",
+    "category": "Coding and Problem Solving",
+    "topic": "Arrays and Sliding Window",
+    "difficulty": "ADVANCED",
+    "questionType": "CODING_CHALLENGE",
+    "title": "Find the Maximum Sum of a Consecutive Subarray",
+    "question": "Given an array of integers, find the maximum possible sum of a non-empty contiguous subarray. Return the maximum sum.",
+    "context": "Example: [-2, 1, -3, 4, -1, 2, 1, -5, 4] returns 6, from the subarray [4, -1, 2, 1]. The input may contain all negative values.",
+    "hints": [
+      "At each position, decide whether to extend the previous subarray or start a new one.",
+      "Keep track of the best sum ending at the current position.",
+      "Also keep track of the best sum seen anywhere in the array."
+    ],
+    "expectedApproach": "Use Kadane's algorithm. Initialize both the current maximum and global maximum to the first array element so that all-negative arrays are handled correctly. For each subsequent value, set currentMaximum to the greater of that value alone or that value added to the previous currentMaximum. Update globalMaximum when currentMaximum is larger. This takes O(n) time and O(1) extra space.",
+    "sampleSolution": "public int maximumSubarraySum(int[] numbers) {\n    if (numbers == null || numbers.length == 0) {\n        throw new IllegalArgumentException(\"A non-empty array is required\");\n    }\n\n    int currentMaximum = numbers[0];\n    int globalMaximum = numbers[0];\n\n    for (int i = 1; i < numbers.length; i++) {\n        currentMaximum = Math.max(\n                numbers[i], currentMaximum + numbers[i]);\n        globalMaximum = Math.max(globalMaximum, currentMaximum);\n    }\n\n    return globalMaximum;\n}",
+    "evaluationCriteria": [
+      "Understands that the subarray must be contiguous and non-empty.",
+      "Correctly decides whether to extend the previous subarray or start a new one.",
+      "Initializes correctly so all-negative arrays work.",
+      "Explains O(n) time and O(1) extra space.",
+      "Considers empty input and possible integer overflow if input constraints allow large sums."
+    ],
+    "followUpQuestions": [
+      "How would you return the start and end indexes of the maximum-sum subarray?",
+      "Why does initializing the maximum sum to zero fail for an all-negative array?",
+      "How would the approach change if the interviewer asked for the maximum product instead of maximum sum?"
+    ],
+    "estimatedMinutes": 30
+  }
+]

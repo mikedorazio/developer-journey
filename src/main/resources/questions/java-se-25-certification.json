@@ -193,5 +193,232 @@
     ],
     "correctAnswer": 0,
     "explanation": "NumberFormat.getCurrencyInstance(Locale) returns a formatter configured for currency conventions associated with the supplied locale, including currency placement and formatting conventions."
+  },
+
+  {
+    "id": 416,
+    "category": "Java SE 25 Certification Practice",
+    "topic": "Primitive Types and Expressions",
+    "difficulty": "BEGINNER",
+    "question": "What is the value of `number` after this code executes?\n\nbyte number = 127;\nnumber++;",
+    "options": [
+      "127",
+      "-128",
+      "128",
+      "The code does not compile"
+    ],
+    "correctAnswer": 1,
+    "explanation": "The increment operator performs the increment and implicitly narrows the result back to byte. Since byte ranges from -128 through 127, incrementing 127 wraps to -128."
+  },
+  {
+    "id": 417,
+    "category": "Java SE 25 Certification Practice",
+    "topic": "Primitive Types and Expressions",
+    "difficulty": "BEGINNER",
+    "question": "What is printed by this code?\n\nint result = 7 / 2;\nSystem.out.println(result);",
+    "options": [
+      "3",
+      "3.5",
+      "4",
+      "A compilation error"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Both operands are int values, so Java performs integer division and discards the fractional part. The result is 3."
+  },
+  {
+    "id": 418,
+    "category": "Java SE 25 Certification Practice",
+    "topic": "Primitive Types and Expressions",
+    "difficulty": "BEGINNER",
+    "question": "Which statement correctly describes the type inferred for `count`?\n\nvar count = 25;",
+    "options": [
+      "The type is Object because var is dynamic",
+      "The type is int, inferred from the initializer",
+      "The type changes whenever a different value is assigned",
+      "The declaration is invalid because local variables cannot use var"
+    ],
+    "correctAnswer": 1,
+    "explanation": "For a local variable with an initializer, var lets the compiler infer a static type. The integer literal 25 has type int, so count is an int variable."
+  },
+  {
+    "id": 419,
+    "category": "Java SE 25 Certification Practice",
+    "topic": "Primitive Types and Expressions",
+    "difficulty": "BEGINNER",
+    "question": "What is printed by this code?\n\nint value = 5;\ndouble result = value / 2;\nSystem.out.println(result);",
+    "options": [
+      "2.0",
+      "2.5",
+      "3.0",
+      "The code does not compile"
+    ],
+    "correctAnswer": 0,
+    "explanation": "The division happens before assignment. Both operands are int, so 5 / 2 produces the int value 2, which is then widened to double as 2.0."
+  },
+  {
+    "id": 420,
+    "category": "Java SE 25 Certification Practice",
+    "topic": "Program Flow Control",
+    "difficulty": "BEGINNER",
+    "question": "What is printed by this code?\n\nint total = 0;\nfor (int i = 1; i <= 5; i++) {\n    if (i == 3) {\n        continue;\n    }\n    total += i;\n}\nSystem.out.println(total);",
+    "options": [
+      "15",
+      "12",
+      "9",
+      "10"
+    ],
+    "correctAnswer": 1,
+    "explanation": "When i is 3, continue skips the remaining statements in that loop iteration. The total is 1 + 2 + 4 + 5, which equals 12."
+  },
+  {
+    "id": 421,
+    "category": "Java SE 25 Certification Practice",
+    "topic": "Program Flow Control",
+    "difficulty": "INTERMEDIATE",
+    "question": "Which statement about the arrow labels in this switch statement is correct?\n\nswitch (day) {\n    case MONDAY -> System.out.println(\"Start\");\n    case FRIDAY -> System.out.println(\"Finish\");\n    default -> System.out.println(\"Other\");\n}",
+    "options": [
+      "Execution continues into the next case unless break is added",
+      "Only the selected rule is executed; arrow rules do not fall through",
+      "Arrow labels can only be used in switch expressions, not switch statements",
+      "Every arrow rule must contain a yield statement"
+    ],
+    "correctAnswer": 1,
+    "explanation": "The arrow form uses switch rules. A selected rule executes without falling through into the following rule. Arrow rules can be used in both switch statements and switch expressions."
+  },
+  {
+    "id": 422,
+    "category": "Java SE 25 Certification Practice",
+    "topic": "Program Flow Control",
+    "difficulty": "INTERMEDIATE",
+    "question": "What is printed by this code?\n\nint value = 0;\ndo {\n    value++;\n} while (value < 0);\nSystem.out.println(value);",
+    "options": [
+      "0",
+      "1",
+      "The loop never terminates",
+      "The code does not compile"
+    ],
+    "correctAnswer": 1,
+    "explanation": "A do-while loop evaluates its condition after executing the loop body. The body runs once, changes value to 1, and then the condition 1 < 0 is false."
+  },
+  {
+    "id": 423,
+    "category": "Java SE 25 Certification Practice",
+    "topic": "Object-Oriented Principles",
+    "difficulty": "INTERMEDIATE",
+    "question": "What happens when this overloaded method call is compiled?\n\nstatic void display(String value) { }\nstatic void display(Integer value) { }\n\n// Inside a method:\ndisplay(null);",
+    "options": [
+      "The String overload is selected",
+      "The Integer overload is selected",
+      "The call is ambiguous and causes a compilation error",
+      "A NullPointerException is thrown during overload resolution"
+    ],
+    "correctAnswer": 2,
+    "explanation": "The null literal can be passed to either reference type. String and Integer are unrelated types, so neither overload is more specific than the other and the call is ambiguous at compile time."
+  },
+  {
+    "id": 424,
+    "category": "Java SE 25 Certification Practice",
+    "topic": "Object-Oriented Principles",
+    "difficulty": "INTERMEDIATE",
+    "question": "Which statement about covariant return types when overriding a method is correct?",
+    "options": [
+      "An overriding method may return a subtype of the return type declared by the overridden method",
+      "An overriding method must always return exactly the same class type",
+      "An overriding method may change any reference return type to an unrelated type",
+      "Covariant return types apply only to static methods"
+    ],
+    "correctAnswer": 0,
+    "explanation": "A covariant return type allows an overriding instance method to return a subtype of the return type declared by the overridden method. The replacement type must be compatible by subtyping."
+  },
+  {
+    "id": 425,
+    "category": "Java SE 25 Certification Practice",
+    "topic": "Object-Oriented Principles",
+    "difficulty": "INTERMEDIATE",
+    "question": "What is printed by this code?\n\nclass Parent {\n    static void show() { System.out.println(\"Parent\"); }\n}\nclass Child extends Parent {\n    static void show() { System.out.println(\"Child\"); }\n}\n\nParent item = new Child();\nitem.show();",
+    "options": [
+      "Parent",
+      "Child",
+      "Both Parent and Child",
+      "The code does not compile"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Static methods are hidden rather than overridden. The method selected for this call is determined by the declared reference type, Parent, not the runtime object type."
+  },
+  {
+    "id": 426,
+    "category": "Java SE 25 Certification Practice",
+    "topic": "Object-Oriented Principles",
+    "difficulty": "ADVANCED",
+    "question": "A superclass declares a public instance method. Which access level may an overriding subclass method use?",
+    "options": [
+      "private",
+      "protected",
+      "Package-private",
+      "public"
+    ],
+    "correctAnswer": 3,
+    "explanation": "An overriding method cannot reduce the accessibility of the inherited method. Because the superclass method is public, the overriding method must also be public."
+  },
+  {
+    "id": 427,
+    "category": "Java SE 25 Certification Practice",
+    "topic": "Object-Oriented Principles",
+    "difficulty": "ADVANCED",
+    "question": "Two unrelated interfaces both declare a default method with the same signature. A class implements both interfaces and does not override that method. What happens?",
+    "options": [
+      "The class automatically inherits the first interface's implementation",
+      "The class automatically inherits the second interface's implementation",
+      "The class must resolve the conflict by overriding the method, or compilation fails",
+      "The JVM chooses an implementation at runtime"
+    ],
+    "correctAnswer": 2,
+    "explanation": "When a class inherits conflicting default methods from unrelated interfaces, it must provide its own implementation to resolve the conflict. Otherwise, the class declaration fails to compile."
+  },
+  {
+    "id": 428,
+    "category": "Java SE 25 Certification Practice",
+    "topic": "Exception Handling",
+    "difficulty": "ADVANCED",
+    "question": "Assume `FileNotFoundException` and `IOException` are both checked exception types, and `FileNotFoundException` is a subclass of `IOException`. What is the result of this catch sequence?\n\ntry {\n    // Code that may throw either exception\n} catch (IOException exception) {\n    // Handle I/O exception\n} catch (FileNotFoundException exception) {\n    // Handle missing file\n}",
+    "options": [
+      "It compiles, and the more specific catch block runs first",
+      "It compiles, but the second catch block is unreachable",
+      "It fails to compile because the subclass catch follows its superclass catch",
+      "It compiles only when the try block declares both exceptions explicitly"
+    ],
+    "correctAnswer": 2,
+    "explanation": "The IOException catch already handles FileNotFoundException because it is a superclass. The later subclass catch is unreachable, so the catch blocks must be reordered with FileNotFoundException first."
+  },
+  {
+    "id": 429,
+    "category": "Java SE 25 Certification Practice",
+    "topic": "Exception Handling",
+    "difficulty": "ADVANCED",
+    "question": "What is printed by this code?\n\nstatic int calculate() {\n    try {\n        return 10;\n    } finally {\n        System.out.println(\"Cleanup\");\n    }\n}\n\nSystem.out.println(calculate());",
+    "options": [
+      "10 followed by Cleanup",
+      "Cleanup followed by 10",
+      "Only Cleanup",
+      "The code does not compile because try requires a catch block"
+    ],
+    "correctAnswer": 1,
+    "explanation": "The finally block executes before the method completes its pending return. It prints Cleanup first; then calculate returns 10, which the caller prints."
+  },
+  {
+    "id": 430,
+    "category": "Java SE 25 Certification Practice",
+    "topic": "Exception Handling",
+    "difficulty": "ADVANCED",
+    "question": "Two resources are declared in this try-with-resources statement. In which order are they closed?\n\ntry (FirstResource first = new FirstResource();\n     SecondResource second = new SecondResource()) {\n    // Work with both resources\n}",
+    "options": [
+      "FirstResource, then SecondResource",
+      "SecondResource, then FirstResource",
+      "Both resources are closed simultaneously",
+      "The resources are not closed automatically"
+    ],
+    "correctAnswer": 1,
+    "explanation": "Resources declared in a try-with-resources statement are closed in the reverse order of their initialization. SecondResource is closed first, followed by FirstResource."
   }
+
 ]

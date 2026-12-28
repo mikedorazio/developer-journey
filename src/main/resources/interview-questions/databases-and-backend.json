@@ -1,0 +1,122 @@
+[
+  {
+    "id": "INT-020",
+    "category": "Databases and Backend Engineering",
+    "topic": "SQL Joins",
+    "difficulty": "BEGINNER",
+    "questionType": "CODING_CHALLENGE",
+    "title": "Choose the Correct SQL JOIN",
+    "question": "You have two tables: Department(department_id, department_name) and Employee(employee_id, employee_name, department_id). Write a query that returns every department and the names of employees assigned to it, including departments that currently have no employees. Explain why you chose that join.",
+    "context": "Some Employee.department_id values may be null, and some departments may have no matching employee rows. The result should still include every department.",
+    "hints": [
+      "Which table must contribute every row to the result?",
+      "An INNER JOIN removes rows that have no match.",
+      "Think about which side of a LEFT JOIN is preserved."
+    ],
+    "expectedApproach": "Use Department as the left table and LEFT JOIN Employee on department_id. A LEFT JOIN returns all rows from the left table and matching rows from the right table; columns from Employee are null when no employee matches. An INNER JOIN would omit departments without employees. Be careful not to put a condition on the right table in the WHERE clause if that condition would unintentionally remove the null-extended rows.",
+    "sampleSolution": "SELECT\n    d.department_id,\n    d.department_name,\n    e.employee_id,\n    e.employee_name\nFROM Department d\nLEFT JOIN Employee e\n    ON e.department_id = d.department_id\nORDER BY d.department_id, e.employee_id;",
+    "evaluationCriteria": [
+      "Selects Department as the preserved/left table.",
+      "Uses LEFT JOIN with the correct matching key.",
+      "Explains why departments with no employees remain in the result.",
+      "Understands that unmatched employee columns are returned as NULL.",
+      "Can distinguish LEFT JOIN from INNER JOIN."
+    ],
+    "followUpQuestions": [
+      "How would you return only departments that have at least one employee?",
+      "What is the difference between LEFT JOIN and FULL OUTER JOIN?",
+      "Why might moving a condition on Employee from the ON clause to the WHERE clause change the result?"
+    ],
+    "estimatedMinutes": 20
+  },
+  {
+    "id": "INT-021",
+    "category": "Databases and Backend Engineering",
+    "topic": "Indexes and Query Performance",
+    "difficulty": "INTERMEDIATE",
+    "questionType": "KNOWLEDGE_CHECK",
+    "title": "Explain Database Indexes",
+    "question": "A table contains several million orders. An application frequently searches orders by customer_id and filters by order_date. Explain how a database index might improve these queries, and discuss the tradeoffs of adding indexes.",
+    "context": "Consider a query such as:\n\nSELECT order_id, order_date, total_amount\nFROM orders\nWHERE customer_id = ?\n  AND order_date >= ?;",
+    "hints": [
+      "An index is a data structure the database can use to locate rows without scanning the entire table.",
+      "Indexes can speed up reads but must be maintained when data changes.",
+      "Think about whether one or more columns should be indexed together."
+    ],
+    "expectedApproach": "An index can help the database find qualifying rows more efficiently than a full table scan. A composite index beginning with customer_id and followed by order_date may be useful for this query, depending on data distribution, selectivity, other query patterns, and the database optimizer. Index design should be guided by actual workload and execution plans. Indexes consume storage and add work to INSERT, UPDATE, and DELETE operations because the index structures must be maintained. An index does not guarantee a faster query; the optimizer may choose a scan when that is cheaper.",
+    "sampleSolution": "-- Illustrative composite index; verify its usefulness with the\n-- database's execution plan and representative workload.\nCREATE INDEX idx_orders_customer_date\n    ON orders (customer_id, order_date);\n\n-- Query that may benefit from the index:\nSELECT order_id, order_date, total_amount\nFROM orders\nWHERE customer_id = 1001\n  AND order_date >= DATE '2026-01-01';",
+    "evaluationCriteria": [
+      "Explains how an index can reduce the amount of data searched.",
+      "Recognizes the read-performance versus write/storage tradeoff.",
+      "Understands that column order matters in a composite index.",
+      "Avoids claiming that indexes always improve performance.",
+      "Mentions execution plans and measuring with representative queries."
+    ],
+    "followUpQuestions": [
+      "What is a composite index?",
+      "Why can the order of columns in a composite index matter?",
+      "How would you investigate a query that became slow after a table grew significantly?"
+    ],
+    "estimatedMinutes": 20
+  },
+  {
+    "id": "INT-022",
+    "category": "Databases and Backend Engineering",
+    "topic": "REST APIs and HTTP",
+    "difficulty": "INTERMEDIATE",
+    "questionType": "CODING_CHALLENGE",
+    "title": "Design a REST Endpoint for Creating an Employee",
+    "question": "You are designing a REST API for an employee management application. Describe and sketch an endpoint that creates a new employee. Explain the HTTP method, request body, successful response, and how you would report invalid input or a duplicate employee email address.",
+    "context": "Assume an employee has a name and an email address. The server generates the employee ID. The API should use conventional HTTP semantics.",
+    "hints": [
+      "Creating a resource is commonly represented by a particular HTTP method.",
+      "A successful creation should communicate that a resource was created and where it can be retrieved.",
+      "Think about the difference between malformed or invalid input and a conflict with existing data."
+    ],
+    "expectedApproach": "Use POST /api/employees with a JSON request body containing name and email. Validate required fields and email format. On successful creation, return 201 Created, typically with the created representation and a Location header identifying the new resource. Return 400 Bad Request for invalid request data under the API's validation convention. Return 409 Conflict when the email violates a uniqueness constraint and the API represents that condition as a conflict. Enforce uniqueness in the database as well as handling the application-level response, because concurrent requests can race.",
+    "sampleSolution": "POST /api/employees\nContent-Type: application/json\n\n{\n  \"name\": \"Alex Morgan\",\n  \"email\": \"alex@example.com\"\n}\n\nHTTP/1.1 201 Created\nLocation: /api/employees/123\nContent-Type: application/json\n\n{\n  \"id\": 123,\n  \"name\": \"Alex Morgan\",\n  \"email\": \"alex@example.com\"\n}",
+    "evaluationCriteria": [
+      "Chooses POST for creating a resource.",
+      "Provides a reasonable resource-oriented URI and JSON request body.",
+      "Identifies 201 Created as the conventional successful response.",
+      "Explains validation and conflict handling with appropriate status codes.",
+      "Recognizes that database uniqueness constraints are needed to handle concurrent duplicate requests reliably."
+    ],
+    "followUpQuestions": [
+      "When would PUT be more appropriate than POST?",
+      "What is the difference between 401 Unauthorized and 403 Forbidden?",
+      "How would you make a create operation safe to retry if a client times out after the server has created the employee?"
+    ],
+    "estimatedMinutes": 25
+  },
+  {
+    "id": "INT-023",
+    "category": "Databases and Backend Engineering",
+    "topic": "Transactions and ACID",
+    "difficulty": "ADVANCED",
+    "questionType": "KNOWLEDGE_CHECK",
+    "title": "Explain Database Transactions and ACID",
+    "question": "An application transfers money from one bank account to another. Explain why the debit and credit operations should be performed in a database transaction. Describe the ACID properties and how they apply to this scenario.",
+    "context": "The transfer must not leave the system with money removed from one account but not added to the other if an error occurs.",
+    "hints": [
+      "The two updates form one logical business operation.",
+      "Consider what should happen if the second update fails after the first succeeds.",
+      "Think about concurrent transfers and what other users should observe."
+    ],
+    "expectedApproach": "A transaction groups the debit and credit into one logical unit. Atomicity means both updates commit or neither does. Consistency means database constraints and business rules remain satisfied. Isolation controls how concurrent transactions interact and helps prevent anomalies, depending on the isolation level. Durability means committed changes survive failures according to the database's guarantees. The application should check that the source account has sufficient funds, update both accounts within the same transaction, and roll back if any required step fails. Concurrency control or appropriate locking/conditional updates may be needed to prevent simultaneous withdrawals from overspending an account.",
+    "sampleSolution": "-- Conceptual SQL example; exact syntax and locking behavior vary by database.\nBEGIN;\n\nUPDATE account\nSET balance = balance - 100.00\nWHERE account_id = 10\n  AND balance >= 100.00;\n\n-- Application must verify that exactly one source row was updated.\n\nUPDATE account\nSET balance = balance + 100.00\nWHERE account_id = 20;\n\n-- Commit only if all required checks and updates succeed.\nCOMMIT;\n\n-- Otherwise, the application issues ROLLBACK.",
+    "evaluationCriteria": [
+      "Explains why both account updates belong in one transaction.",
+      "Accurately describes all four ACID properties.",
+      "Recognizes that checking available funds and verifying update counts are necessary.",
+      "Understands that isolation and concurrency control matter for simultaneous transfers.",
+      "Notes that exact locking and transaction syntax depend on the database."
+    ],
+    "followUpQuestions": [
+      "What could happen if two withdrawals read the same account balance at the same time?",
+      "What is the difference between COMMIT and ROLLBACK?",
+      "What is a deadlock, and how might an application respond to one?"
+    ],
+    "estimatedMinutes": 25
+  }
+]

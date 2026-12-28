@@ -43,6 +43,7 @@ public class MainMenu {
         System.out.println();
         System.out.println("5. Learning Center");
         System.out.println("6. Java SE 25 Certification Practice");
+        System.out.println("7. Interview Questions");
         System.out.println();
         System.out.println("0. Exit");
         System.out.println();
@@ -57,12 +58,12 @@ public class MainMenu {
 
                 int selection = Integer.parseInt(input);
 
-                if (selection >= 0 && selection <= 6) {
+                if (selection >= 0 && selection <= 7) {
                     return selection;
                 }
 
                 System.out.println(
-                        "Invalid selection. Please enter 0 through 6.");
+                        "Invalid selection. Please enter 0 through 7.");
 
             } catch (NumberFormatException exception) {
 

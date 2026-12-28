@@ -1,0 +1,122 @@
+[
+  {
+    "id": "INT-024",
+    "category": "Engineering Judgment and Design",
+    "topic": "Service Design",
+    "difficulty": "BEGINNER",
+    "questionType": "MOCK_INTERVIEW",
+    "title": "Design a Simple URL-Shortening Service",
+    "question": "Imagine you are asked to design a simple service that converts a long URL into a short URL. Walk through how you would approach the problem, what components you would build, and how the service would redirect someone who visits the short URL.",
+    "context": "Keep the scope appropriate for a small first version. You do not need to design a globally distributed system. Explain what information you would store and how you would handle invalid or unknown short codes.",
+    "hints": [
+      "Start by clarifying the basic operations the service must support.",
+      "Think about how to generate a unique short code and map it to the original URL.",
+      "Consider the API endpoints, database record, and redirect response."
+    ],
+    "expectedApproach": "Clarify requirements: create a short link and resolve it later. Propose a POST endpoint accepting a validated long URL and a GET endpoint such as /{code} for resolution. Store the code, original URL, creation time, and optionally expiration/owner metadata. Generate a sufficiently unique code and enforce uniqueness in the database, retrying on collision. On lookup, return an HTTP redirect such as 302 Found (or 301 if permanent caching semantics are intended) with a Location header. Return an appropriate not-found response for an unknown code. Discuss basic validation, abuse prevention, and tests. For a junior-level answer, a simple Java service, repository, and relational table are enough.",
+    "sampleSolution": "Example API:\n\nPOST /api/short-links\n{\n  \"url\": \"https://example.com/articles/long-title\"\n}\n\nResponse: 201 Created\n{\n  \"code\": \"aB31xQ\",\n  \"shortUrl\": \"https://sho.rt/aB31xQ\"\n}\n\nGET /aB31xQ\nResponse: 302 Found\nLocation: https://example.com/articles/long-title\n\nExample table:\nshort_link(\n    code VARCHAR(12) PRIMARY KEY,\n    original_url VARCHAR(2048) NOT NULL,\n    created_at TIMESTAMP NOT NULL\n)",
+    "evaluationCriteria": [
+      "Clarifies the core create and redirect requirements.",
+      "Identifies the short-code-to-original-URL mapping and persistent storage.",
+      "Explains uniqueness and how collisions should be handled.",
+      "Chooses a reasonable redirect and explains unknown-code behavior.",
+      "Keeps the initial design appropriately simple while mentioning relevant validation and abuse concerns."
+    ],
+    "followUpQuestions": [
+      "How would you prevent two requests from creating the same short code?",
+      "Would you use 301 or 302 for the redirect, and what are the implications?",
+      "How might you add expiration dates or usage analytics later?"
+    ],
+    "estimatedMinutes": 25
+  },
+  {
+    "id": "INT-025",
+    "category": "Engineering Judgment and Design",
+    "topic": "Data Integrity and Validation",
+    "difficulty": "BEGINNER",
+    "questionType": "MOCK_INTERVIEW",
+    "title": "Prevent Duplicate User Registrations",
+    "question": "A user registration endpoint sometimes creates two accounts with the same email address when two requests arrive at nearly the same time. Explain how you would investigate and prevent this problem.",
+    "context": "The application currently checks whether an email address exists before inserting a new user. That check appears to work in ordinary testing, but duplicate records occasionally appear under concurrent requests.",
+    "hints": [
+      "Consider what can happen when two requests perform the existence check before either inserts a row.",
+      "Application validation and database integrity constraints serve different purposes.",
+      "Think about how the API should respond when the database reports a uniqueness violation."
+    ],
+    "expectedApproach": "The check-then-insert sequence has a race condition: two requests can both observe that the email is absent and then both attempt to insert. Add a UNIQUE constraint or unique index on a normalized email column in the database. Keep the application-level check if it provides a friendly early response, but rely on the database constraint as the final integrity guarantee. Handle the uniqueness violation and return a conflict response such as HTTP 409. Consider case normalization and whitespace rules so equivalent email addresses are treated consistently. Test concurrent registration attempts.",
+    "sampleSolution": "-- Database-level protection; syntax is broadly supported but may vary.\nALTER TABLE app_user\nADD CONSTRAINT uk_app_user_email UNIQUE (email);\n\n-- Application outline:\n// 1. Normalize and validate the submitted email.\n// 2. Attempt to insert the user.\n// 3. If the unique constraint is violated, return HTTP 409 Conflict.\n// 4. Do not rely only on a prior SELECT existence check.",
+    "evaluationCriteria": [
+      "Identifies the race condition in check-then-insert logic.",
+      "Recommends a database UNIQUE constraint as the final safeguard.",
+      "Explains how the application should handle a uniqueness violation.",
+      "Considers email normalization and case-handling rules.",
+      "Suggests testing simultaneous registration requests."
+    ],
+    "followUpQuestions": [
+      "Why isn't a SELECT followed by an INSERT sufficient?",
+      "How would you decide whether email comparison should be case-sensitive?",
+      "What should the API return if the email already exists, and why?"
+    ],
+    "estimatedMinutes": 20
+  },
+  {
+    "id": "INT-026",
+    "category": "Engineering Judgment and Design",
+    "topic": "Choosing Data Structures",
+    "difficulty": "INTERMEDIATE",
+    "questionType": "MOCK_INTERVIEW",
+    "title": "Choose the Right Collection for an Application",
+    "question": "You are implementing a feature that stores a user's recent search history, prevents duplicate bookmarked article IDs, and looks up product details by product ID. Which Java collection would you choose for each requirement, and why?",
+    "context": "Assume recent search history should preserve the order in which searches were made and may contain repeated searches. Bookmarked article IDs must be unique. Product lookups by ID should be efficient.",
+    "hints": [
+      "Match each requirement to the behavior it needs rather than choosing one collection for everything.",
+      "Think about ordering, duplicates, and key-based lookup.",
+      "Consider the usual performance characteristics of Java collection implementations."
+    ],
+    "expectedApproach": "Use an ArrayList<String> for recent searches because it preserves positional order and permits duplicates. Use a HashSet<Long> for bookmarked article IDs because it stores unique values and typically offers expected O(1) membership checks. Use a HashMap<Long, Product> for product ID lookups because it maps unique keys to values and typically provides expected O(1) get operations. Explain that hash-based performance depends on hashing and equality, and that HashSet and HashMap do not guarantee iteration order. If the recent history has a fixed maximum size, discuss how to enforce that limit.",
+    "sampleSolution": "List<String> recentSearches = new ArrayList<>();\nrecentSearches.add(\"Java collections\");\nrecentSearches.add(\"SQL joins\");\nrecentSearches.add(\"Java collections\"); // repeated search retained\n\nSet<Long> bookmarkedArticleIds = new HashSet<>();\nbookmarkedArticleIds.add(101L);\nbookmarkedArticleIds.add(101L); // duplicate ignored\n\nMap<Long, Product> productsById = new HashMap<>();\nproductsById.put(5001L, product);\nProduct product = productsById.get(5001L);",
+    "evaluationCriteria": [
+      "Selects a List implementation for ordered searches with duplicates.",
+      "Selects a Set implementation for unique bookmarked IDs.",
+      "Selects a Map for product ID-to-product lookup.",
+      "Explains relevant ordering, uniqueness, and typical lookup behavior.",
+      "Recognizes that collection choice should follow requirements and may change if constraints change."
+    ],
+    "followUpQuestions": [
+      "What would you use if recent searches needed to move to the front and have a maximum size?",
+      "When would LinkedHashSet or TreeSet be useful instead of HashSet?",
+      "Why are equals and hashCode important for objects used as HashMap keys?"
+    ],
+    "estimatedMinutes": 20
+  },
+  {
+    "id": "INT-027",
+    "category": "Engineering Judgment and Design",
+    "topic": "Performance and Troubleshooting",
+    "difficulty": "ADVANCED",
+    "questionType": "MOCK_INTERVIEW",
+    "title": "Investigate a Slow Application Endpoint",
+    "question": "A REST endpoint that used to respond quickly now takes several seconds for some requests. You are asked to investigate. Describe the steps you would take to identify the cause and improve performance without making assumptions too early.",
+    "context": "The endpoint reads data from a relational database and performs some application-side processing before returning JSON. The issue is more noticeable as the amount of data has grown.",
+    "hints": [
+      "First establish what changed and measure where time is being spent.",
+      "Separate time spent in the application from time spent waiting on the database or other dependencies.",
+      "Use evidence such as logs, metrics, traces, and query execution plans before changing code."
+    ],
+    "expectedApproach": "Reproduce the problem and establish a baseline using representative requests. Compare latency percentiles and inspect metrics, logs, and distributed traces if available. Break down time spent in database queries, external calls, application processing, and serialization. Inspect database query plans and look for full scans, missing or ineffective indexes, N+1 queries, excessive result sizes, or lock contention. Review recent code and data-volume changes. Apply a targeted fix such as query optimization, pagination, a suitable index, reducing repeated calls, or carefully chosen caching. Re-measure and add regression monitoring. Consider correctness, freshness, memory, and operational tradeoffs before caching or changing behavior.",
+    "sampleSolution": "A reasonable investigation checklist:\n\n1. Reproduce the slow request and record its inputs.\n2. Compare current latency with a known baseline.\n3. Inspect request metrics, logs, and traces.\n4. Identify whether database, external service, or application processing dominates.\n5. Review SQL and its execution plan; check for scans, N+1 queries, and large result sets.\n6. Make one evidence-based change, such as pagination or an appropriate index.\n7. Re-run representative tests and compare latency and resource use.\n8. Add monitoring so the regression is detected early.",
+    "evaluationCriteria": [
+      "Begins with reproduction and measurement rather than guessing.",
+      "Breaks the request into likely sources of latency.",
+      "Uses appropriate evidence such as metrics, traces, logs, and query plans.",
+      "Proposes targeted improvements and explains their tradeoffs.",
+      "Verifies the result and considers regression monitoring."
+    ],
+    "followUpQuestions": [
+      "What is an N+1 query problem, and how might you detect it?",
+      "When can adding an index make performance worse?",
+      "What risks would you consider before adding caching to this endpoint?"
+    ],
+    "estimatedMinutes": 30
+  }
+]
