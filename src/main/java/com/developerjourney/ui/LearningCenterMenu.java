@@ -39,6 +39,7 @@ public class LearningCenterMenu {
             System.out.printf("%d. %s%n", i + 1, categories.get(i));
         }
 
+        System.out.println();
         System.out.println("0. Return to Main Menu");
         System.out.println("--------------------------------------");
         System.out.print("Select a category: ");

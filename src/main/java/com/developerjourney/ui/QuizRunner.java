@@ -72,6 +72,7 @@ public class QuizRunner {
             for (int i = 0; i < options.size(); i++) {
                 System.out.println((i + 1) + ". " + options.get(i));
             }
+            System.out.println();
             System.out.println("0. Return to Main Menu");
 
             int selectedAnswer = getAnswer(options.size());

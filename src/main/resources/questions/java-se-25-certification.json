@@ -719,7 +719,259 @@
   ],
   "correctAnswer": 0,
   "explanation": "ResourceBundle supports localization by providing resources such as messages and labels for different locales. Java can select an appropriate bundle based on the requested locale and available fallback bundles."
-}
+},
+
+  {
+    "id": 451,
+    "category": "Java SE 25 Certification Practice",
+    "topic": "Date and Time API",
+    "difficulty": "BEGINNER",
+    "question": "Which class represents a date without a time or time zone?",
+    "options": ["LocalDate", "LocalDateTime", "Instant", "ZonedDateTime"],
+    "correctAnswer": 0,
+    "explanation": "LocalDate represents a calendar date without a time or time zone. LocalDateTime adds a time, Instant represents a point on the UTC timeline, and ZonedDateTime includes a time zone."
+  },
+  {
+    "id": 452,
+    "category": "Java SE 25 Certification Practice",
+    "topic": "Date and Time API",
+    "difficulty": "BEGINNER",
+    "question": "What does Period.ofDays(3) represent?",
+    "options": ["A duration of exactly 72 seconds", "A date-based period of three days", "A timestamp three days in the past", "Three business days"],
+    "correctAnswer": 1,
+    "explanation": "Period represents a date-based amount of time in years, months, and days. It does not guarantee an exact elapsed number of seconds because calendar days can vary around daylight-saving transitions."
+  },
+  {
+    "id": 453,
+    "category": "Java SE 25 Certification Practice",
+    "topic": "Date and Time API",
+    "difficulty": "INTERMEDIATE",
+    "question": "What is the result of this code? LocalDate date = LocalDate.of(2025, 1, 31); System.out.println(date.plusMonths(1));",
+    "options": ["2025-02-31", "2025-03-03", "2025-02-28", "A DateTimeException"],
+    "correctAnswer": 2,
+    "explanation": "When adding a month would produce an invalid day in the target month, LocalDate adjusts to the last valid day. February 2025 ends on February 28."
+  },
+  {
+    "id": 454,
+    "category": "Java SE 25 Certification Practice",
+    "topic": "Date and Time API",
+    "difficulty": "ADVANCED",
+    "question": "Which statement best describes the difference between Instant and ZonedDateTime?",
+    "options": ["Instant stores a local date and time, while ZonedDateTime stores only UTC.", "Instant represents a point on the UTC timeline, while ZonedDateTime represents a date and time with a time-zone context.", "Both always store the same information.", "ZonedDateTime cannot represent daylight-saving transitions."],
+    "correctAnswer": 1,
+    "explanation": "Instant represents a single point on the timeline, independent of a local time zone. ZonedDateTime combines a local date-time with a ZoneId and its rules, including daylight-saving transitions."
+  },
+  {
+    "id": 455,
+    "category": "Java SE 25 Certification Practice",
+    "topic": "Text and String Manipulation",
+    "difficulty": "BEGINNER",
+    "question": "What is printed? String text = \"Java\"; text.concat(\" 25\"); System.out.println(text);",
+    "options": ["Java 25", "Java", "null", "Compilation error"],
+    "correctAnswer": 1,
+    "explanation": "String is immutable. concat returns a new String, but the result is discarded. The original variable still refers to Java."
+  },
+  {
+    "id": 456,
+    "category": "Java SE 25 Certification Practice",
+    "topic": "Text and String Manipulation",
+    "difficulty": "INTERMEDIATE",
+    "question": "Which statement about StringBuilder is correct?",
+    "options": ["StringBuilder is immutable.", "StringBuilder methods always return a new object.", "StringBuilder is mutable and is not synchronized.", "StringBuilder cannot append primitive values."],
+    "correctAnswer": 2,
+    "explanation": "StringBuilder modifies its contents and is not synchronized. It is commonly used for efficient string construction when thread safety is not required."
+  },
+  {
+    "id": 457,
+    "category": "Java SE 25 Certification Practice",
+    "topic": "Text and String Manipulation",
+    "difficulty": "ADVANCED",
+    "question": "What is printed? String text = \"A\"; text += 1 + 2; System.out.println(text);",
+    "options": ["A3", "A12", "A 3", "Compilation error"],
+    "correctAnswer": 0,
+    "explanation": "The addition operator groups left to right, but the expression 1 + 2 is evaluated numerically before it is concatenated with the String. The result is A3."
+  },
+  {
+    "id": 458,
+    "category": "Java SE 25 Certification Practice",
+    "topic": "Flexible Constructor Bodies",
+    "difficulty": "INTERMEDIATE",
+    "question": "In Java 25, what is the purpose of a flexible constructor body?",
+    "options": ["It allows a constructor to omit initialization of the superclass.", "It allows certain statements to execute before an explicit this() or super() invocation, subject to early-construction restrictions.", "It allows constructors to return values.", "It allows a constructor to invoke both this() and super()."],
+    "correctAnswer": 1,
+    "explanation": "Flexible constructor bodies allow a restricted prologue before an explicit constructor invocation. The restrictions prevent unsafe access to the object while its superclass construction has not completed."
+  },
+  {
+    "id": 459,
+    "category": "Java SE 25 Certification Practice",
+    "topic": "Records and Object-Oriented Programming",
+    "difficulty": "BEGINNER",
+    "question": "Which statement about a Java record is correct?",
+    "options": ["A record can extend any class.", "A record automatically provides component fields, accessor methods, equals(), hashCode(), and toString().", "A record must declare every accessor method manually.", "A record is always deeply immutable."],
+    "correctAnswer": 1,
+    "explanation": "Records provide component fields, accessor methods, and implementations of equals(), hashCode(), and toString(). Their fields are final, but referenced mutable objects can still be changed, so records are not necessarily deeply immutable."
+  },
+  {
+    "id": 460,
+    "category": "Java SE 25 Certification Practice",
+    "topic": "Object-Oriented Programming",
+    "difficulty": "INTERMEDIATE",
+    "question": "Which statement about a sealed class is correct?",
+    "options": ["Every subclass must be declared final.", "A sealed class cannot have subclasses.", "Direct permitted subclasses must declare themselves final, sealed, or non-sealed.", "A sealed class must be abstract."],
+    "correctAnswer": 2,
+    "explanation": "A sealed class restricts which classes may directly extend it. Each permitted direct subclass must continue restricting inheritance with sealed, prevent it with final, or reopen it with non-sealed."
+  },
+  {
+    "id": 461,
+    "category": "Java SE 25 Certification Practice",
+    "topic": "Object-Oriented Programming",
+    "difficulty": "ADVANCED",
+    "question": "A class declares a method with a varargs parameter: void print(String... values). Which statement is correct?",
+    "options": ["The method can accept only a String array.", "The method can accept zero or more String arguments, and the parameter is treated as a String array inside the method.", "The method cannot be overloaded.", "The varargs parameter can appear anywhere in the parameter list."],
+    "correctAnswer": 1,
+    "explanation": "A varargs parameter accepts zero or more arguments of its declared type. Inside the method, it is treated as an array. A varargs parameter must be the final parameter in the method declaration."
+  },
+  {
+    "id": 462,
+    "category": "Java SE 25 Certification Practice",
+    "topic": "Unnamed Variables and Patterns",
+    "difficulty": "INTERMEDIATE",
+    "question": "What is the purpose of an unnamed variable in Java?",
+    "options": ["To create a variable that can be accessed from any class.", "To indicate that a value is intentionally unused.", "To declare a variable whose value is always null.", "To create a variable that cannot be assigned."],
+    "correctAnswer": 1,
+    "explanation": "The underscore character can represent an unnamed variable or pattern where a value is intentionally unused. This makes the intent clear and avoids introducing an unnecessary named variable."
+  },
+  {
+    "id": 463,
+    "category": "Java SE 25 Certification Practice",
+    "topic": "Collections and Generics",
+    "difficulty": "INTERMEDIATE",
+    "question": "Given List<? super Integer> values, which operation is valid?",
+    "options": ["Integer value = values.get(0);", "values.add(10);", "values.add(10.5);", "String value = values.get(0);"],
+    "correctAnswer": 1,
+    "explanation": "A lower-bounded wildcard accepts Integer or a subtype of Integer as an inserted value. Reading an element safely produces only an Object reference because the actual list element type may be Integer or one of its supertypes."
+  },
+  {
+    "id": 464,
+    "category": "Java SE 25 Certification Practice",
+    "topic": "Collections and Generics",
+    "difficulty": "ADVANCED",
+    "question": "What does calling reversed() on a SequencedCollection return?",
+    "options": ["A new independently copied collection in reverse order.", "A reversed-order view of the original collection.", "An unmodifiable collection in reverse order.", "A sorted collection in descending order."],
+    "correctAnswer": 1,
+    "explanation": "SequencedCollection.reversed() provides a reverse-ordered view. It is not necessarily a separate copy, and changes through the view are reflected in the underlying collection."
+  },
+  {
+    "id": 465,
+    "category": "Java SE 25 Certification Practice",
+    "topic": "Streams and Lambdas",
+    "difficulty": "BEGINNER",
+    "question": "Which statement about intermediate stream operations such as filter() and map() is correct?",
+    "options": ["They execute immediately when called.", "They are lazy and execute when a terminal operation is invoked.", "They always create a new collection.", "They can be called after a terminal operation."],
+    "correctAnswer": 1,
+    "explanation": "Intermediate stream operations are lazy. Processing begins when a terminal operation such as count(), collect(), or forEach() is invoked."
+  },
+  {
+    "id": 466,
+    "category": "Java SE 25 Certification Practice",
+    "topic": "Streams and Lambdas",
+    "difficulty": "INTERMEDIATE",
+    "question": "Which statement about the Stream API's groupingBy collector is correct?",
+    "options": ["It groups elements by a classification function into a Map.", "It sorts elements without grouping them.", "It can only group strings.", "It always returns a TreeMap."],
+    "correctAnswer": 0,
+    "explanation": "Collectors.groupingBy classifies stream elements using a function and groups them into a Map. The default overload does not promise a TreeMap implementation."
+  },
+  {
+    "id": 467,
+    "category": "Java SE 25 Certification Practice",
+    "topic": "Streams and Lambdas",
+    "difficulty": "ADVANCED",
+    "question": "What is the main purpose of the Stream API's gather() operation?",
+    "options": ["To convert every stream into a parallel stream.", "To apply a custom intermediate processing operation using a Gatherer.", "To close a stream and release all resources.", "To sort elements using their natural ordering."],
+    "correctAnswer": 1,
+    "explanation": "The gather() operation applies a Gatherer to perform custom intermediate stream processing. Gatherers support operations such as windowing, grouping, and other stateful transformations."
+  },
+  {
+    "id": 468,
+    "category": "Java SE 25 Certification Practice",
+    "topic": "Modules and Packaging",
+    "difficulty": "INTERMEDIATE",
+    "question": "What does a module declaration using requires static dependency; mean?",
+    "options": ["The dependency is required only at compile time and is optional at runtime.", "The dependency is available only at runtime.", "The dependency is automatically exported to all modules.", "The dependency cannot be used by the module at compile time."],
+    "correctAnswer": 0,
+    "explanation": "requires static establishes a compile-time dependency that is optional at runtime. The dependency must be available when compiling code that requires it."
+  },
+  {
+    "id": 469,
+    "category": "Java SE 25 Certification Practice",
+    "topic": "Modules and Packaging",
+    "difficulty": "ADVANCED",
+    "question": "What is the purpose of a provides ... with ... directive in module-info.java?",
+    "options": ["To declare a package that is accessible through reflection.", "To declare that a module provides an implementation of a service.", "To require a module at runtime.", "To export a service implementation package to every module."],
+    "correctAnswer": 1,
+    "explanation": "The provides directive declares a service implementation supplied by a module. A consumer module can declare uses for that service and locate implementations through ServiceLoader."
+  },
+  {
+    "id": 470,
+    "category": "Java SE 25 Certification Practice",
+    "topic": "Concurrency",
+    "difficulty": "BEGINNER",
+    "question": "Which statement correctly describes Thread.start()?",
+    "options": ["It directly invokes run() on the current thread.", "It schedules a new thread of execution that invokes run().", "It guarantees that the thread completes before returning.", "It can be called repeatedly on the same Thread object."],
+    "correctAnswer": 1,
+    "explanation": "start() begins a new thread of execution. The JVM invokes run() on that new thread. A Thread instance can be started only once."
+  },
+  {
+    "id": 471,
+    "category": "Java SE 25 Certification Practice",
+    "topic": "Concurrency",
+    "difficulty": "INTERMEDIATE",
+    "question": "Which statement about virtual threads is correct?",
+    "options": ["Every virtual thread permanently occupies a separate operating-system thread.", "Virtual threads are lightweight threads managed by the Java runtime and are suitable for many blocking tasks.", "Virtual threads cannot use synchronized methods.", "Virtual threads are automatically parallel even when only one CPU core is available."],
+    "correctAnswer": 1,
+    "explanation": "Virtual threads are lightweight threads managed by the Java runtime. They are especially useful for applications with many concurrent tasks that spend time waiting, such as blocking I/O."
+  },
+  {
+    "id": 472,
+    "category": "Java SE 25 Certification Practice",
+    "topic": "Concurrency",
+    "difficulty": "ADVANCED",
+    "question": "What is an important property of Scoped Values in Java?",
+    "options": ["They provide mutable global variables shared by every thread.", "They allow immutable data to be shared within a bounded dynamic scope.", "They replace all uses of synchronized.", "They automatically persist values to disk."],
+    "correctAnswer": 1,
+    "explanation": "Scoped Values provide a way to share immutable data with callees within a bounded dynamic scope. They are useful for context propagation, including across structured concurrent tasks."
+  },
+  {
+    "id": 473,
+    "category": "Java SE 25 Certification Practice",
+    "topic": "Java I/O and NIO.2",
+    "difficulty": "INTERMEDIATE",
+    "question": "Which statement about Files.readString(Path) is correct?",
+    "options": ["It reads a file's contents into a String.", "It returns a Stream of lines.", "It reads only binary data.", "It deletes the file after reading."],
+    "correctAnswer": 0,
+    "explanation": "Files.readString reads the contents of a file into a String, using UTF-8 by default. It is convenient for reading text files that fit comfortably in memory."
+  },
+  {
+    "id": 474,
+    "category": "Java SE 25 Certification Practice",
+    "topic": "Java I/O and NIO.2",
+    "difficulty": "ADVANCED",
+    "question": "What happens when multiple resources are declared in a try-with-resources statement?",
+    "options": ["They close in the order they were declared.", "They close in reverse order of declaration.", "Only the first resource is closed automatically.", "They close in an unpredictable order."],
+    "correctAnswer": 1,
+    "explanation": "Resources are closed automatically in reverse order of initialization. If closing a resource throws an exception while another exception is already being thrown, the close exception may be recorded as a suppressed exception."
+  },
+  {
+    "id": 475,
+    "category": "Java SE 25 Certification Practice",
+    "topic": "Localization",
+    "difficulty": "INTERMEDIATE",
+    "question": "What is the purpose of ResourceBundle in Java?",
+    "options": ["To store compiled Java classes.", "To support locale-specific resources such as translated messages.", "To manage database connections.", "To format only numeric values."],
+    "correctAnswer": 1,
+    "explanation": "ResourceBundle provides locale-specific resources, commonly translated messages. Java can select an appropriate bundle based on the requested Locale and its fallback rules."
+  }
+
 
 
 ]
