@@ -59,6 +59,7 @@ public class QuizRunner {
             System.out.println("----------------------------------------");
             System.out.println("Question " + questionNumber
                     + " of " + questions.size());
+            System.out.println("Question ID: " + question.getId());
             System.out.println("Topic: " + question.getTopic());
             System.out.println("Difficulty: " + question.getDifficulty());
             System.out.println("----------------------------------------");

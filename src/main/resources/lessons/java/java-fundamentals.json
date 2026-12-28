@@ -1,0 +1,255 @@
+[
+  {
+    "id": "JAVA-001",
+    "category": "Java Fundamentals",
+    "topic": "Java Platform",
+    "title": "Understanding the Java Platform: JDK, JRE, and JVM",
+    "difficulty": "BEGINNER",
+    "estimatedMinutes": 10,
+    "introduction": "Java is more than a programming language. It is also a platform that provides the tools and runtime environment needed to develop and execute Java applications. Understanding the JDK, JRE, and JVM is essential for every Java developer.",
+    "sections": [
+      {
+        "type": "HEADING",
+        "content": "1. The Java Virtual Machine (JVM)"
+      },
+      {
+        "type": "PARAGRAPH",
+        "content": "The Java Virtual Machine (JVM) is the engine that executes Java bytecode. When you compile a Java source file, the Java compiler produces a .class file containing bytecode. The JVM interprets or compiles that bytecode into instructions that the underlying operating system and processor can execute."
+      },
+      {
+        "type": "NOTE",
+        "content": "The JVM is platform-specific, but Java bytecode is designed to be portable. This is the foundation of Java's familiar principle: Write Once, Run Anywhere."
+      },
+      {
+        "type": "HEADING",
+        "content": "2. The Java Runtime Environment (JRE)"
+      },
+      {
+        "type": "PARAGRAPH",
+        "content": "The Java Runtime Environment (JRE) traditionally refers to the components needed to run Java applications. It includes the JVM and supporting libraries. A JRE does not include the Java compiler or the full set of development tools."
+      },
+      {
+        "type": "NOTE",
+        "content": "Modern Java distributions, including Oracle JDK 25, are commonly installed as JDK distributions. A separate JRE installation is not generally needed for a developer's machine."
+      },
+      {
+        "type": "HEADING",
+        "content": "3. The Java Development Kit (JDK)"
+      },
+      {
+        "type": "PARAGRAPH",
+        "content": "The Java Development Kit (JDK) provides everything needed to develop Java applications. It includes the runtime components, the Java compiler, and other development tools."
+      },
+      {
+        "type": "PARAGRAPH",
+        "content": "The javac command compiles Java source code into bytecode. The java command launches a Java application using the JVM."
+      },
+      {
+        "type": "CODE",
+        "language": "java",
+        "content": "public class HelloWorld {\n    public static void main(String[] args) {\n        System.out.println(\"Hello, Java!\");\n    }\n}"
+      },
+      {
+        "type": "HEADING",
+        "content": "4. How the Pieces Fit Together"
+      },
+      {
+        "type": "PARAGRAPH",
+        "content": "A developer writes Java source code in a .java file. The JDK compiler converts that source code into bytecode stored in a .class file. The JVM then executes the bytecode."
+      },
+      {
+        "type": "CODE",
+        "language": "bash",
+        "content": "javac HelloWorld.java\njava HelloWorld"
+      },
+      {
+        "type": "PARAGRAPH",
+        "content": "The first command compiles the source file. The second command runs the compiled application. Notice that you do not include the .class extension when launching the application with the java command."
+      }
+    ],
+    "keyTakeaways": [
+      "The JVM executes Java bytecode.",
+      "The JRE traditionally provides the runtime environment needed to execute Java applications.",
+      "The JDK provides the compiler and development tools in addition to runtime components.",
+      "Java source files use the .java extension.",
+      "Compiled Java bytecode is stored in .class files.",
+      "The javac command compiles Java source code.",
+      "The java command launches a Java application."
+    ],
+    "relatedQuestionIds": [
+      1,
+      2,
+      3
+    ]
+  },
+
+{
+  "id": "JAVA-002",
+  "category": "Java Fundamentals",
+  "topic": "Java Platform",
+  "title": "How Java Source Code Becomes an Executable Program",
+  "difficulty": "BEGINNER",
+  "estimatedMinutes": 15,
+  "introduction": "When you write a Java program, the computer does not immediately execute the source code you type. Java uses a compilation and execution process that transforms human-readable source code into bytecode, which is then executed by the Java Virtual Machine. Understanding this process will help you become a better Java developer and troubleshoot problems more effectively.",
+  "sections": [
+    {
+      "type": "HEADING",
+      "content": "1. Writing Java Source Code"
+    },
+    {
+      "type": "PARAGRAPH",
+      "content": "Java developers write programs using source code. Source files use the .java extension and contain instructions written in the Java programming language. These files are human-readable and can be created using an editor such as Visual Studio Code."
+    },
+    {
+      "type": "CODE",
+      "language": "java",
+      "content": "public class HelloWorld {\n    public static void main(String[] args) {\n        System.out.println(\"Hello, Java!\");\n    }\n}"
+    },
+    {
+      "type": "PARAGRAPH",
+      "content": "In this example, HelloWorld is the class name. The main method is the entry point that the Java launcher uses to start this application. The source file must be named HelloWorld.java because the class is public."
+    },
+    {
+      "type": "HEADING",
+      "content": "2. Compilation: From Source Code to Bytecode"
+    },
+    {
+      "type": "PARAGRAPH",
+      "content": "The Java compiler, called javac, is included in the JDK. It reads Java source code, checks it for syntax and type errors, and generates bytecode when compilation succeeds."
+    },
+    {
+      "type": "CODE",
+      "language": "bash",
+      "content": "javac HelloWorld.java"
+    },
+    {
+      "type": "PARAGRAPH",
+      "content": "If compilation succeeds, the compiler creates a file named HelloWorld.class. This file contains Java bytecode rather than the original Java source code."
+    },
+    {
+      "type": "NOTE",
+      "content": "A compilation error means the compiler could not successfully translate the source code. Examples include missing semicolons, undefined variables, incompatible types, and missing required symbols."
+    },
+    {
+      "type": "HEADING",
+      "content": "3. Understanding Java Bytecode"
+    },
+    {
+      "type": "PARAGRAPH",
+      "content": "Bytecode is an intermediate instruction format generated by the Java compiler. It is designed for the Java Virtual Machine rather than for a particular operating system or processor."
+    },
+    {
+      "type": "PARAGRAPH",
+      "content": "This distinction is important. The same compiled Java bytecode can generally run on different operating systems as long as a compatible JVM is available. The JVM handles the differences between the bytecode and the underlying computer."
+    },
+    {
+      "type": "NOTE",
+      "content": "Java bytecode is not the same thing as native machine code. The JVM is responsible for executing or compiling bytecode into instructions suitable for the host platform."
+    },
+    {
+      "type": "HEADING",
+      "content": "4. Class Loading and Verification"
+    },
+    {
+      "type": "PARAGRAPH",
+      "content": "When a Java application starts, the JVM loads the classes it needs. The class-loading process locates class definitions and makes them available to the running application."
+    },
+    {
+      "type": "PARAGRAPH",
+      "content": "The JVM also verifies bytecode to check that it follows the structural and safety rules required for execution. This helps prevent invalid bytecode from being executed."
+    },
+    {
+      "type": "PARAGRAPH",
+      "content": "Class loading is not necessarily completed all at once. Additional classes can be loaded as an application needs them."
+    },
+    {
+      "type": "HEADING",
+      "content": "5. The JVM Execution Engine"
+    },
+    {
+      "type": "PARAGRAPH",
+      "content": "After classes have been loaded and their bytecode has been verified, the JVM can execute the application. Its execution engine is responsible for running the bytecode."
+    },
+    {
+      "type": "PARAGRAPH",
+      "content": "The JVM may interpret bytecode instructions or compile frequently executed code into native machine code. Modern JVM implementations commonly use both techniques."
+    },
+    {
+      "type": "HEADING",
+      "content": "6. The Just-In-Time Compiler"
+    },
+    {
+      "type": "PARAGRAPH",
+      "content": "The Just-In-Time compiler, commonly called the JIT compiler, is part of the JVM execution process. It can compile frequently executed portions of bytecode into native machine code while the application is running."
+    },
+    {
+      "type": "PARAGRAPH",
+      "content": "This can improve performance because the processor can execute the generated native instructions directly instead of repeatedly interpreting the same bytecode."
+    },
+    {
+      "type": "NOTE",
+      "content": "The JIT compiler is different from javac. javac compiles Java source code before execution. The JIT compiler works during execution and optimizes code based on runtime behavior."
+    },
+    {
+      "type": "HEADING",
+      "content": "7. Running the Application"
+    },
+    {
+      "type": "PARAGRAPH",
+      "content": "After compilation, the Java launcher can start the application. For a simple class-based application, the launcher locates the class and invokes its main method."
+    },
+    {
+      "type": "CODE",
+      "language": "bash",
+      "content": "java HelloWorld"
+    },
+    {
+      "type": "PARAGRAPH",
+      "content": "The application prints the following output:"
+    },
+    {
+      "type": "CODE",
+      "language": "text",
+      "content": "Hello, Java!"
+    },
+    {
+      "type": "HEADING",
+      "content": "8. Understanding Common Errors"
+    },
+    {
+      "type": "PARAGRAPH",
+      "content": "Java developers encounter different types of errors at different stages of development. A compilation error occurs when javac cannot successfully compile the source code. A runtime exception occurs while an application is executing. A class-loading problem can occur when the JVM cannot locate or load a required class."
+    },
+    {
+      "type": "CODE",
+      "language": "bash",
+      "content": "javac HelloWorld.java\njava HelloWorld"
+    },
+    {
+      "type": "PARAGRAPH",
+      "content": "If the first command fails, the application cannot be launched from the newly compiled class. If compilation succeeds but the second command fails, investigate the runtime error, classpath, class name, or other execution requirements."
+    },
+    {
+      "type": "HEADING",
+      "content": "9. The Complete Java Execution Process"
+    },
+    {
+      "type": "PARAGRAPH",
+      "content": "The complete process begins with a developer writing source code. The JDK compiler translates the source code into bytecode. The JVM loads and verifies the required classes, and its execution engine runs the bytecode. During execution, the JVM may use its JIT compiler to optimize frequently executed code."
+    }
+  ],
+  "keyTakeaways": [
+    "Java source code is stored in .java files.",
+    "The javac compiler is part of the JDK.",
+    "Compilation produces bytecode stored in .class files.",
+    "Java bytecode is designed to run on compatible JVM implementations across different platforms.",
+    "The JVM loads and verifies classes before executing their bytecode.",
+    "The JVM execution engine can interpret bytecode and use JIT compilation.",
+    "The JIT compiler operates during application execution, unlike javac.",
+    "Compilation errors and runtime errors occur at different stages.",
+    "The java command launches a Java application."
+  ],
+  "relatedQuestionIds": []
+}
+
+]

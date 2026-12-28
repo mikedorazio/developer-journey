@@ -41,12 +41,15 @@ public class MainMenu {
         System.out.println("3. Git and Version Control");
         System.out.println("4. SQL and Databases");
         System.out.println();
+        System.out.println("5. Learning Center");
+        System.out.println("6. Java SE 25 Certification Practice");
+        System.out.println();
         System.out.println("0. Exit");
         System.out.println();
 
         while (true) {
 
-            System.out.print("Select a category: ");
+            System.out.print("Select an option: ");
 
             String input = scanner.nextLine();
 
@@ -54,15 +57,17 @@ public class MainMenu {
 
                 int selection = Integer.parseInt(input);
 
-                if (selection >= 0 && selection <= 4) {
+                if (selection >= 0 && selection <= 6) {
                     return selection;
                 }
 
-                System.out.println("Invalid selection. Please enter 0 through 4.");
+                System.out.println(
+                        "Invalid selection. Please enter 0 through 6.");
 
             } catch (NumberFormatException exception) {
 
-                System.out.println("Invalid input. Please enter a number.");
+                System.out.println(
+                        "Invalid input. Please enter a number.");
             }
         }
     }

@@ -1,0 +1,452 @@
+[
+  {
+    "id": 301,
+    "category": "Object-Oriented Programming",
+    "topic": "Classes and Objects",
+    "difficulty": "BEGINNER",
+    "question": "Consider this Java code:\n\nclass Book {\n    String title;\n\n    void printTitle() {\n        System.out.println(title);\n    }\n}\n\nBook book = new Book();\nbook.title = \"Dune\";\nbook.printTitle();\n\nWhat is printed?",
+    "options": [
+      "null",
+      "Dune",
+      "Book",
+      "The code does not compile because title is private"
+    ],
+    "correctAnswer": 1,
+    "explanation": "The new operator creates a Book object. The code assigns \"Dune\" to its title field, and printTitle() prints that field's current value."
+  },
+  {
+    "id": 302,
+    "category": "Object-Oriented Programming",
+    "topic": "Constructors",
+    "difficulty": "BEGINNER",
+    "question": "Consider this Java code:\n\nclass User {\n    String name;\n\n    User(String name) {\n        this.name = name;\n    }\n}\n\nUser user = new User(\"Mikey\");\nSystem.out.println(user.name);\n\nWhat is printed?",
+    "options": [
+      "name",
+      "null",
+      "Mikey",
+      "The code does not compile because constructors cannot accept parameters"
+    ],
+    "correctAnswer": 2,
+    "explanation": "The constructor receives \"Mikey\" as its parameter. The expression this.name refers to the object's field, which is assigned the parameter value."
+  },
+  {
+    "id": 303,
+    "category": "Object-Oriented Programming",
+    "difficulty": "BEGINNER",
+    "topic": "Encapsulation",
+    "question": "Consider this Java code:\n\nclass BankAccount {\n    private double balance = 100.0;\n\n    public void deposit(double amount) {\n        if (amount > 0) {\n            balance += amount;\n        }\n    }\n\n    public double getBalance() {\n        return balance;\n    }\n}\n\nBankAccount account = new BankAccount();\naccount.deposit(-25.0);\nSystem.out.println(account.getBalance());\n\nWhat is printed?",
+    "options": [
+      "75.0",
+      "100.0",
+      "-25.0",
+      "The code does not compile because balance is private"
+    ],
+    "correctAnswer": 1,
+    "explanation": "The deposit method only adds amounts greater than zero. Because -25.0 is not positive, the balance remains 100.0. The private field is accessed through the public getBalance() method."
+  },
+  {
+    "id": 304,
+    "category": "Object-Oriented Programming",
+    "topic": "Constructors",
+    "difficulty": "BEGINNER",
+    "question": "What is the name of a constructor in Java?",
+    "options": [
+      "It can have any name",
+      "It must have the same name as its class",
+      "It must be named create",
+      "It must be named init"
+    ],
+    "correctAnswer": 1,
+    "explanation": "A constructor has the same name as its class and has no return type, not even void."
+  },
+  {
+    "id": 305,
+    "category": "Object-Oriented Programming",
+    "topic": "Inheritance",
+    "difficulty": "BEGINNER",
+    "question": "Consider this Java code:\n\nclass Animal {\n    void speak() {\n        System.out.println(\"Animal sound\");\n    }\n}\n\nclass Dog extends Animal {\n    @Override\n    void speak() {\n        System.out.println(\"Woof\");\n    }\n}\n\nAnimal pet = new Dog();\npet.speak();\n\nWhat is printed?",
+    "options": [
+      "Animal sound",
+      "Dog",
+      "Woof",
+      "The code does not compile because pet is declared as Animal"
+    ],
+    "correctAnswer": 2,
+    "explanation": "Dog overrides the speak() method. At runtime, Java invokes the overridden method belonging to the actual object, which is a Dog, so \"Woof\" is printed."
+  },
+  {
+    "id": 306,
+    "category": "Object-Oriented Programming",
+    "topic": "Polymorphism",
+    "difficulty": "BEGINNER",
+    "question": "Consider this Java code:\n\ninterface Payment {\n    void pay();\n}\n\nclass CreditCardPayment implements Payment {\n    public void pay() {\n        System.out.println(\"Paid by credit card\");\n    }\n}\n\nclass CashPayment implements Payment {\n    public void pay() {\n        System.out.println(\"Paid with cash\");\n    }\n}\n\nPayment payment = new CreditCardPayment();\npayment.pay();\n\nWhat is printed?",
+    "options": [
+      "Paid with cash",
+      "Paid by credit card",
+      "Payment",
+      "The code does not compile because an interface cannot be used as a reference type"
+    ],
+    "correctAnswer": 1,
+    "explanation": "A variable declared with an interface type can refer to an object of any class that implements that interface. The actual object is CreditCardPayment, so its pay() implementation runs."
+  },
+  {
+    "id": 307,
+    "category": "Object-Oriented Programming",
+    "topic": "Abstraction",
+    "difficulty": "BEGINNER",
+    "question": "Which keyword declares an abstract class in Java?",
+    "options": [
+      "interface",
+      "abstract",
+      "virtual",
+      "base"
+    ],
+    "correctAnswer": 1,
+    "explanation": "The abstract keyword marks a class as abstract. An abstract class cannot be instantiated directly."
+  },
+  {
+    "id": 308,
+    "category": "Object-Oriented Programming",
+    "topic": "Interfaces",
+    "difficulty": "BEGINNER",
+    "question": "Which keyword does a class use to declare that it implements an interface?",
+    "options": [
+      "extends",
+      "inherits",
+      "implements",
+      "instanceof"
+    ],
+    "correctAnswer": 2,
+    "explanation": "A class uses implements followed by one or more interface names to provide implementations for the interface's required methods."
+  },
+  {
+    "id": 309,
+    "category": "Object-Oriented Programming",
+    "topic": "Composition",
+    "difficulty": "BEGINNER",
+    "question": "Which example best represents composition?",
+    "options": [
+      "A Dog extends Animal",
+      "A Car has an Engine field",
+      "A class overrides toString()",
+      "A method returns an int"
+    ],
+    "correctAnswer": 1,
+    "explanation": "Composition models a has-a relationship. A Car containing or collaborating with an Engine is a common example."
+  },
+  {
+    "id": 310,
+    "category": "Object-Oriented Programming",
+    "topic": "The Object Class",
+    "difficulty": "BEGINNER",
+    "question": "Which method commonly provides a human-readable string representation of an object?",
+    "options": [
+      "equals()",
+      "hashCode()",
+      "toString()",
+      "getClassName()"
+    ],
+    "correctAnswer": 2,
+    "explanation": "The toString() method returns a string representation of an object. Classes often override it to provide useful details."
+  },
+  {
+    "id": 311,
+    "category": "Object-Oriented Programming",
+    "topic": "Classes and Objects",
+    "difficulty": "INTERMEDIATE",
+    "question": "Given `class Counter { int count; }`, what is the initial value of count in a newly created Counter object?",
+    "options": [
+      "null",
+      "0",
+      "Undefined; reading it always causes a compile error",
+      "1"
+    ],
+    "correctAnswer": 1,
+    "explanation": "Instance fields receive default values. An int instance field is initialized to 0 when the object is created."
+  },
+  {
+    "id": 312,
+    "category": "Object-Oriented Programming",
+    "topic": "Encapsulation",
+    "difficulty": "INTERMEDIATE",
+    "question": "What is printed when this code runs?\n\nclass Temperature {\n    private double celsius;\n\n    public void setCelsius(double value) {\n        if (value >= -273.15) {\n            celsius = value;\n        }\n    }\n\n    public double getCelsius() {\n        return celsius;\n    }\n}\n\nTemperature temperature = new Temperature();\ntemperature.setCelsius(-300);\nSystem.out.println(temperature.getCelsius());",
+    "options": [
+      "-300.0",
+      "0.0",
+      "-273.15",
+      "The code does not compile because celsius is private"
+    ],
+    "correctAnswer": 1,
+    "explanation": "The setter rejects values below absolute zero. Since -300 is less than -273.15, the assignment is skipped. The double instance field therefore retains its default value of 0.0."
+  },
+  {
+    "id": 313,
+    "category": "Object-Oriented Programming",
+    "topic": "Constructors",
+    "difficulty": "INTERMEDIATE",
+    "question": "What is printed when this code runs?\n\nclass Product {\n    String name;\n\n    Product() {\n        this(\"Unknown\");\n    }\n\n    Product(String name) {\n        this.name = name;\n    }\n}\n\nProduct product = new Product();\nSystem.out.println(product.name);",
+    "options": [
+      "null",
+      "Unknown",
+      "Product",
+      "The code does not compile because one constructor calls another"
+    ],
+    "correctAnswer": 1,
+    "explanation": "The no-argument constructor calls the one-argument constructor using this(\"Unknown\"). That constructor assigns the value to the name field."
+  },
+  {
+    "id": 314,
+    "category": "Object-Oriented Programming",
+    "topic": "Inheritance",
+    "difficulty": "INTERMEDIATE",
+    "question": "What is the output of this code?\n\nclass Vehicle {\n    Vehicle() {\n        System.out.println(\"Vehicle created\");\n    }\n}\n\nclass Car extends Vehicle {\n    Car() {\n        System.out.println(\"Car created\");\n    }\n}\n\nCar car = new Car();",
+    "options": [
+      "Car created, then Vehicle created",
+      "Vehicle created, then Car created",
+      "Vehicle created only",
+      "The code does not compile because Car needs an explicit super()"
+    ],
+    "correctAnswer": 1,
+    "explanation": "Because the Car constructor does not explicitly call a superclass constructor, Java inserts super(). The Vehicle constructor runs before the body of the Car constructor."
+  },
+  {
+    "id": 315,
+    "category": "Object-Oriented Programming",
+    "topic": "Inheritance",
+    "difficulty": "INTERMEDIATE",
+    "question": "What is printed when this code runs?\n\nclass Printer {\n    void print(String message) {\n        System.out.println(\"Message: \" + message);\n    }\n}\n\nclass ColorPrinter extends Printer {\n    @Override\n    void print(String message) {\n        System.out.println(\"Color: \" + message);\n    }\n}\n\nPrinter printer = new ColorPrinter();\nprinter.print(\"Hello\");",
+    "options": [
+      "Message: Hello",
+      "Color: Hello",
+      "Hello",
+      "The code does not compile because printer is declared as Printer"
+    ],
+    "correctAnswer": 1,
+    "explanation": "ColorPrinter overrides the inherited print(String) instance method. Runtime method dispatch selects the implementation belonging to the actual object, which is a ColorPrinter."
+  },
+  {
+    "id": 316,
+    "category": "Object-Oriented Programming",
+    "topic": "Polymorphism",
+    "difficulty": "INTERMEDIATE",
+    "question": "What is printed when this code runs?\n\nclass Shape {\n    void draw() {\n        System.out.println(\"Drawing a shape\");\n    }\n}\n\nclass Circle extends Shape {\n    @Override\n    void draw() {\n        System.out.println(\"Drawing a circle\");\n    }\n}\n\nclass Square extends Shape {\n    @Override\n    void draw() {\n        System.out.println(\"Drawing a square\");\n    }\n}\n\nShape[] shapes = { new Circle(), new Square() };\n\nfor (Shape shape : shapes) {\n    shape.draw();\n}",
+    "options": [
+      "Drawing a shape is printed twice",
+      "Drawing a circle, then Drawing a square",
+      "Drawing a square, then Drawing a circle",
+      "The code does not compile because an array cannot contain different subclasses"
+    ],
+    "correctAnswer": 1,
+    "explanation": "A Shape reference can refer to objects of different subclasses. Each call to draw() invokes the overridden method for the actual object stored in that array element."
+  },
+  {
+    "id": 317,
+    "category": "Object-Oriented Programming",
+    "topic": "Abstraction",
+    "difficulty": "INTERMEDIATE",
+    "question": "Which statement about abstract classes is true?",
+    "options": [
+      "An abstract class can never contain implemented methods",
+      "An abstract class can have constructors and instance fields",
+      "An abstract class must implement every interface method itself",
+      "An abstract class can be instantiated directly"
+    ],
+    "correctAnswer": 1,
+    "explanation": "Abstract classes can have constructors, fields, and concrete methods as well as abstract methods. They cannot be instantiated directly."
+  },
+  {
+    "id": 318,
+    "category": "Object-Oriented Programming",
+    "topic": "Interfaces",
+    "difficulty": "INTERMEDIATE",
+    "question": "Can a Java class implement more than one interface?",
+    "options": [
+      "No, only one interface is allowed",
+      "Yes, a class can implement multiple interfaces",
+      "Only if all interfaces have the same name",
+      "Only abstract classes can implement multiple interfaces"
+    ],
+    "correctAnswer": 1,
+    "explanation": "Java classes can implement multiple interfaces, allowing a class to satisfy multiple behavioral contracts."
+  },
+  {
+    "id": 319,
+    "category": "Object-Oriented Programming",
+    "topic": "Composition",
+    "difficulty": "INTERMEDIATE",
+    "question": "What is a key benefit of composition over a deep inheritance hierarchy?",
+    "options": [
+      "It always uses less memory",
+      "It can reduce coupling by assembling behavior from collaborating objects",
+      "It eliminates the need for constructors",
+      "It prevents objects from calling one another"
+    ],
+    "correctAnswer": 1,
+    "explanation": "Composition can make designs more flexible by delegating work to collaborators rather than relying on rigid inheritance relationships."
+  },
+  {
+    "id": 320,
+    "category": "Object-Oriented Programming",
+    "topic": "The Object Class",
+    "difficulty": "INTERMEDIATE",
+    "question": "If two objects are considered equal by their `equals()` method, what should generally also be true?",
+    "options": [
+      "Their hashCode() values are equal",
+      "Their memory addresses are equal",
+      "They must be the same object reference",
+      "Their toString() values must be identical"
+    ],
+    "correctAnswer": 0,
+    "explanation": "The equals/hashCode contract requires equal objects to have the same hash code. Unequal objects may still share a hash code."
+  },
+  {
+    "id": 321,
+    "category": "Object-Oriented Programming",
+    "topic": "Classes and Objects",
+    "difficulty": "ADVANCED",
+    "question": "What is printed when this code runs?\n\nclass Base {\n    static void show() {\n        System.out.println(\"Base\");\n    }\n}\n\nclass Child extends Base {\n    static void show() {\n        System.out.println(\"Child\");\n    }\n}\n\nBase value = new Child();\nvalue.show();",
+    "options": [
+      "Child",
+      "Base",
+      "Base followed by Child",
+      "The code does not compile because static methods cannot be hidden"
+    ],
+    "correctAnswer": 1,
+    "explanation": "Static methods are hidden, not overridden. The method invoked is selected using the reference type, which is Base, so Base.show() runs."
+  },
+  {
+    "id": 322,
+    "category": "Object-Oriented Programming",
+    "topic": "Encapsulation",
+    "difficulty": "ADVANCED",
+    "question": "What is printed when this code runs?\n\nimport java.util.ArrayList;\nimport java.util.List;\n\nclass Team {\n    private final List<String> members = new ArrayList<>();\n\n    public void addMember(String name) {\n        members.add(name);\n    }\n\n    public List<String> getMembers() {\n        return members;\n    }\n}\n\nTeam team = new Team();\nteam.addMember(\"Mikey\");\nteam.getMembers().add(\"Alex\");\n\nSystem.out.println(team.getMembers().size());",
+    "options": [
+      "0",
+      "1",
+      "2",
+      "The code does not compile because a final list cannot be modified"
+    ],
+    "correctAnswer": 2,
+    "explanation": "The final modifier prevents the members reference from being reassigned; it does not make the ArrayList immutable. The getter also exposes the mutable list, so both additions succeed and the size is 2."
+  },
+  {
+    "id": 323,
+    "category": "Object-Oriented Programming",
+    "topic": "Constructors",
+    "difficulty": "ADVANCED",
+    "question": "What is the output of this code?\n\nclass Parent {\n    Parent() {\n        System.out.println(\"Parent constructor\");\n    }\n}\n\nclass Child extends Parent {\n    Child() {\n        this(10);\n        System.out.println(\"Child no-arg constructor\");\n    }\n\n    Child(int value) {\n        System.out.println(\"Child parameterized constructor\");\n    }\n}\n\nChild child = new Child();",
+    "options": [
+      "Child no-arg constructor, Child parameterized constructor, Parent constructor",
+      "Parent constructor, Child parameterized constructor, Child no-arg constructor",
+      "Parent constructor, Child no-arg constructor, Child parameterized constructor",
+      "The code does not compile because this() and super() are both required"
+    ],
+    "correctAnswer": 1,
+    "explanation": "The no-argument Child constructor first delegates to Child(int) using this(10). That constructor implicitly invokes super(), so Parent runs first. Then the parameterized Child constructor body runs, followed by the remaining body of the no-argument constructor."
+  },
+  {
+    "id": 324,
+    "category": "Object-Oriented Programming",
+    "topic": "Inheritance",
+    "difficulty": "ADVANCED",
+    "question": "What is printed when this code runs?\n\nclass Animal {\n    Animal getAnimal() {\n        return new Animal();\n    }\n}\n\nclass Dog extends Animal {\n    @Override\n    Dog getAnimal() {\n        return new Dog();\n    }\n}\n\nAnimal animal = new Dog();\nAnimal result = animal.getAnimal();\n\nSystem.out.println(result.getClass().getSimpleName());",
+    "options": [
+      "Animal",
+      "Dog",
+      "Object",
+      "The code does not compile because the return types differ"
+    ],
+    "correctAnswer": 1,
+    "explanation": "Dog overrides getAnimal() with the covariant return type Dog, which is a subtype of Animal. Runtime dispatch calls Dog.getAnimal(), which returns a Dog."
+  },
+  {
+    "id": 325,
+    "category": "Object-Oriented Programming",
+    "topic": "Polymorphism",
+    "difficulty": "ADVANCED",
+    "question": "What is printed when this code runs?\n\nclass Animal { }\n\nclass Dog extends Animal {\n    void fetch() {\n        System.out.println(\"Fetching\");\n    }\n}\n\nAnimal animal = new Dog();\n\nif (animal instanceof Dog dog) {\n    dog.fetch();\n}",
+    "options": [
+      "Nothing is printed",
+      "Fetching",
+      "The code does not compile because animal is declared as Animal",
+      "The code throws ClassCastException"
+    ],
+    "correctAnswer": 1,
+    "explanation": "Pattern matching for instanceof checks whether animal refers to a Dog and, if so, creates the pattern variable dog with that type. Since the actual object is a Dog, dog.fetch() runs. This syntax is supported in modern Java, including Java 25."
+  },
+  {
+    "id": 326,
+    "category": "Object-Oriented Programming",
+    "topic": "Abstraction",
+    "difficulty": "ADVANCED",
+    "question": "A concrete class extends an abstract class that declares two abstract methods. What must the concrete subclass do?",
+    "options": [
+      "It may ignore both methods",
+      "It must implement both methods unless it is also declared abstract",
+      "It must declare both methods private",
+      "It must convert the abstract superclass into an interface"
+    ],
+    "correctAnswer": 1,
+    "explanation": "A concrete subclass must implement all inherited abstract methods that remain unimplemented. Otherwise, the subclass itself must be abstract."
+  },
+  {
+    "id": 327,
+    "category": "Object-Oriented Programming",
+    "topic": "Interfaces",
+    "difficulty": "ADVANCED",
+    "question": "A class implements two interfaces that provide the same default method signature. What must the class do to resolve the conflict?",
+    "options": [
+      "Nothing; Java picks the first interface alphabetically",
+      "Override the conflicting method or otherwise explicitly resolve the inherited default",
+      "Declare the class final",
+      "Change both interfaces to abstract classes"
+    ],
+    "correctAnswer": 1,
+    "explanation": "When unrelated interfaces provide conflicting default methods, the implementing class must resolve the conflict by overriding the method."
+  },
+  {
+    "id": 328,
+    "category": "Object-Oriented Programming",
+    "topic": "Composition",
+    "difficulty": "ADVANCED",
+    "question": "A `ReportService` receives a `MessageSender` interface through its constructor. Which design benefit does this most directly support?",
+    "options": [
+      "Tight coupling to one concrete sender",
+      "Dependency inversion and easier substitution of implementations",
+      "Making MessageSender a superclass",
+      "Preventing ReportService from being tested"
+    ],
+    "correctAnswer": 1,
+    "explanation": "Depending on an abstraction allows different MessageSender implementations to be supplied, reducing coupling and making testing and substitution easier."
+  },
+  {
+    "id": 329,
+    "category": "Object-Oriented Programming",
+    "topic": "The Object Class",
+    "difficulty": "ADVANCED",
+    "question": "A class overrides `equals()` but does not override `hashCode()`. What problem can occur when its objects are used as keys in a HashMap?",
+    "options": [
+      "HashMap will refuse to store the objects",
+      "Logically equal objects may have different hash codes and behave unexpectedly as keys",
+      "HashMap automatically generates a matching hashCode implementation",
+      "The code will always fail to compile"
+    ],
+    "correctAnswer": 1,
+    "explanation": "Hash-based collections rely on the equals/hashCode contract. If equal objects produce different hash codes, lookups and duplicate-key behavior can be incorrect."
+  },
+  {
+    "id": 330,
+    "category": "Object-Oriented Programming",
+    "topic": "OOP Design Principles",
+    "difficulty": "ADVANCED",
+    "question": "Which situation best illustrates the Single Responsibility Principle?",
+    "options": [
+      "One class handles database access, report formatting, and email delivery",
+      "A class has one focused reason to change, such as formatting a report",
+      "Every method in a class must have exactly one line",
+      "A class must contain only one field"
+    ],
+    "correctAnswer": 1,
+    "explanation": "The Single Responsibility Principle encourages a class to have one cohesive responsibility and therefore one primary reason to change."
+  }
+]

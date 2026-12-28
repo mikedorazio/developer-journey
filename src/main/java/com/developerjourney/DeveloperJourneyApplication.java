@@ -18,6 +18,14 @@ import com.developerjourney.ui.CategoryMenu;
 import com.developerjourney.ui.MainMenu;
 import com.developerjourney.ui.QuizRunner;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import java.util.LinkedHashMap;
+
+import com.developerjourney.model.Lesson;
+import com.developerjourney.repository.LessonRepository;
+import com.developerjourney.service.LearningCenterService;
+import com.developerjourney.ui.LearningCenterMenu;
+import com.developerjourney.ui.LessonSelectionMenu;
+import com.developerjourney.ui.LessonViewer;
 
 /**
  * Entry point for the Developer Journey learning application.
@@ -43,6 +51,16 @@ public class DeveloperJourneyApplication {
             MainMenu mainMenu = new MainMenu(scanner);
             CategoryMenu categoryMenu = new CategoryMenu(scanner);
 
+            LessonRepository lessonRepository = new LessonRepository(objectMapper);
+
+            LearningCenterService learningCenterService = new LearningCenterService(lessonRepository);
+
+            LearningCenterMenu learningCenterMenu = new LearningCenterMenu(scanner);
+
+            LessonSelectionMenu lessonSelectionMenu = new LessonSelectionMenu(scanner);
+
+            LessonViewer lessonViewer = new LessonViewer(scanner);
+
             QuizService quizService = new QuizService();
             QuizRunner quizRunner = new QuizRunner(scanner, quizService);
 
@@ -67,8 +85,13 @@ public class DeveloperJourneyApplication {
                         break;
 
                     case 2:
-                        System.out.println(
-                                "Object-Oriented Programming selected.");
+                        runCategoryQuiz(
+                                questionRepository,
+                                categoryMenu,
+                                quizRunner,
+                                incorrectQuestions,
+                                "/questions/object-oriented-programming.json",
+                                "Object-Oriented Programming");
                         break;
 
                     case 3:
@@ -91,6 +114,24 @@ public class DeveloperJourneyApplication {
                                 "SQL and Databases");
                         break;
 
+                    case 5:
+                        runLearningCenter(
+                                learningCenterService,
+                                learningCenterMenu,
+                                lessonSelectionMenu,
+                                lessonViewer);
+                        break;
+
+                    case 6:
+                        runCategoryQuiz(
+                                questionRepository,
+                                categoryMenu,
+                                quizRunner,
+                                incorrectQuestions,
+                                "/questions/java-se-25-certification.json",
+                                "Java SE 25 Certification Practice");
+                        break;
+
                     case 0:
                         System.out.println();
                         System.out.println(
@@ -102,6 +143,82 @@ public class DeveloperJourneyApplication {
                         System.out.println("Unexpected menu selection.");
                         break;
                 }
+            }
+        }
+    }
+
+    /**
+     * Runs the Learning Center navigation and lesson viewing experience.
+     *
+     * @param learningCenterService service used to retrieve lessons
+     * @param learningCenterMenu    menu used to select learning categories
+     * @param lessonSelectionMenu   menu used to select individual lessons
+     * @param lessonViewer          component used to display lesson content
+     */
+    private static void runLearningCenter(
+            LearningCenterService learningCenterService,
+            LearningCenterMenu learningCenterMenu,
+            LessonSelectionMenu lessonSelectionMenu,
+            LessonViewer lessonViewer) {
+
+        Map<String, String> lessonResources = new LinkedHashMap<>();
+
+        lessonResources.put(
+                "Java Fundamentals",
+                "/lessons/java/java-fundamentals.json");
+
+        List<String> categories = new ArrayList<>(lessonResources.keySet());
+
+        while (true) {
+
+            int categorySelection = learningCenterMenu.display(categories);
+
+            if (categorySelection == 0) {
+                return;
+            }
+
+            if (categorySelection < 0) {
+                continue;
+            }
+
+            String selectedCategory = categories.get(categorySelection - 1);
+
+            String resourcePath = lessonResources.get(selectedCategory);
+
+            try {
+
+                List<Lesson> lessons = learningCenterService.getLessonsByCategory(
+                        resourcePath,
+                        selectedCategory);
+
+                if (lessons.isEmpty()) {
+                    System.out.println(
+                            "No lessons are currently available.");
+                    continue;
+                }
+
+                while (true) {
+
+                    int lessonSelection = lessonSelectionMenu.display(lessons);
+
+                    if (lessonSelection == 0) {
+                        break;
+                    }
+
+                    if (lessonSelection < 0) {
+                        continue;
+                    }
+
+                    Lesson selectedLesson = lessons.get(lessonSelection - 1);
+
+                    lessonViewer.display(selectedLesson);
+                }
+
+            } catch (IOException exception) {
+
+                System.out.println(
+                        "Error loading lessons: "
+                                + exception.getMessage());
             }
         }
     }

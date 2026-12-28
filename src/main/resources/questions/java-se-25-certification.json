@@ -1,0 +1,197 @@
+[
+  {
+    "id": 401,
+    "category": "Java SE 25 Certification Practice",
+    "topic": "Date, Time, Text, Numeric and Boolean Values",
+    "difficulty": "BEGINNER",
+    "question": "Which statement correctly describes the difference between Period and Duration in the Java Date-Time API?",
+    "options": [
+      "Period represents date-based amounts such as days or months; Duration represents time-based amounts such as seconds or nanoseconds",
+      "Period can only represent seconds; Duration can only represent years",
+      "Period is mutable, while Duration is immutable",
+      "They are interchangeable and always produce the same results"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Period is date-based and stores years, months, and days. Duration is time-based and stores seconds and nanoseconds. This distinction matters because calendar months do not all contain the same number of days."
+  },
+  {
+    "id": 402,
+    "category": "Java SE 25 Certification Practice",
+    "topic": "Date, Time, Text, Numeric and Boolean Values",
+    "difficulty": "BEGINNER",
+    "question": "What is printed by this code?\n\nStringBuilder text = new StringBuilder(\"Java\");\ntext.append(\" SE\");\nSystem.out.println(text);",
+    "options": ["Java", "SE", "Java SE", "A compilation error"],
+    "correctAnswer": 2,
+    "explanation": "StringBuilder is mutable. append() changes the existing StringBuilder by adding the supplied text, so the printed value is Java SE."
+  },
+  {
+    "id": 403,
+    "category": "Java SE 25 Certification Practice",
+    "topic": "Program Flow Control",
+    "difficulty": "BEGINNER",
+    "question": "Which keyword is used inside a block-style switch expression to return a value from a case block?",
+    "options": ["break", "return", "yield", "continue"],
+    "correctAnswer": 2,
+    "explanation": "The yield statement supplies the value of a switch expression from a block-style case. A switch expression must produce a value for the selected case."
+  },
+  {
+    "id": 404,
+    "category": "Java SE 25 Certification Practice",
+    "topic": "Object-Oriented Principles",
+    "difficulty": "BEGINNER",
+    "question": "Given the record declaration `record Product(String name, int quantity) { }`, which accessor is generated for the name component?",
+    "options": ["getName()", "name()", "setName()", "productName()"],
+    "correctAnswer": 1,
+    "explanation": "Record component accessors use the component name. The generated accessor is name(), not the JavaBean-style getName()."
+  },
+  {
+    "id": 405,
+    "category": "Java SE 25 Certification Practice",
+    "topic": "Object-Oriented Principles",
+    "difficulty": "BEGINNER",
+    "question": "A class directly extending a sealed class must be declared using which modifier, unless it is itself sealed?",
+    "options": ["static", "final or non-sealed", "abstract only", "protected"],
+    "correctAnswer": 1,
+    "explanation": "Every direct permitted subclass of a sealed class must be declared final, sealed, or non-sealed. A final subclass closes that branch of the hierarchy; non-sealed reopens it."
+  },
+  {
+    "id": 406,
+    "category": "Java SE 25 Certification Practice",
+    "topic": "Exception Handling",
+    "difficulty": "INTERMEDIATE",
+    "question": "Which statement about checked exceptions is correct?",
+    "options": [
+      "They must be caught or declared by the calling method, unless handled earlier",
+      "They can never be thrown at runtime",
+      "They are all subclasses of RuntimeException",
+      "The compiler ignores them"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Checked exceptions are subject to Java's compile-time catch-or-declare rule. A method must catch them or declare them in its throws clause, unless an enclosing construct handles them."
+  },
+  {
+    "id": 407,
+    "category": "Java SE 25 Certification Practice",
+    "topic": "Arrays and Collections",
+    "difficulty": "INTERMEDIATE",
+    "question": "What happens when this code attempts to add an element?\n\nList<String> names = List.of(\"Ava\", \"Noah\");\nnames.add(\"Mia\");",
+    "options": [
+      "The list grows and contains three elements",
+      "The new value replaces Noah",
+      "An UnsupportedOperationException is thrown at runtime",
+      "The code does not compile"
+    ],
+    "correctAnswer": 2,
+    "explanation": "List.of() creates an unmodifiable list. The add() call is permitted by the List interface at compile time, but attempting the mutation throws UnsupportedOperationException at runtime."
+  },
+  {
+    "id": 408,
+    "category": "Java SE 25 Certification Practice",
+    "topic": "Streams and Lambda Expressions",
+    "difficulty": "INTERMEDIATE",
+    "question": "Which Collectors method is designed to group stream elements by a classification function?",
+    "options": ["partitioningBy()", "groupingBy()", "mapping()", "joining()"],
+    "correctAnswer": 1,
+    "explanation": "Collectors.groupingBy() groups elements according to a classifier function and produces a Map whose keys represent the classification values."
+  },
+  {
+    "id": 409,
+    "category": "Java SE 25 Certification Practice",
+    "topic": "Multithreading",
+    "difficulty": "INTERMEDIATE",
+    "question": "What is the purpose of `Executors.newVirtualThreadPerTaskExecutor()`?",
+    "options": [
+      "It reuses one platform thread for every submitted task",
+      "It creates an executor that starts a new virtual thread for each task",
+      "It runs all tasks sequentially on the main thread",
+      "It creates a fixed pool of exactly one thousand virtual threads"
+    ],
+    "correctAnswer": 1,
+    "explanation": "The executor returned by newVirtualThreadPerTaskExecutor() starts a new virtual thread for each submitted task. It is useful for workloads with many concurrent tasks, especially those that spend time waiting."
+  },
+  {
+    "id": 410,
+    "category": "Java SE 25 Certification Practice",
+    "topic": "Input and Output",
+    "difficulty": "INTERMEDIATE",
+    "question": "Why should a stream returned by `Files.walk(path)` generally be used with try-with-resources?",
+    "options": [
+      "It must be closed to release resources associated with directory traversal",
+      "It cannot be iterated more than once",
+      "It automatically deletes the directory when closed",
+      "It is always backed by a network connection"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Files.walk() returns a Stream that may hold open directory resources. Closing it, preferably with try-with-resources, ensures those resources are released."
+  },
+  {
+    "id": 411,
+    "category": "Java SE 25 Certification Practice",
+    "topic": "Date, Time, Text, Numeric and Boolean Values",
+    "difficulty": "ADVANCED",
+    "question": "What is printed by this code?\n\nLocalDate date = LocalDate.of(2025, 1, 31);\nSystem.out.println(date.plusMonths(1));",
+    "options": ["2025-02-28", "2025-03-03", "2025-02-31", "A DateTimeException"],
+    "correctAnswer": 0,
+    "explanation": "Adding one month adjusts the day to the last valid day in the target month when necessary. February 2025 has 28 days, so the result is 2025-02-28."
+  },
+  {
+    "id": 412,
+    "category": "Java SE 25 Certification Practice",
+    "topic": "Object-Oriented Principles",
+    "difficulty": "ADVANCED",
+    "question": "Which statement about a constructor in Java 25 is correct?",
+    "options": [
+      "A constructor may contain statements before an explicit super(...) call, subject to early-construction restrictions",
+      "An explicit super(...) call may appear anywhere in the constructor",
+      "A constructor may call this(...) and super(...) in the same constructor",
+      "A constructor can never execute validation before invoking its superclass constructor"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Flexible constructor bodies allow a restricted prologue before an explicit this(...) or super(...) invocation. The prologue cannot use the not-yet-constructed current instance in ways prohibited by the early-construction rules."
+  },
+  {
+    "id": 413,
+    "category": "Java SE 25 Certification Practice",
+    "topic": "Streams and Lambda Expressions",
+    "difficulty": "ADVANCED",
+    "question": "What does `stream.gather(Gatherers.windowFixed(2))` produce for a stream containing the values 1, 2, 3, 4, 5?",
+    "options": [
+      "A stream of overlapping windows: [1, 2], [2, 3], [3, 4], [4, 5]",
+      "A stream of fixed-size groups: [1, 2], [3, 4], [5]",
+      "A single list containing all five values",
+      "A stream containing only [1, 2] and discarding the remaining values"
+    ],
+    "correctAnswer": 1,
+    "explanation": "Gatherers.windowFixed(2) groups elements into non-overlapping windows of up to two elements. The final window may contain fewer than two elements."
+  },
+  {
+    "id": 414,
+    "category": "Java SE 25 Certification Practice",
+    "topic": "Multithreading",
+    "difficulty": "ADVANCED",
+    "question": "Why does declaring an integer field `volatile` not make `count++` an atomic operation?",
+    "options": [
+      "Because volatile fields cannot be incremented",
+      "Because increment consists of a read, an addition, and a write that can interleave with another thread",
+      "Because volatile only works with String fields",
+      "Because volatile prevents a thread from seeing the latest value"
+    ],
+    "correctAnswer": 1,
+    "explanation": "volatile provides visibility and ordering guarantees, but count++ is a compound read-modify-write operation. Multiple threads can interleave those steps; use synchronization or an atomic class such as AtomicInteger when atomic increments are required."
+  },
+  {
+    "id": 415,
+    "category": "Java SE 25 Certification Practice",
+    "topic": "Localization",
+    "difficulty": "ADVANCED",
+    "question": "Which approach is appropriate when formatting a number as currency for a specific locale?",
+    "options": [
+      "Use NumberFormat.getCurrencyInstance(locale)",
+      "Use Integer.toString(locale)",
+      "Use StringBuilder.setLocale(locale)",
+      "Use LocalDate.formatCurrency(locale)"
+    ],
+    "correctAnswer": 0,
+    "explanation": "NumberFormat.getCurrencyInstance(Locale) returns a formatter configured for currency conventions associated with the supplied locale, including currency placement and formatting conventions."
+  }
+]
