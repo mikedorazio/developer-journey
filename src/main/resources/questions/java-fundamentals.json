@@ -1048,5 +1048,456 @@
     ],
     "correctAnswer": 2,
     "explanation": "An immutable class prevents its observable state from changing after construction. Common techniques include private final fields, no setters, defensive copies of mutable inputs and outputs, and preventing subclasses from changing behavior."
+  },
+  {
+    "id": 71,
+    "category": "Java Fundamentals",
+    "topic": "Variable Scope",
+    "difficulty": "BEGINNER",
+    "question": "What is the scope of a local variable declared inside a method?",
+    "options": [
+      "The entire application",
+      "The class and all its subclasses",
+      "The block in which it is declared",
+      "Every method in the class"
+    ],
+    "correctAnswer": 2,
+    "explanation": "A local variable is accessible only within the block in which it is declared and any nested blocks inside that block."
+  },
+  {
+    "id": 72,
+    "category": "Java Fundamentals",
+    "topic": "Default Values",
+    "difficulty": "BEGINNER",
+    "question": "What is the default value of an instance variable of type boolean when no value is explicitly assigned?",
+    "options": [
+      "true",
+      "false",
+      "null",
+      "0"
+    ],
+    "correctAnswer": 1,
+    "explanation": "Instance fields of primitive boolean type receive the default value false. Local variables do not receive automatic default values and must be initialized before use."
+  },
+  {
+    "id": 73,
+    "category": "Java Fundamentals",
+    "topic": "Variable Scope",
+    "difficulty": "BEGINNER",
+    "question": "What happens when a local variable is declared inside an if block?",
+    "options": [
+      "It can be accessed anywhere in the class.",
+      "It can be accessed only inside the if block where it is declared.",
+      "It automatically becomes static.",
+      "It is accessible from every method in the class."
+    ],
+    "correctAnswer": 1,
+    "explanation": "A variable declared inside a block has block scope. Code outside that block cannot directly access the variable."
+  },
+  {
+    "id": 74,
+    "category": "Java Fundamentals",
+    "topic": "Arrays",
+    "difficulty": "BEGINNER",
+    "question": "What is printed? int[] numbers = {10, 20, 30}; System.out.println(numbers[1]);",
+    "options": [
+      "10",
+      "20",
+      "30",
+      "1"
+    ],
+    "correctAnswer": 1,
+    "explanation": "Java arrays use zero-based indexing. Index 0 contains 10, index 1 contains 20, and index 2 contains 30."
+  },
+  {
+    "id": 75,
+    "category": "Java Fundamentals",
+    "topic": "Constructors",
+    "difficulty": "BEGINNER",
+    "question": "Which statement about a constructor is correct?",
+    "options": [
+      "A constructor must have a return type of void.",
+      "A constructor has the same name as its class.",
+      "A constructor must always be private.",
+      "A constructor can only be called from a static method."
+    ],
+    "correctAnswer": 1,
+    "explanation": "A constructor has the same name as its class and does not declare a return type, not even void. It is invoked when an object is created."
+  },
+  {
+    "id": 76,
+    "category": "Java Fundamentals",
+    "topic": "Methods",
+    "difficulty": "BEGINNER",
+    "question": "What is printed? static int multiply(int a, int b) { return a * b; } System.out.println(multiply(3, 4));",
+    "options": [
+      "7",
+      "12",
+      "34",
+      "A compilation error"
+    ],
+    "correctAnswer": 1,
+    "explanation": "The method receives 3 and 4, multiplies them, and returns 12. The println statement displays the returned value."
+  },
+  {
+    "id": 77,
+    "category": "Java Fundamentals",
+    "topic": "String Methods",
+    "difficulty": "BEGINNER",
+    "question": "What does the String trim() method return?",
+    "options": [
+      "A String with leading and trailing whitespace removed.",
+      "A String with all spaces removed.",
+      "A String converted to lowercase.",
+      "A String with every character reversed."
+    ],
+    "correctAnswer": 0,
+    "explanation": "The trim() method removes leading and trailing characters whose code points are less than or equal to U+0020. It does not remove whitespace between words. The strip() method provides broader Unicode whitespace handling."
+  },
+  {
+    "id": 78,
+    "category": "Java Fundamentals",
+    "topic": "Control Flow",
+    "difficulty": "BEGINNER",
+    "question": "What is printed? int score = 75; if (score >= 90) { System.out.println(\"A\"); } else if (score >= 70) { System.out.println(\"B\"); } else { System.out.println(\"C\"); }",
+    "options": [
+      "A",
+      "B",
+      "C",
+      "Nothing"
+    ],
+    "correctAnswer": 1,
+    "explanation": "The first condition is false because 75 is less than 90. The second condition is true because 75 is at least 70, so B is printed."
+  },
+  {
+    "id": 79,
+    "category": "Java Fundamentals",
+    "topic": "Arrays",
+    "difficulty": "BEGINNER",
+    "question": "Which statement correctly creates an array that can hold five integers?",
+    "options": [
+      "int numbers = new int[5];",
+      "int[] numbers = new int[5];",
+      "int numbers[] = 5;",
+      "array<int> numbers = 5;"
+    ],
+    "correctAnswer": 1,
+    "explanation": "The declaration int[] numbers = new int[5] creates an integer array containing five elements. Each element initially has the default value 0."
+  },
+  {
+    "id": 80,
+    "category": "Java Fundamentals",
+    "topic": "Methods",
+    "difficulty": "BEGINNER",
+    "question": "What is the difference between a method parameter and a method argument?",
+    "options": [
+      "They are two names for the same thing.",
+      "A parameter is declared in the method definition; an argument is supplied when the method is called.",
+      "A parameter is always a return value.",
+      "An argument must always be a String."
+    ],
+    "correctAnswer": 1,
+    "explanation": "Parameters are variables declared in a method's signature. Arguments are the actual values or expressions passed to the method when it is invoked."
+  },
+  {
+    "id": 81,
+    "category": "Java Fundamentals",
+    "topic": "Constructors",
+    "difficulty": "INTERMEDIATE",
+    "question": "What happens if a class declares a constructor that accepts an int parameter but does not declare a no-argument constructor?",
+    "options": [
+      "Java automatically creates a no-argument constructor.",
+      "The class cannot be instantiated at all.",
+      "Java does not automatically provide a no-argument constructor.",
+      "The parameterized constructor is ignored."
+    ],
+    "correctAnswer": 2,
+    "explanation": "The compiler provides a default no-argument constructor only when the class declares no constructors. Once a constructor is explicitly declared, no default constructor is automatically generated."
+  },
+  {
+    "id": 82,
+    "category": "Java Fundamentals",
+    "topic": "Constructors",
+    "difficulty": "INTERMEDIATE",
+    "question": "What does this() do when used inside a Java constructor?",
+    "options": [
+      "Calls a constructor in the superclass.",
+      "Calls another constructor in the same class.",
+      "Creates a new instance of the superclass.",
+      "Calls a static method."
+    ],
+    "correctAnswer": 1,
+    "explanation": "The this(...) constructor invocation delegates to another constructor in the same class. It can help constructors share initialization logic."
+  },
+  {
+    "id": 83,
+    "category": "Java Fundamentals",
+    "topic": "Static Members",
+    "difficulty": "INTERMEDIATE",
+    "question": "What happens when a static method attempts to directly access a non-static instance variable?",
+    "options": [
+      "The instance variable is automatically initialized.",
+      "The code does not compile because there is no specific instance available.",
+      "The JVM creates an object automatically.",
+      "The variable becomes static."
+    ],
+    "correctAnswer": 1,
+    "explanation": "A static method belongs to the class and does not have an implicit this reference. It must access an instance field through an explicitly supplied object reference."
+  },
+  {
+    "id": 84,
+    "category": "Java Fundamentals",
+    "topic": "Object References",
+    "difficulty": "INTERMEDIATE",
+    "question": "What is printed? StringBuilder first = new StringBuilder(\"Java\"); StringBuilder second = first; second.append(\" 25\"); System.out.println(first);",
+    "options": [
+      "Java",
+      "Java 25",
+      "25",
+      "null"
+    ],
+    "correctAnswer": 1,
+    "explanation": "Both variables refer to the same StringBuilder object. Appending through second changes the shared object, so printing first displays Java 25."
+  },
+  {
+    "id": 85,
+    "category": "Java Fundamentals",
+    "topic": "Object References",
+    "difficulty": "INTERMEDIATE",
+    "question": "What does assigning one object reference variable to another do?",
+    "options": [
+      "It always creates a completely independent copy of the object.",
+      "It copies the reference, so both variables can refer to the same object.",
+      "It converts the object into a primitive value.",
+      "It automatically calls clone()."
+    ],
+    "correctAnswer": 1,
+    "explanation": "Java passes and assigns object references by value. Assigning one reference to another copies the reference value, not the object itself."
+  },
+  {
+    "id": 86,
+    "category": "Java Fundamentals",
+    "topic": "Packages and Imports",
+    "difficulty": "INTERMEDIATE",
+    "question": "What is the purpose of a package declaration in a Java source file?",
+    "options": [
+      "To identify the package to which the declared types belong.",
+      "To execute the main method.",
+      "To create an instance of the class.",
+      "To import every class from the JDK."
+    ],
+    "correctAnswer": 0,
+    "explanation": "A package declaration identifies the package containing the types declared in the source file. It helps organize code and control package-level access."
+  },
+  {
+    "id": 87,
+    "category": "Java Fundamentals",
+    "topic": "Packages and Imports",
+    "difficulty": "INTERMEDIATE",
+    "question": "Which statement about import declarations is correct?",
+    "options": [
+      "An import statement copies another class into the current source file.",
+      "An import statement allows a type to be referenced using its simple name when accessible.",
+      "An import statement creates an object.",
+      "An import statement automatically makes a private class public."
+    ],
+    "correctAnswer": 1,
+    "explanation": "An import declaration allows source code to refer to an accessible type by its simple name rather than using its fully qualified name. It does not copy or change the imported type."
+  },
+  {
+    "id": 88,
+    "category": "Java Fundamentals",
+    "topic": "Collections",
+    "difficulty": "INTERMEDIATE",
+    "question": "What happens when this code executes? List<String> names = new ArrayList<>(); names.add(\"Ava\"); names.add(\"Noah\"); names.remove(0); System.out.println(names.size());",
+    "options": [
+      "0",
+      "1",
+      "2",
+      "A compilation error"
+    ],
+    "correctAnswer": 1,
+    "explanation": "The list initially contains two elements. remove(0) removes the element at index zero, leaving one element."
+  },
+  {
+    "id": 89,
+    "category": "Java Fundamentals",
+    "topic": "Collections",
+    "difficulty": "INTERMEDIATE",
+    "question": "Which statement about the List.of() method is correct?",
+    "options": [
+      "It creates a mutable ArrayList.",
+      "It creates an unmodifiable list.",
+      "It creates a list that automatically sorts its elements.",
+      "It creates a list that permits null elements."
+    ],
+    "correctAnswer": 1,
+    "explanation": "List.of() creates an unmodifiable list. Attempts to add, remove, or replace elements result in UnsupportedOperationException. It also rejects null elements."
+  },
+  {
+    "id": 90,
+    "category": "Java Fundamentals",
+    "topic": "Exception Handling",
+    "difficulty": "INTERMEDIATE",
+    "question": "What is the difference between throw and throws in Java?",
+    "options": [
+      "throw declares an exception in a method signature; throws creates an exception object.",
+      "throw explicitly throws an exception; throws declares exceptions that a method may propagate.",
+      "They are interchangeable keywords.",
+      "throws is only used inside catch blocks."
+    ],
+    "correctAnswer": 1,
+    "explanation": "The throw statement explicitly throws a Throwable object. The throws clause appears in a method or constructor declaration to identify exception types that may be propagated to the caller."
+  },
+  {
+    "id": 91,
+    "category": "Java Fundamentals",
+    "topic": "Object Equality",
+    "difficulty": "ADVANCED",
+    "question": "If a class overrides equals(), which additional method should it generally override to maintain the Java equals/hashCode contract?",
+    "options": [
+      "toString()",
+      "clone()",
+      "hashCode()",
+      "finalize()"
+    ],
+    "correctAnswer": 2,
+    "explanation": "If two objects are equal according to equals(), they must return the same hash code. Overriding equals() without a consistent hashCode() implementation can cause problems in hash-based collections."
+  },
+  {
+    "id": 92,
+    "category": "Java Fundamentals",
+    "topic": "Object Equality",
+    "difficulty": "ADVANCED",
+    "question": "What is printed? Integer first = 100; Integer second = 100; System.out.println(first == second);",
+    "options": [
+      "true",
+      "false",
+      "100",
+      "A compilation error"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Java guarantees that boxing conversions of constant int values from -128 through 127 produce identical Integer references for the same value. Therefore, these references compare equal using ==. This should not be generalized to arbitrary Integer values."
+  },
+  {
+    "id": 93,
+    "category": "Java Fundamentals",
+    "topic": "Collection Iteration",
+    "difficulty": "ADVANCED",
+    "question": "What can happen when an ArrayList is structurally modified directly while it is being traversed with an enhanced for loop?",
+    "options": [
+      "The list is automatically sorted.",
+      "A ConcurrentModificationException may be thrown.",
+      "The loop always skips the modified element without error.",
+      "The list automatically becomes thread-safe."
+    ],
+    "correctAnswer": 1,
+    "explanation": "ArrayList iterators are generally fail-fast. Structural modifications made directly to the list during iteration can cause ConcurrentModificationException. Iterator.remove() is the supported removal approach during iterator traversal."
+  },
+  {
+    "id": 94,
+    "category": "Java Fundamentals",
+    "topic": "Exception Handling",
+    "difficulty": "ADVANCED",
+    "question": "What is printed? try { System.out.println(\"A\"); return; } finally { System.out.println(\"B\"); }",
+    "options": [
+      "A only",
+      "B only",
+      "A followed by B",
+      "B followed by A"
+    ],
+    "correctAnswer": 2,
+    "explanation": "The try block prints A and begins returning. Before the method actually completes its return, the finally block executes and prints B."
+  },
+  {
+    "id": 95,
+    "category": "Java Fundamentals",
+    "topic": "Array Operations",
+    "difficulty": "ADVANCED",
+    "question": "What is printed? int[] values = {1, 2, 3}; int[] copy = values; copy[0] = 9; System.out.println(values[0]);",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "9"
+    ],
+    "correctAnswer": 3,
+    "explanation": "Assigning values to copy copies the array reference, not the array contents. Both variables refer to the same array, so changing copy[0] also changes what values[0] refers to."
+  },
+  {
+    "id": 96,
+    "category": "Java Fundamentals",
+    "topic": "Numeric Conversions",
+    "difficulty": "ADVANCED",
+    "question": "What is printed? byte value = 10; value += 5; System.out.println(value);",
+    "options": [
+      "10",
+      "15",
+      "A compilation error",
+      "15.0"
+    ],
+    "correctAnswer": 1,
+    "explanation": "Compound assignment operators perform an implicit cast back to the variable's type. The expression value += 5 is effectively value = (byte) (value + 5), so the result is 15."
+  },
+  {
+    "id": 97,
+    "category": "Java Fundamentals",
+    "topic": "Method Resolution",
+    "difficulty": "ADVANCED",
+    "question": "Which statement about method overloading is correct?",
+    "options": [
+      "The compiler selects an overloaded method based on the runtime type of the object.",
+      "The compiler selects an overloaded method based on the declared argument types and applicable overload rules.",
+      "Overloaded methods must have different return types only.",
+      "Overloaded methods must be declared in different classes."
+    ],
+    "correctAnswer": 1,
+    "explanation": "Overload resolution occurs at compile time. The compiler considers the argument expressions' compile-time types and the applicable method invocation rules to select an overload."
+  },
+  {
+    "id": 98,
+    "category": "Java Fundamentals",
+    "topic": "Immutability and Defensive Copying",
+    "difficulty": "ADVANCED",
+    "question": "A class stores a mutable Date object passed into its constructor. Which approach best protects the class from external changes to that Date?",
+    "options": [
+      "Store the supplied reference directly and make the field public.",
+      "Create a defensive copy of the Date in the constructor and return a defensive copy from the getter.",
+      "Declare the Date field static.",
+      "Use a final reference without copying the Date."
+    ],
+    "correctAnswer": 1,
+    "explanation": "A final reference prevents reassignment of the field but does not make the referenced Date immutable. Defensive copies on input and output prevent callers from modifying the class's internal Date state."
+  },
+  {
+    "id": 99,
+    "category": "Java Fundamentals",
+    "topic": "Stream API",
+    "difficulty": "ADVANCED",
+    "question": "What happens when a stream is reused after a terminal operation has already been executed?",
+    "options": [
+      "The stream automatically resets.",
+      "The stream can always be reused if it contains objects.",
+      "An IllegalStateException is generally thrown when reuse is detected.",
+      "The stream is converted into a collection."
+    ],
+    "correctAnswer": 2,
+    "explanation": "A stream is intended to be consumed once. After a terminal operation, attempting to reuse the same stream generally causes IllegalStateException."
+  },
+  {
+    "id": 100,
+    "category": "Java Fundamentals",
+    "topic": "Code Reading",
+    "difficulty": "ADVANCED",
+    "question": "What is printed? int x = 5; int y = x++ + ++x; System.out.println(x + \" \" + y);",
+    "options": [
+      "6 11",
+      "7 12",
+      "7 11",
+      "6 12"
+    ],
+    "correctAnswer": 1,
+    "explanation": "The post-increment x++ contributes 5 and then changes x to 6. The pre-increment ++x changes x to 7 before contributing 7. The sum is 12, and the final value of x is 7."
   }
+
 ]

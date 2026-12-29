@@ -970,7 +970,258 @@
     "options": ["To store compiled Java classes.", "To support locale-specific resources such as translated messages.", "To manage database connections.", "To format only numeric values."],
     "correctAnswer": 1,
     "explanation": "ResourceBundle provides locale-specific resources, commonly translated messages. Java can select an appropriate bundle based on the requested Locale and its fallback rules."
+  },
+  {
+    "id": 476,
+    "category": "Java SE 25 Certification Practice",
+    "topic": "Primitive Types and Wrapper Classes",
+    "difficulty": "BEGINNER",
+    "question": "What is printed? Integer value = null; System.out.println(value == null);",
+    "options": ["true", "false", "0", "A NullPointerException"],
+    "correctAnswer": 0,
+    "explanation": "Comparing a wrapper reference with null using == does not trigger unboxing. The reference is null, so the comparison evaluates to true."
+  },
+  {
+    "id": 477,
+    "category": "Java SE 25 Certification Practice",
+    "topic": "Primitive Types and Wrapper Classes",
+    "difficulty": "INTERMEDIATE",
+    "question": "What happens when this code executes? Integer value = null; int number = value;",
+    "options": ["number becomes 0.", "number becomes null.", "A NullPointerException is thrown during unboxing.", "The code does not compile."],
+    "correctAnswer": 2,
+    "explanation": "Assigning an Integer reference to an int requires unboxing. Attempting to unbox null throws a NullPointerException."
+  },
+  {
+    "id": 478,
+    "category": "Java SE 25 Certification Practice",
+    "topic": "Numeric Operations and Math API",
+    "difficulty": "INTERMEDIATE",
+    "question": "What is the result of Math.round(2.5)?",
+    "options": ["2", "3", "2.5", "A compilation error"],
+    "correctAnswer": 1,
+    "explanation": "Math.round(double) returns a long and rounds to the nearest integer using floor(value + 0.5). Therefore, Math.round(2.5) returns 3."
+  },
+  {
+    "id": 479,
+    "category": "Java SE 25 Certification Practice",
+    "topic": "Numeric Operations and Math API",
+    "difficulty": "ADVANCED",
+    "question": "What is printed? int result = Math.floorMod(-10, 3); System.out.println(result);",
+    "options": ["-1", "1", "-3", "2"],
+    "correctAnswer": 3,
+    "explanation": "Math.floorMod uses floor division semantics. With a positive divisor, the result has the same sign as the divisor. floorMod(-10, 3) is 2? Wait: -10 = (-4 * 3) + 2, so the result is 2."
+  },
+  {
+    "id": 480,
+    "category": "Java SE 25 Certification Practice",
+    "topic": "Text and String Manipulation",
+    "difficulty": "BEGINNER",
+    "question": "Which statement correctly describes a Java text block?",
+    "options": ["It must contain only one line.", "It is a String literal delimited by three double-quote characters.", "It creates a mutable String.", "It can contain no newline characters."],
+    "correctAnswer": 1,
+    "explanation": "Text blocks use three double-quote delimiters and provide a convenient way to represent multi-line String content. The resulting String is immutable."
+  },
+  {
+    "id": 481,
+    "category": "Java SE 25 Certification Practice",
+    "topic": "Boolean Expressions and Operators",
+    "difficulty": "INTERMEDIATE",
+    "question": "What is printed? int x = 0; boolean result = false && (++x > 0); System.out.println(x);",
+    "options": ["0", "1", "true", "A compilation error"],
+    "correctAnswer": 0,
+    "explanation": "The && operator uses short-circuit evaluation. Since the left operand is false, the right operand is not evaluated and x remains 0."
+  },
+  {
+    "id": 482,
+    "category": "Java SE 25 Certification Practice",
+    "topic": "Program Flow Control",
+    "difficulty": "BEGINNER",
+    "question": "How many times does the loop execute? for (int i = 0; i < 5; i++) { if (i == 2) continue; System.out.println(i); }",
+    "options": ["3", "4", "5", "2"],
+    "correctAnswer": 2,
+    "explanation": "The loop iterates five times, with i ranging from 0 through 4. The continue statement skips the print operation when i equals 2, but it does not terminate the loop."
+  },
+  {
+    "id": 483,
+    "category": "Java SE 25 Certification Practice",
+    "topic": "Program Flow Control",
+    "difficulty": "INTERMEDIATE",
+    "question": "Which statement about a switch expression using arrow labels is correct?",
+    "options": ["Execution automatically falls through to the next case.", "Every case must use break.", "An arrow rule does not fall through into the next case.", "Arrow labels can only be used with String values."],
+    "correctAnswer": 2,
+    "explanation": "Arrow-style switch rules do not fall through. A matching rule executes its expression, block, or throw statement without continuing into the next rule."
+  },
+  {
+    "id": 484,
+    "category": "Java SE 25 Certification Practice",
+    "topic": "Exception Handling",
+    "difficulty": "BEGINNER",
+    "question": "Which of the following is an unchecked exception?",
+    "options": ["IOException", "SQLException", "FileNotFoundException", "IllegalArgumentException"],
+    "correctAnswer": 3,
+    "explanation": "IllegalArgumentException extends RuntimeException and is unchecked. The other listed exceptions are checked exceptions."
+  },
+  {
+    "id": 485,
+    "category": "Java SE 25 Certification Practice",
+    "topic": "Exception Handling",
+    "difficulty": "INTERMEDIATE",
+    "question": "Which statement about a multi-catch block is correct?",
+    "options": ["The caught exception variable can be reassigned freely.", "A multi-catch can catch unrelated exception types in one catch block.", "A multi-catch can list both an exception type and its subclass.", "A multi-catch is only available for unchecked exceptions."],
+    "correctAnswer": 1,
+    "explanation": "A multi-catch allows multiple unrelated exception types to be handled by one catch block. A type and its subtype cannot both appear in the same multi-catch alternatives."
+  },
+  {
+    "id": 486,
+    "category": "Java SE 25 Certification Practice",
+    "topic": "Exception Handling",
+    "difficulty": "ADVANCED",
+    "question": "A try block throws an IOException. Its finally block also throws an IllegalStateException. What happens when the statement is executed without additional handling?",
+    "options": ["The IOException is propagated and the IllegalStateException is discarded.", "The IllegalStateException from finally is propagated, replacing the original IOException.", "Both exceptions are automatically propagated as separate exceptions.", "The JVM suppresses both exceptions."],
+    "correctAnswer": 1,
+    "explanation": "An exception thrown from finally can replace an exception already being propagated from the try block. This is different from try-with-resources, which records close failures as suppressed exceptions when another exception is already in flight."
+  },
+  {
+    "id": 487,
+    "category": "Java SE 25 Certification Practice",
+    "topic": "Arrays and Collections",
+    "difficulty": "BEGINNER",
+    "question": "Which statement about a Java array is correct?",
+    "options": ["Its length can change after creation.", "Its length is fixed after creation.", "It can only contain primitive values.", "It automatically sorts its elements."],
+    "correctAnswer": 1,
+    "explanation": "An array has a fixed length established when it is created. Its elements can be updated, but its length cannot change."
+  },
+  {
+    "id": 488,
+    "category": "Java SE 25 Certification Practice",
+    "topic": "Arrays and Collections",
+    "difficulty": "INTERMEDIATE",
+    "question": "Which collection type does not permit duplicate elements?",
+    "options": ["List", "Set", "ArrayList", "LinkedList"],
+    "correctAnswer": 1,
+    "explanation": "The Set interface models a collection that does not contain duplicate elements. List implementations such as ArrayList and LinkedList permit duplicates."
+  },
+  {
+    "id": 489,
+    "category": "Java SE 25 Certification Practice",
+    "topic": "Maps and Collections",
+    "difficulty": "INTERMEDIATE",
+    "question": "What happens when a HashMap receives a second put() call using a key that is equal to an existing key?",
+    "options": ["The map stores both entries.", "The second insertion is ignored.", "The existing value associated with that key is replaced.", "A duplicate-key exception is thrown."],
+    "correctAnswer": 2,
+    "explanation": "A Map cannot contain duplicate keys according to its equality semantics. Putting a value with an equal key replaces the previous value and returns the previous value."
+  },
+  {
+    "id": 490,
+    "category": "Java SE 25 Certification Practice",
+    "topic": "Maps and Collections",
+    "difficulty": "ADVANCED",
+    "question": "Which statement about TreeMap is correct?",
+    "options": ["It preserves insertion order.", "It sorts keys according to their natural ordering or a supplied Comparator.", "It permits duplicate keys.", "It uses hashing as its primary ordering mechanism."],
+    "correctAnswer": 1,
+    "explanation": "TreeMap maintains its entries in sorted key order. It uses natural ordering or a Comparator supplied when the map is created."
+  },
+  {
+    "id": 491,
+    "category": "Java SE 25 Certification Practice",
+    "topic": "Streams and Lambdas",
+    "difficulty": "INTERMEDIATE",
+    "question": "Which collector divides stream elements into two groups based on a Predicate?",
+    "options": ["groupingBy()", "partitioningBy()", "joining()", "mapping()"],
+    "correctAnswer": 1,
+    "explanation": "Collectors.partitioningBy divides elements into two groups based on a Predicate and returns a Map with Boolean keys: true and false."
+  },
+  {
+    "id": 492,
+    "category": "Java SE 25 Certification Practice",
+    "topic": "Streams and Lambdas",
+    "difficulty": "ADVANCED",
+    "question": "Which statement about parallel stream reduction is correct?",
+    "options": ["The accumulator and combiner must always be identical objects.", "The reduction operation must satisfy appropriate associativity requirements for correct parallel combination.", "Parallel streams always preserve encounter order.", "The identity value is never used in parallel processing."],
+    "correctAnswer": 1,
+    "explanation": "Parallel reduction divides work into multiple tasks and combines partial results. The reduction must obey the required identity and associativity rules so that different groupings produce equivalent results."
+  },
+  {
+    "id": 493,
+    "category": "Java SE 25 Certification Practice",
+    "topic": "Streams and Lambdas",
+    "difficulty": "INTERMEDIATE",
+    "question": "What does Stream.concat(stream1, stream2) do?",
+    "options": ["Sorts both streams and merges them.", "Creates a stream containing the elements of the first stream followed by the second.", "Removes duplicate elements from both streams.", "Converts both streams into parallel streams."],
+    "correctAnswer": 1,
+    "explanation": "Stream.concat creates a stream that contains the elements of the first stream followed by the elements of the second stream. It does not automatically remove duplicates or sort elements."
+  },
+  {
+    "id": 494,
+    "category": "Java SE 25 Certification Practice",
+    "topic": "Modules and Packaging",
+    "difficulty": "INTERMEDIATE",
+    "question": "What does the Java 25 declaration import module java.base; accomplish?",
+    "options": ["It declares that the current class belongs to java.base.", "It imports the public types from packages exported by the java.base module.", "It adds java.base to the module path.", "It exports all packages in the current module."],
+    "correctAnswer": 1,
+    "explanation": "A module import declaration imports accessible public types from packages exported by the specified module. It does not change module dependencies or package exports."
+  },
+  {
+    "id": 495,
+    "category": "Java SE 25 Certification Practice",
+    "topic": "Modules and Packaging",
+    "difficulty": "ADVANCED",
+    "question": "What is an automatic module?",
+    "options": ["A module that is always part of the java.base module.", "A JAR placed on the module path that does not contain a module descriptor and is treated as a module.", "A module that exports every package in the application.", "A module generated automatically by the compiler for every Java class."],
+    "correctAnswer": 1,
+    "explanation": "A JAR without an explicit module descriptor can become an automatic module when placed on the module path. Its module name is derived from its filename or manifest metadata, and it has broader readability and export behavior than an explicit named module."
+  },
+  {
+    "id": 496,
+    "category": "Java SE 25 Certification Practice",
+    "topic": "Concurrency and Executors",
+    "difficulty": "BEGINNER",
+    "question": "Which interface represents a task that returns a result and may throw a checked exception?",
+    "options": ["Runnable", "Callable", "Thread", "Consumer"],
+    "correctAnswer": 1,
+    "explanation": "Callable<V> represents a task that returns a value of type V and whose call() method can throw an Exception. Runnable does not return a result."
+  },
+  {
+    "id": 497,
+    "category": "Java SE 25 Certification Practice",
+    "topic": "Concurrency and Executors",
+    "difficulty": "INTERMEDIATE",
+    "question": "What is the purpose of ExecutorService.shutdown()?",
+    "options": ["It immediately terminates every running task.", "It prevents new task submissions while allowing previously submitted tasks to complete.", "It cancels every task that has not started.", "It waits indefinitely for all tasks and then terminates the JVM."],
+    "correctAnswer": 1,
+    "explanation": "shutdown() initiates an orderly shutdown. Previously submitted tasks are allowed to complete, but new tasks are rejected. Use awaitTermination() when the calling thread needs to wait for termination."
+  },
+  {
+    "id": 498,
+    "category": "Java SE 25 Certification Practice",
+    "topic": "Concurrency and Thread Safety",
+    "difficulty": "ADVANCED",
+    "question": "Which statement about ConcurrentHashMap is correct?",
+    "options": ["It allows null keys and null values.", "It is designed to support concurrent access and does not permit null keys or values.", "Every operation requires the caller to synchronize on the map.", "It preserves insertion order."],
+    "correctAnswer": 1,
+    "explanation": "ConcurrentHashMap supports concurrent retrievals and updates without requiring external synchronization for ordinary operations. It rejects null keys and values, avoiding ambiguity in concurrent retrieval results."
+  },
+  {
+    "id": 499,
+    "category": "Java SE 25 Certification Practice",
+    "topic": "Java I/O and Serialization",
+    "difficulty": "INTERMEDIATE",
+    "question": "What is the purpose of the transient keyword on an instance field?",
+    "options": ["It prevents the field from being serialized by default Java serialization.", "It makes the field static.", "It makes the field immutable.", "It prevents the field from being garbage collected."],
+    "correctAnswer": 0,
+    "explanation": "The transient modifier excludes an instance field from default Java serialization. After deserialization, the field receives its default value unless custom serialization logic restores it."
+  },
+  {
+    "id": 500,
+    "category": "Java SE 25 Certification Practice",
+    "topic": "Localization and Formatting",
+    "difficulty": "ADVANCED",
+    "question": "Which statement about NumberFormat.getCurrencyInstance(Locale.US) is correct?",
+    "options": ["It always formats numbers using the machine's default locale.", "It creates a formatter configured for currency conventions associated with the supplied locale.", "It converts every number into a String containing only digits.", "It changes the JVM's default locale."],
+    "correctAnswer": 1,
+    "explanation": "NumberFormat.getCurrencyInstance(Locale.US) creates a currency formatter using the conventions associated with the US locale, including the currency symbol and formatting conventions. It does not change the JVM's default locale."
   }
+
 
 
 
