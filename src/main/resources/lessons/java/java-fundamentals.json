@@ -477,7 +477,291 @@
     "The final keyword prevents a variable from being reassigned after initialization, but does not automatically make referenced objects immutable."
   ],
   "relatedQuestionIds": []
+},
+
+{
+  "id": "JAVA-004",
+  "category": "Java Fundamentals",
+  "topic": "Strings",
+  "title": "Working with Strings in Java",
+  "difficulty": "BEGINNER",
+  "estimatedMinutes": 20,
+  "introduction": "Strings are used in almost every Java application. They allow programs to work with names, messages, user input, descriptions, and other text. Java provides the String class with many useful methods for creating, comparing, searching, and modifying text. Understanding how Strings work, especially their immutability, is an important step toward becoming a capable Java developer.",
+  "sections": [
+    {
+      "type": "HEADING",
+      "content": "1. What Is a String?"
+    },
+    {
+      "type": "PARAGRAPH",
+      "content": "A String represents a sequence of characters. Java provides the String class to store and work with text. Unlike primitive data types such as int and boolean, String is a reference type."
+    },
+    {
+      "type": "CODE",
+      "language": "java",
+      "content": "String firstName = \"Mikey\";\nString lastName = \"D'Orazio\";\nString message = \"Welcome to Java!\";\n\nSystem.out.println(firstName);\nSystem.out.println(message);"
+    },
+    {
+      "type": "PARAGRAPH",
+      "content": "String values are commonly written using double quotation marks. Java also allows Strings to be created using the String constructor, although using a String literal is generally preferred."
+    },
+    {
+      "type": "CODE",
+      "language": "java",
+      "content": "String first = \"Hello\";\nString second = new String(\"Hello\");"
+    },
+    {
+      "type": "NOTE",
+      "content": "String is a class, not a primitive data type. It provides methods that make it easier to work with text."
+    },
+    {
+      "type": "HEADING",
+      "content": "2. String Immutability"
+    },
+    {
+      "type": "PARAGRAPH",
+      "content": "One of the most important characteristics of Java Strings is that they are immutable. Immutable means that once a String object has been created, its contents cannot be changed."
+    },
+    {
+      "type": "CODE",
+      "language": "java",
+      "content": "String name = \"Mikey\";\nname.toUpperCase();\n\nSystem.out.println(name); // Mikey"
+    },
+    {
+      "type": "PARAGRAPH",
+      "content": "The toUpperCase() method does not modify the original String. It returns a new String containing the uppercase characters. If you want to use the returned value, you must assign it to a variable."
+    },
+    {
+      "type": "CODE",
+      "language": "java",
+      "content": "String name = \"Mikey\";\nname = name.toUpperCase();\n\nSystem.out.println(name); // MIKEY"
+    },
+    {
+      "type": "NOTE",
+      "content": "The variable name can be reassigned to refer to another String, but the original String object itself remains unchanged."
+    },
+    {
+      "type": "HEADING",
+      "content": "3. Comparing Strings: equals() Versus =="
+    },
+    {
+      "type": "PARAGRAPH",
+      "content": "Java provides two common ways to compare values: the == operator and the equals() method. When comparing Strings, these two approaches have different meanings."
+    },
+    {
+      "type": "PARAGRAPH",
+      "content": "The == operator compares whether two reference variables refer to the same object. The equals() method compares the actual character content of two Strings."
+    },
+    {
+      "type": "CODE",
+      "language": "java",
+      "content": "String first = \"Java\";\nString second = \"Java\";\nString third = new String(\"Java\");\n\nSystem.out.println(first == second);       // true\nSystem.out.println(first == third);        // false\nSystem.out.println(first.equals(third));   // true"
+    },
+    {
+      "type": "PARAGRAPH",
+      "content": "Java maintains a String pool for String literals. Identical String literals can refer to the same pooled object. However, using new String() creates a separate String object. This explains why first == second can be true while first == third is false."
+    },
+    {
+      "type": "NOTE",
+      "content": "When comparing String contents, use equals() rather than ==. Use == when you intentionally need to determine whether two references point to the exact same object."
+    },
+    {
+      "type": "HEADING",
+      "content": "4. Common String Methods"
+    },
+    {
+      "type": "PARAGRAPH",
+      "content": "The String class provides many methods for working with text. These methods allow you to determine the length of a String, change its letter case, remove surrounding whitespace, locate text, and extract portions of a String."
+    },
+    {
+      "type": "CODE",
+      "language": "java",
+      "content": "String text = \"  Welcome to Java  \";\n\nSystem.out.println(text.length());\nSystem.out.println(text.trim());\nSystem.out.println(text.toUpperCase());\nSystem.out.println(text.toLowerCase());\nSystem.out.println(text.contains(\"Java\"));\nSystem.out.println(text.startsWith(\"  Welcome\"));\nSystem.out.println(text.endsWith(\"Java  \"));"
+    },
+    {
+      "type": "PARAGRAPH",
+      "content": "Some especially useful String methods include length(), charAt(), substring(), contains(), indexOf(), startsWith(), endsWith(), replace(), trim(), strip(), toUpperCase(), and toLowerCase()."
+    },
+    {
+      "type": "NOTE",
+      "content": "The trim() method removes leading and trailing characters with code points at or below U+0020. The strip() method uses Unicode-aware whitespace handling and is generally preferable when working with modern Java text."
+    },
+    {
+      "type": "HEADING",
+      "content": "5. Extracting Characters and Portions of a String"
+    },
+    {
+      "type": "PARAGRAPH",
+      "content": "Sometimes a program needs only one character or a portion of a String. Java provides charAt() and substring() for these situations. Remember that String indexes begin at zero."
+    },
+    {
+      "type": "CODE",
+      "language": "java",
+      "content": "String language = \"Java Programming\";\n\nchar firstCharacter = language.charAt(0);\nString firstWord = language.substring(0, 4);\nString remainingText = language.substring(5);\n\nSystem.out.println(firstCharacter); // J\nSystem.out.println(firstWord);      // Java\nSystem.out.println(remainingText);  // Programming"
+    },
+    {
+      "type": "PARAGRAPH",
+      "content": "The substring(beginIndex, endIndex) method includes the character at beginIndex but excludes the character at endIndex. The substring(beginIndex) method returns everything from the specified index to the end of the String."
+    },
+    {
+      "type": "NOTE",
+      "content": "Attempting to access a character or substring outside the valid index range can result in a StringIndexOutOfBoundsException."
+    },
+    {
+      "type": "HEADING",
+      "content": "6. Concatenating Strings"
+    },
+    {
+      "type": "PARAGRAPH",
+      "content": "Concatenation means joining two or more Strings together. Java supports concatenation with the plus operator (+) and the compound assignment operator (+=)."
+    },
+    {
+      "type": "CODE",
+      "language": "java",
+      "content": "String firstName = \"Mikey\";\nString greeting = \"Hello, \" + firstName + \"!\";\n\nSystem.out.println(greeting);\n\nString message = \"Welcome\";\nmessage += \" to Java\";\nSystem.out.println(message);"
+    },
+    {
+      "type": "PARAGRAPH",
+      "content": "Java also allows other values to be concatenated with Strings. For example, an int or double can be converted to text as part of a concatenation expression."
+    },
+    {
+      "type": "CODE",
+      "language": "java",
+      "content": "int age = 25;\nString description = \"Age: \" + age;\n\nSystem.out.println(description); // Age: 25"
+    },
+    {
+      "type": "NOTE",
+      "content": "Be careful when mixing arithmetic and String concatenation. The order of evaluation can affect the result."
+    },
+    {
+      "type": "CODE",
+      "language": "java",
+      "content": "System.out.println(\"Result: \" + 5 + 3); // Result: 53\nSystem.out.println(\"Result: \" + (5 + 3)); // Result: 8"
+    },
+    {
+      "type": "HEADING",
+      "content": "7. StringBuilder: Working with Changeable Text"
+    },
+    {
+      "type": "PARAGRAPH",
+      "content": "Because Strings are immutable, repeatedly creating new Strings can be inefficient when a program needs to build or modify a large amount of text. Java provides StringBuilder for this purpose."
+    },
+    {
+      "type": "PARAGRAPH",
+      "content": "StringBuilder represents a mutable sequence of characters. Unlike String, its contents can be changed without creating a new String object for every operation."
+    },
+    {
+      "type": "CODE",
+      "language": "java",
+      "content": "StringBuilder builder = new StringBuilder();\n\nbuilder.append(\"Hello\");\nbuilder.append(\" \");\nbuilder.append(\"Mikey\");\nbuilder.append(\"!\");\n\nSystem.out.println(builder.toString()); // Hello Mikey!"
+    },
+    {
+      "type": "PARAGRAPH",
+      "content": "Common StringBuilder methods include append(), insert(), delete(), replace(), reverse(), and toString(). The toString() method creates a String representation of the builder's current contents."
+    },
+    {
+      "type": "NOTE",
+      "content": "StringBuilder is generally appropriate for repeated String modifications within a single thread. StringBuffer provides similar functionality with synchronized methods for thread-safe operations."
+    },
+    {
+      "type": "HEADING",
+      "content": "8. Text Blocks in Modern Java"
+    },
+    {
+      "type": "PARAGRAPH",
+      "content": "Java supports text blocks, which allow developers to write multi-line String values more easily. Text blocks begin and end with three double quotation marks."
+    },
+    {
+      "type": "CODE",
+      "language": "java",
+      "content": "String message = \"\"\"\n        Welcome to Developer Journey!\n        Keep practicing Java.\n        One step at a time.\n        \"\"\";\n\nSystem.out.println(message);"
+    },
+    {
+      "type": "PARAGRAPH",
+      "content": "Text blocks are useful for multi-line text such as SQL statements, JSON examples, HTML, and formatted messages. They became a permanent Java language feature in Java 15."
+    },
+    {
+      "type": "NOTE",
+      "content": "Text blocks still create ordinary String objects. They do not introduce a new data type."
+    },
+    {
+      "type": "HEADING",
+      "content": "9. String Formatting"
+    },
+    {
+      "type": "PARAGRAPH",
+      "content": "Java provides several ways to format Strings. The formatted() method allows you to insert values into a format template using format specifiers."
+    },
+    {
+      "type": "CODE",
+      "language": "java",
+      "content": "String name = \"Mikey\";\nint age = 25;\ndouble balance = 1250.50;\n\nString message = \"Name: %s, Age: %d, Balance: $%.2f\".formatted(name, age, balance);\n\nSystem.out.println(message);"
+    },
+    {
+      "type": "PARAGRAPH",
+      "content": "The %s specifier represents a String, %d represents an integer, and %f represents a floating-point value. The .2 in %.2f specifies two digits after the decimal point."
+    },
+    {
+      "type": "NOTE",
+      "content": "String.format() provides similar formatting functionality. Choose the approach that makes the code easiest to understand."
+    },
+    {
+      "type": "HEADING",
+      "content": "10. Common String Mistakes"
+    },
+    {
+      "type": "PARAGRAPH",
+      "content": "Common mistakes include comparing String contents with ==, assuming String methods modify the original String, using an invalid index, and creating many temporary Strings when StringBuilder would be more appropriate."
+    },
+    {
+      "type": "CODE",
+      "language": "java",
+      "content": "String name = \"Mikey\";\n\n// Incorrect content comparison\nif (name == \"Mikey\") {\n    System.out.println(\"Matched\");\n}\n\n// Better content comparison\nif (name.equals(\"Mikey\")) {\n    System.out.println(\"Matched\");\n}\n\n// Assign the returned String\nname = name.toUpperCase();"
+    },
+    {
+      "type": "PARAGRAPH",
+      "content": "When a String variable might contain null, calling equals() directly on that variable can cause a NullPointerException. One safe approach is to call equals() on a known non-null String literal or use Objects.equals() when null-safe comparison is needed."
+    },
+    {
+      "type": "CODE",
+      "language": "java",
+      "content": "String name = null;\n\nif (\"Mikey\".equals(name)) {\n    System.out.println(\"Matched\");\n}\n\n// Alternative:\n// Objects.equals(name, \"Mikey\")"
+    },
+    {
+      "type": "HEADING",
+      "content": "11. Putting It All Together"
+    },
+    {
+      "type": "PARAGRAPH",
+      "content": "The following example combines several String operations. It accepts a name, removes surrounding whitespace, converts the name to title-style output, and builds a greeting."
+    },
+    {
+      "type": "CODE",
+      "language": "java",
+      "content": "public class StringExample {\n    public static void main(String[] args) {\n        String input = \"  mikey dorazio  \";\n\n        String cleaned = input.strip();\n        String formattedName = cleaned.toUpperCase();\n\n        StringBuilder greeting = new StringBuilder();\n        greeting.append(\"Hello, \");\n        greeting.append(formattedName);\n        greeting.append(\"!\");\n\n        System.out.println(greeting);\n    }\n}"
+    },
+    {
+      "type": "PARAGRAPH",
+      "content": "This example demonstrates how String methods return new String values, how StringBuilder can assemble text, and how multiple String operations can be combined to solve a practical problem."
+    }
+  ],
+  "keyTakeaways": [
+    "String is a reference type used to represent text.",
+    "String objects are immutable.",
+    "String methods that appear to modify text return new String values.",
+    "Use equals() to compare String contents and == to compare object references.",
+    "Java maintains a String pool for String literals.",
+    "String indexes begin at zero.",
+    "substring(beginIndex, endIndex) excludes the character at endIndex.",
+    "String concatenation can be performed with the + operator.",
+    "StringBuilder is useful when repeatedly modifying or building text.",
+    "Text blocks provide a convenient way to represent multi-line Strings.",
+    "The formatted() method supports formatted String output.",
+    "Always consider null when comparing String references."
+  ],
+  "relatedQuestionIds": []
 }
+
 
 
 ]
