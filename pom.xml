@@ -37,6 +37,15 @@
             <scope>test</scope>
         </dependency>
 
+
+        <!-- Interactive terminal keyboard input -->
+        <dependency>
+            <groupId>org.jline</groupId>
+            <artifactId>jline</artifactId>
+            <version>3.30.6</version>
+        </dependency>
+
+
     </dependencies>
 
     <build>

@@ -72,7 +72,7 @@ public class DeveloperJourneyApplication {
 
             InterviewRunner interviewRunner = new InterviewRunner(scanner);
 
-            LessonViewer lessonViewer = new LessonViewer(scanner);
+            LessonViewer lessonViewer = new LessonViewer();
 
             QuizService quizService = new QuizService();
             QuizRunner quizRunner = new QuizRunner(scanner, quizService);

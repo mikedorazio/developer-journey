@@ -1,15 +1,18 @@
 
 package com.developerjourney.ui;
 
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Scanner;
+
+import org.jline.terminal.Terminal;
+import org.jline.terminal.TerminalBuilder;
 
 import com.developerjourney.model.Lesson;
 import com.developerjourney.model.LessonSection;
 
 /**
- * Displays learning lessons in navigable pages.
+ * Displays learning lessons with interactive keyboard navigation.
  *
  * @author Developer Journey
  * @version 1.0
@@ -17,133 +20,148 @@ import com.developerjourney.model.LessonSection;
 public class LessonViewer {
 
     private static final int PAGE_SIZE = 23;
+    private static final int SCROLL_INCREMENT = 5;
     private static final int LINE_WIDTH = 150;
-
-    private final Scanner scanner;
 
     /**
      * Creates a lesson viewer.
-     *
-     * @param scanner shared console input scanner
      */
-    public LessonViewer(Scanner scanner) {
-        this.scanner = scanner;
+    public LessonViewer() {
     }
 
     /**
-     * Displays a lesson with next, previous, and restart navigation.
+     * Displays a lesson with immediate keyboard navigation.
      *
      * @param lesson lesson to display
      */
     public void display(Lesson lesson) {
 
-        List<List<String>> pages = buildPages(lesson);
+        List<String> lines = buildLines(lesson);
 
-        int currentPage = 0;
+        int scrollPosition = 0;
         boolean viewing = true;
 
-        while (viewing) {
+        try (Terminal terminal = TerminalBuilder.builder()
+                .system(true)
+                .build()) {
 
-            displayPage(lesson, pages, currentPage);
+            terminal.enterRawMode();
 
-            System.out.println();
+            try {
 
-            String nextOption = currentPage < pages.size() - 1
-                    ? "[Enter/N] Next | "
-                    : "";
+                while (viewing) {
 
-            System.out.print(
-                    nextOption
-                            + "[B] Previous | "
-                            + "[R] Restart | "
-                            + "[Q] Return: ");
-            String input = scanner.nextLine().trim();
+                    displayContent(lesson, lines, scrollPosition);
 
-            if (input.isEmpty() || input.equalsIgnoreCase("N")) {
+                    System.out.println();
+                    System.out.print(
+                            "[Space] Scroll | [N/Enter] Next | "
+                                    + "[B] Previous | [R] Restart | [Q] Return");
 
-                if (currentPage < pages.size() - 1) {
-                    currentPage++;
-                } else {
-                    System.out.println("You are already on the last page.");
+                    System.out.flush();
+
+                    int key = terminal.reader().read();
+
+                    if (key == -1) {
+                        viewing = false;
+                        continue;
+                    }
+
+                    switch (Character.toLowerCase((char) key)) {
+
+                        case ' ':
+                            scrollPosition = Math.min(
+                                    scrollPosition + SCROLL_INCREMENT,
+                                    Math.max(0, lines.size() - PAGE_SIZE));
+                            break;
+
+                        case 'n':
+                        case '\r':
+                        case '\n':
+                            scrollPosition = Math.min(
+                                    scrollPosition + PAGE_SIZE,
+                                    Math.max(0, lines.size() - PAGE_SIZE));
+                            break;
+
+                        case 'b':
+                            scrollPosition = Math.max(
+                                    0, scrollPosition - PAGE_SIZE);
+                            break;
+
+                        case 'r':
+                            scrollPosition = 0;
+                            break;
+
+                        case 'q':
+                            viewing = false;
+                            break;
+
+                        default:
+                            break;
+                    }
                 }
 
-            } else if (input.equalsIgnoreCase("B")) {
-
-                if (currentPage > 0) {
-                    currentPage--;
-                } else {
-                    System.out.println("You are already on the first page.");
-                }
-
-            } else if (input.equalsIgnoreCase("R")) {
-
-                currentPage = 0;
-
-            } else if (input.equalsIgnoreCase("Q")) {
-
-                viewing = false;
-
-            } else {
-
-                System.out.println("Invalid selection. Please try again.");
+            } finally {
+                terminal.flush();
             }
+
+        } catch (IOException exception) {
+
+            System.out.println();
+            System.out.println(
+                    "Unable to read keyboard input: "
+                            + exception.getMessage());
         }
     }
 
     /**
-     * Displays an individual lesson page.
+     * Displays the visible portion of a lesson.
      *
-     * @param lesson    lesson being displayed
-     * @param pages     all pages belonging to the lesson
-     * @param pageIndex zero-based page index
+     * @param lesson lesson being displayed
+     * @param lines all formatted lesson lines
+     * @param scrollPosition first visible line
      */
-    private void displayPage(
+    private void displayContent(
             Lesson lesson,
-            List<List<String>> pages,
-            int pageIndex) {
+            List<String> lines,
+            int scrollPosition) {
 
+        System.out.print("\033[H\033[2J");
+        System.out.flush();
+
+        System.out.println("==================================================");
+        System.out.println(lesson.getTitle());
+        System.out.println("==================================================");
+        System.out.println("Category: " + lesson.getCategory());
+        System.out.println("Topic: " + lesson.getTopic());
+        System.out.println("Difficulty: " + lesson.getDifficulty());
         System.out.println();
 
-        if (pageIndex == 0) {
+        int endPosition = Math.min(
+                scrollPosition + PAGE_SIZE, lines.size());
 
-            System.out.println("==================================================");
-            System.out.println(lesson.getTitle());
-            System.out.println("==================================================");
-
-            System.out.println("Category: " + lesson.getCategory());
-            System.out.println("Topic: " + lesson.getTopic());
-            System.out.println("Difficulty: " + lesson.getDifficulty());
-            System.out.println();
-        } else {
-
-            System.out.println(lesson.getTitle());
-            System.out.println();
+        for (int i = scrollPosition; i < endPosition; i++) {
+            System.out.println(lines.get(i));
         }
 
+        System.out.println();
         System.out.println(
-                "PAGE " + (pageIndex + 1) + " OF " + pages.size());
-
-        System.out.println();
-
-        for (String line : pages.get(pageIndex)) {
-            System.out.println(line);
-        }
+                "Lines " + (scrollPosition + 1)
+                        + "-" + endPosition
+                        + " of " + lines.size());
     }
 
     /**
-     * Builds lesson pages from the introduction, sections, and takeaways.
+     * Builds the complete lesson content as formatted lines.
      *
-     * @param lesson lesson to paginate
-     * @return list of pages containing formatted lesson lines
+     * @param lesson lesson to format
+     * @return formatted lesson lines
      */
-    private List<List<String>> buildPages(Lesson lesson) {
+    private List<String> buildLines(Lesson lesson) {
 
-        List<List<String>> pages = new ArrayList<>();
+        List<String> lines = new ArrayList<>();
 
-        List<String> currentPage = new ArrayList<>();
-        List<String> blocks = new ArrayList<>();
-
-        blocks.addAll(wrapText(lesson.getIntroduction()));
+        lines.addAll(wrapText(lesson.getIntroduction()));
 
         String pendingHeading = null;
 
@@ -157,61 +175,30 @@ public class LessonViewer {
             List<String> sectionLines = formatSection(section);
 
             if (pendingHeading != null) {
-
-                List<String> combined = new ArrayList<>();
-
-                combined.add("");
-                combined.add(pendingHeading);
-                combined.addAll(sectionLines);
-
-                blocks.addAll(combined);
-
+                lines.add("");
+                lines.add(pendingHeading);
+                lines.addAll(sectionLines);
                 pendingHeading = null;
-
             } else {
-                blocks.addAll(sectionLines);
+                lines.addAll(sectionLines);
             }
         }
 
         if (pendingHeading != null) {
-            blocks.add("");
-            blocks.add(pendingHeading);
-            blocks.add("------------------------------------------");
+            lines.add("");
+            lines.add(pendingHeading);
+            lines.add("------------------------------------------");
         }
 
-        List<String> takeawayLines = new ArrayList<>();
-
-        takeawayLines.add("");
-        takeawayLines.add("KEY TAKEAWAYS");
-        takeawayLines.add("--------------------------------------------------");
+        lines.add("");
+        lines.add("KEY TAKEAWAYS");
+        lines.add("--------------------------------------------------");
 
         for (String takeaway : lesson.getKeyTakeaways()) {
-            takeawayLines.addAll(wrapText("- " + takeaway));
+            lines.addAll(wrapText("- " + takeaway));
         }
 
-        blocks.addAll(takeawayLines);
-
-        for (String line : blocks) {
-
-            if (!currentPage.isEmpty()
-                    && currentPage.size() >= PAGE_SIZE) {
-
-                pages.add(currentPage);
-                currentPage = new ArrayList<>();
-            }
-
-            currentPage.add(line);
-        }
-
-        if (!currentPage.isEmpty()) {
-            pages.add(currentPage);
-        }
-
-        if (pages.isEmpty()) {
-            pages.add(new ArrayList<>());
-        }
-
-        return pages;
+        return lines;
     }
 
     /**
