@@ -250,6 +250,234 @@
     "The java command launches a Java application."
   ],
   "relatedQuestionIds": []
+},
+
+{
+  "id": "JAVA-003",
+  "category": "Java Fundamentals",
+  "topic": "Variables and Data Types",
+  "title": "Understanding Variables, Data Types, and Memory",
+  "difficulty": "BEGINNER",
+  "estimatedMinutes": 20,
+  "introduction": "Every Java program works with data. Variables allow a program to store and work with information, while data types determine what kind of information a variable can hold. Understanding variables, primitive types, object references, and how Java manages memory provides an essential foundation for writing reliable Java programs.",
+  "sections": [
+    {
+      "type": "HEADING",
+      "content": "1. What Is a Variable?"
+    },
+    {
+      "type": "PARAGRAPH",
+      "content": "A variable is a named storage location that a program uses to hold a value. Instead of working directly with values throughout a program, developers assign values to variables and refer to them by name."
+    },
+    {
+      "type": "CODE",
+      "language": "java",
+      "content": "int age = 25;\nString name = \"Mikey\";\ndouble accountBalance = 1250.75;\n\nSystem.out.println(name);\nSystem.out.println(age);"
+    },
+    {
+      "type": "PARAGRAPH",
+      "content": "In this example, age, name, and accountBalance are variables. Each variable has a name, a data type, and a value. The value stored in a variable can change during program execution unless the variable is declared final."
+    },
+    {
+      "type": "HEADING",
+      "content": "2. Declaring, Initializing, and Assigning Variables"
+    },
+    {
+      "type": "PARAGRAPH",
+      "content": "Declaring a variable means specifying its data type and name. Initializing a variable means giving it its first value. Assigning a variable means storing a value in it. These operations can happen together or separately."
+    },
+    {
+      "type": "CODE",
+      "language": "java",
+      "content": "int score;        // Declaration\nscore = 100;      // Initialization\n\nscore = 125;      // Assignment\n\nint attempts = 3; // Declaration and initialization"
+    },
+    {
+      "type": "NOTE",
+      "content": "Java is a strongly typed language. A variable must be declared with a type, and the compiler checks that assigned values are compatible with that type."
+    },
+    {
+      "type": "HEADING",
+      "content": "3. Understanding Primitive Data Types"
+    },
+    {
+      "type": "PARAGRAPH",
+      "content": "Java has eight primitive data types. Primitive variables hold simple values such as whole numbers, decimal numbers, individual characters, and true or false values."
+    },
+    {
+      "type": "PARAGRAPH",
+      "content": "The integer types are byte, short, int, and long. The floating-point types are float and double. The char type represents a single UTF-16 code unit, and boolean represents either true or false."
+    },
+    {
+      "type": "CODE",
+      "language": "java",
+      "content": "byte temperature = 72;\nshort population = 30000;\nint distance = 150000;\nlong worldPopulation = 8000000000L;\n\nfloat price = 19.99f;\ndouble pi = 3.1415926535;\n\nchar grade = 'A';\nboolean isActive = true;"
+    },
+    {
+      "type": "NOTE",
+      "content": "Integer literals are normally treated as int values. Use L for a long literal when necessary. Decimal literals are normally double values, so an f suffix is used for float literals."
+    },
+    {
+      "type": "HEADING",
+      "content": "4. Primitive Types Versus Reference Types"
+    },
+    {
+      "type": "PARAGRAPH",
+      "content": "Java variables can hold primitive values or references to objects. Primitive types include int, double, boolean, and char. Reference types include classes, arrays, interfaces, and enums. String is a commonly used reference type."
+    },
+    {
+      "type": "CODE",
+      "language": "java",
+      "content": "int number = 10;\nString message = \"Hello Java\";\n\nString firstName = \"Mikey\";\nString secondName = firstName;\n\nSystem.out.println(firstName);\nSystem.out.println(secondName);"
+    },
+    {
+      "type": "PARAGRAPH",
+      "content": "The number variable holds the primitive value 10. The message variable holds a reference to a String object. When one reference variable is assigned to another, the reference value is copied. Both variables can then refer to the same object."
+    },
+    {
+      "type": "NOTE",
+      "content": "A reference variable does not contain the entire object. It holds a reference that allows the program to access the object."
+    },
+    {
+      "type": "HEADING",
+      "content": "5. Understanding Object References"
+    },
+    {
+      "type": "PARAGRAPH",
+      "content": "Consider two variables that refer to the same Person object. Changing the object's fields through one reference can be observed through the other reference because both references point to the same object."
+    },
+    {
+      "type": "CODE",
+      "language": "java",
+      "content": "class Person {\n    String name;\n}\n\nPerson person1 = new Person();\nperson1.name = \"Mikey\";\n\nPerson person2 = person1;\nperson2.name = \"Mike\";\n\nSystem.out.println(person1.name); // Mike"
+    },
+    {
+      "type": "PARAGRAPH",
+      "content": "The assignment person2 = person1 does not create a second Person object. It copies the reference. Both variables refer to the same object, so changing its name through person2 also changes what is observed through person1."
+    },
+    {
+      "type": "HEADING",
+      "content": "6. Local, Instance, and Static Variables"
+    },
+    {
+      "type": "PARAGRAPH",
+      "content": "Java variables can be declared in different locations. Their location determines their scope, lifetime, and relationship to objects or classes."
+    },
+    {
+      "type": "PARAGRAPH",
+      "content": "A local variable is declared inside a method, constructor, or block. It is available only within that scope. Local variables must be initialized before they are used."
+    },
+    {
+      "type": "PARAGRAPH",
+      "content": "An instance variable is declared inside a class but outside its methods and constructors. Each object created from the class has its own instance variables. Instance variables receive default values if they are not explicitly initialized."
+    },
+    {
+      "type": "PARAGRAPH",
+      "content": "A static variable belongs to the class rather than to an individual object. There is one class-level variable shared by instances of that class."
+    },
+    {
+      "type": "CODE",
+      "language": "java",
+      "content": "public class Employee {\n    // Instance variable\n    private String name;\n\n    // Static variable\n    private static int employeeCount = 0;\n\n    public Employee(String name) {\n        // Local parameter and instance assignment\n        this.name = name;\n        employeeCount++;\n    }\n\n    public void display() {\n        // Local variable\n        String message = \"Employee: \" + name;\n        System.out.println(message);\n    }\n}"
+    },
+    {
+      "type": "NOTE",
+      "content": "Instance and static fields receive default values when they are not explicitly initialized. Local variables do not receive automatic default values and must be initialized before use."
+    },
+    {
+      "type": "HEADING",
+      "content": "7. A Beginner's Introduction to Java Memory"
+    },
+    {
+      "type": "PARAGRAPH",
+      "content": "Java manages memory automatically while an application runs. Two important memory concepts are the stack and the heap. These terms help explain how method execution and objects relate to memory."
+    },
+    {
+      "type": "PARAGRAPH",
+      "content": "The stack is associated with method execution. Each method call has its own stack frame, which holds information such as local variables and intermediate execution data. When a method finishes, its stack frame is removed."
+    },
+    {
+      "type": "PARAGRAPH",
+      "content": "The heap is the area used for objects and arrays created during application execution. Objects can continue to exist after the method that created them finishes, as long as they remain reachable through references."
+    },
+    {
+      "type": "CODE",
+      "language": "java",
+      "content": "public void createPerson() {\n    int age = 25;\n    Person person = new Person();\n    person.name = \"Mikey\";\n}"
+    },
+    {
+      "type": "PARAGRAPH",
+      "content": "In this example, age is a local primitive variable and person is a local reference variable associated with the method's execution. The Person object created with new is allocated on the heap. When the method finishes, its local variables are no longer available, but the object can remain if another reachable reference points to it."
+    },
+    {
+      "type": "NOTE",
+      "content": "The stack and heap are useful conceptual models. The Java language specification does not require every variable or object to occupy a particular physical memory location. JVM implementations may optimize storage and execution."
+    },
+    {
+      "type": "HEADING",
+      "content": "8. Understanding Default Values"
+    },
+    {
+      "type": "PARAGRAPH",
+      "content": "Instance and static variables receive default values when they are declared without an explicit initial value. Numeric primitive fields default to zero, boolean fields default to false, char fields default to the null character, and reference fields default to null."
+    },
+    {
+      "type": "CODE",
+      "language": "java",
+      "content": "public class DefaultsExample {\n    int count;\n    double price;\n    boolean active;\n    String name;\n\n    public void display() {\n        System.out.println(count);  // 0\n        System.out.println(price);  // 0.0\n        System.out.println(active); // false\n        System.out.println(name);   // null\n    }\n}"
+    },
+    {
+      "type": "NOTE",
+      "content": "Do not confuse fields with local variables. The fields above receive default values. A local variable declared inside a method must be assigned a value before it can be read."
+    },
+    {
+      "type": "HEADING",
+      "content": "9. Constants and the final Keyword"
+    },
+    {
+      "type": "PARAGRAPH",
+      "content": "Sometimes a value should not be reassigned after initialization. Java provides the final keyword to prevent a variable from being assigned a new value after it has been initialized."
+    },
+    {
+      "type": "CODE",
+      "language": "java",
+      "content": "final double TAX_RATE = 0.08;\nfinal int MAX_ATTEMPTS = 3;\n\n// This would cause a compilation error:\n// MAX_ATTEMPTS = 5;"
+    },
+    {
+      "type": "PARAGRAPH",
+      "content": "For a final reference variable, the reference cannot be reassigned, but the object it refers to may still be mutable. The final keyword does not automatically make an object immutable."
+    },
+    {
+      "type": "HEADING",
+      "content": "10. Common Variable Mistakes"
+    },
+    {
+      "type": "PARAGRAPH",
+      "content": "Beginners commonly encounter errors when using variables. These include using a variable before initialization, assigning an incompatible type, confusing the assignment operator with the equality operator, and assuming that two object references represent two separate objects."
+    },
+    {
+      "type": "CODE",
+      "language": "java",
+      "content": "int age = 25;\n// age = \"twenty-five\"; // Incompatible type\n\nint score = 100;\nscore = 125; // Valid reassignment\n\nfinal int limit = 10;\n// limit = 20; // Cannot reassign a final variable"
+    },
+    {
+      "type": "PARAGRAPH",
+      "content": "The Java compiler catches many type and initialization mistakes before the program runs. Understanding the difference between primitive values and object references will also help prevent logical errors that the compiler cannot always detect."
+    }
+  ],
+  "keyTakeaways": [
+    "A variable is a named location used to hold a value or reference.",
+    "Every Java variable has a declared data type.",
+    "Java provides eight primitive data types: byte, short, int, long, float, double, char, and boolean.",
+    "Reference variables hold references to objects rather than the objects themselves.",
+    "Assigning one object reference variable to another copies the reference, not the object.",
+    "Local variables must be initialized before they are used.",
+    "Instance and static fields receive default values when they are not explicitly initialized.",
+    "Instance variables belong to individual objects, while static variables belong to the class.",
+    "The stack is associated with method execution, and the heap is used for objects and arrays.",
+    "The final keyword prevents a variable from being reassigned after initialization, but does not automatically make referenced objects immutable."
+  ],
+  "relatedQuestionIds": []
 }
+
 
 ]
