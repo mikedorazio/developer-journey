@@ -36,11 +36,10 @@ public class MainMenu {
         System.out.println();
         System.out.println("Available Learning Categories:");
         System.out.println();
-        System.out.println("1. Java Fundamentals");
-        System.out.println("2. Object-Oriented Programming");
-        System.out.println("3. Git and Version Control");
-        System.out.println("4. SQL and Databases");
-        System.out.println();
+        System.out.println("1. Java Fundamentals Quiz");
+        System.out.println("2. Object-Oriented Programming Quiz");
+        System.out.println("3. Git and Version Control Quiz");
+        System.out.println("4. SQL and Databases Quiz");
         System.out.println("5. Learning Center");
         System.out.println("6. Java SE 25 Certification Practice");
         System.out.println("7. Interview Questions");

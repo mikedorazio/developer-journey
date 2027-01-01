@@ -7,7 +7,7 @@ import java.util.List;
 
 import org.jline.terminal.Terminal;
 import org.jline.terminal.TerminalBuilder;
-
+import org.jline.terminal.MouseEvent;
 import com.developerjourney.model.Lesson;
 import com.developerjourney.model.LessonSection;
 
@@ -22,6 +22,8 @@ public class LessonViewer {
     private static final int PAGE_SIZE = 23;
     private static final int SCROLL_INCREMENT = 5;
     private static final int LINE_WIDTH = 150;
+    private static final int LINE_INCREMENT = 1;
+    private static final int ESCAPE_KEY = 27;
 
     /**
      * Creates a lesson viewer.
@@ -30,7 +32,7 @@ public class LessonViewer {
     }
 
     /**
-     * Displays a lesson with immediate keyboard navigation.
+     * Displays a lesson with keyboard and mouse-wheel navigation.
      *
      * @param lesson lesson to display
      */
@@ -47,6 +49,9 @@ public class LessonViewer {
 
             terminal.enterRawMode();
 
+            boolean mouseEnabled = terminal.hasMouseSupport()
+                    && terminal.trackMouse(Terminal.MouseTracking.Normal);
+
             try {
 
                 while (viewing) {
@@ -54,9 +59,15 @@ public class LessonViewer {
                     displayContent(lesson, lines, scrollPosition);
 
                     System.out.println();
+
                     System.out.print(
-                            "[Space] Scroll | [N/Enter] Next | "
-                                    + "[B] Previous | [R] Restart | [Q] Return");
+                            "[Mouse Wheel] Scroll | [Space] Scroll 5 lines | "
+                                    + "[N/Enter] Next | [B] Previous | "
+                                    + "[R] Restart | [Q] Return");
+
+                    if (!mouseEnabled) {
+                        System.out.print(" | Mouse unavailable");
+                    }
 
                     System.out.flush();
 
@@ -64,6 +75,41 @@ public class LessonViewer {
 
                     if (key == -1) {
                         viewing = false;
+                        continue;
+                    }
+
+                    // Detect mouse-wheel events.
+                    if (key == 27) {
+
+                        int secondKey = terminal.reader().read();
+                        int thirdKey = terminal.reader().read();
+
+                        if (secondKey == '['
+                                && (thirdKey == '<' || thirdKey == 'M')) {
+
+                            String prefix = thirdKey == '<'
+                                    ? "\033[<"
+                                    : "\033[M";
+
+                            MouseEvent event = terminal.readMouseEvent(prefix);
+
+                            if (event.getType() == MouseEvent.Type.Wheel) {
+
+                                if (event.getButton() == MouseEvent.Button.WheelUp) {
+
+                                    scrollPosition = Math.max(
+                                            0,
+                                            scrollPosition - LINE_INCREMENT);
+
+                                } else if (event.getButton() == MouseEvent.Button.WheelDown) {
+
+                                    scrollPosition = Math.min(
+                                            scrollPosition + LINE_INCREMENT,
+                                            Math.max(0, lines.size() - PAGE_SIZE));
+                                }
+                            }
+                        }
+
                         continue;
                     }
 
@@ -102,6 +148,12 @@ public class LessonViewer {
                 }
 
             } finally {
+
+                // Restore normal terminal mouse behavior.
+                if (mouseEnabled) {
+                    terminal.trackMouse(Terminal.MouseTracking.Off);
+                }
+
                 terminal.flush();
             }
 
@@ -117,8 +169,8 @@ public class LessonViewer {
     /**
      * Displays the visible portion of a lesson.
      *
-     * @param lesson lesson being displayed
-     * @param lines all formatted lesson lines
+     * @param lesson         lesson being displayed
+     * @param lines          all formatted lesson lines
      * @param scrollPosition first visible line
      */
     private void displayContent(
@@ -220,7 +272,7 @@ public class LessonViewer {
                 break;
 
             case "CODE":
-                lines.add("Code Example (" + section.getLanguage() + "):");
+                lines.add("Code Example (" + section.getLanguage() + "):\n");
 
                 for (String codeLine : section.getContent().split("\\R", -1)) {
                     lines.add(codeLine);
